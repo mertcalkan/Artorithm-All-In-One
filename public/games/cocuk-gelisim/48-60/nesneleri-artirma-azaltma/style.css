@@ -1,0 +1,232 @@
+:root {
+    --primary-blue: #0288d1;
+    --primary-dark: #01579b;
+    --success-green: #4caf50;
+    --popup-bg: #13c9f1;
+    --font-quicksand: 'Quicksand', sans-serif;
+    --text-stroke: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+* {
+    font-family: var(--font-quicksand);
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body, html {
+    margin: 0; padding: 0;
+    height: 100%; width: 100%;
+    overflow: hidden;
+    background: url('./assets/image/bg-desktop.png') center/cover no-repeat;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+.screen.active { display: flex; }
+
+/* Menü Tasarımı */
+.menu-title {
+    color: white;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    margin-bottom: 30px;
+    text-shadow: 4px 4px 0 black;
+    text-align: center;
+}
+
+.mode-cards {
+    display: flex; gap: 15px; margin-bottom: 30px;
+    flex-wrap: wrap; justify-content: center;
+}
+
+.mode-card {
+    border: 4px dotted white;
+    padding: 20px 30px;
+    border-radius: 25px;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: white;
+    cursor: pointer;
+    text-shadow: var(--text-stroke);
+    background: rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.mode-card.selected {
+    background: rgba(255, 255, 255, 0.3);
+    border-style: solid;
+    transform: scale(1.05);
+}
+
+.start-btn {
+    background: var(--primary-blue);
+    color: white;
+    font-size: 1.8rem;
+    padding: 20px 50px;
+    border-radius: 50px;
+    border: 4px solid white;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* Oyun Alanı */
+.instruction {
+    font-size: clamp(1.5rem, 5vw, 2.8rem);
+    color: white;
+    text-shadow: var(--text-stroke);
+    margin: 60px 0 20px;
+    text-align: center;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Blue Volume Slider */
+#volume-slider {
+    accent-color: var(--primary-blue);
+    cursor: pointer;
+}
+
+.icon-img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Wider Arrow */
+.arrow {
+    font-size: 7rem;
+    font-weight: 900;
+    color: white;
+    -webkit-text-stroke: 2px black;
+    margin: 10px 0;
+    display: inline-block;
+    transform: scaleX(1.25); /* Widens the arrow horizontally */
+}
+
+#game-area {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; align-content: center;
+    min-height: 200px; width: 90%; max-width: 800px;
+}
+
+.object {
+    font-size: clamp(3rem, 10vw, 5rem);
+    animation: popIn 0.3s ease-out;
+}
+
+.draggable-cursor {
+    cursor: pointer !important;
+}
+
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+.drop-zone {
+    border: 4px dashed transparent;
+    border-radius: 20px;
+}
+
+.blink-target {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.1);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.6; } }
+
+/* Popup Tasarımı */
+.modal {
+    display: none;
+    position: fixed; inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.7);
+    align-items: center; justify-content: center;
+}
+
+.modal-content {
+    background: var(--popup-bg);
+    padding: 30px;
+    border-radius: 30px;
+    border: 5px solid white;
+    text-align: center;
+    width: 90%; max-width: 400px;
+}
+
+#modal-title {
+    color: white;
+    font-size: 2.2rem;
+    text-shadow: var(--text-stroke);
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex; gap: 15px; justify-content: center;
+}
+
+.modal-btn {
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: transparent;
+    border: 4px dotted white;
+    color: white;
+    text-shadow: var(--text-stroke);
+    transition: all 0.2s;
+}
+
+.modal-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+.modal-btn:active { transform: scale(0.95); }
+
+@media (max-width: 600px) {
+  @media (max-width: 600px) {
+    /* Increase the circular button size */
+    .nav-icon { 
+        width: 65px; 
+        height: 65px; 
+    }
+
+    /* Increase the icon image inside the buttons */
+    .icon-img { 
+        width: 35px; 
+        height: 35px; 
+    }
+
+    /* Adjust top navigation spacing for more thumb room */
+    .top-nav {
+        top: 10px;
+        padding: 0 10px;
+    }
+
+    /* Ensure the volume slider is also easy to touch */
+    #volume-slider {
+        width: 80px;
+        height: 30px;
+    }
+
+    /* Modal adjustments */
+    .modal-content { padding: 20px; max-width: 320px; }
+    #modal-title { font-size: 1.8rem; }
+}
+}
+
+.top-nav {
+    position: absolute; top: 15px; width: 95%;
+    display: flex; justify-content: space-between;
+}
+
+.nav-icon {
+    background: white; border: none; border-radius: 50%;
+    width: 55px; height: 55px; display: flex;
+    align-items: center; justify-content: center; cursor: pointer;
+}

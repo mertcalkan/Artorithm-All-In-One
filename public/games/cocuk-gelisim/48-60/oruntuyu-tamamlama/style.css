@@ -1,0 +1,85 @@
+/* --- CSS STYLES --- */
+body {
+    font-family: 'Didact Gothic', sans-serif;
+    background-color: #f3f4f6;
+    touch-action: manipulation;
+}
+
+.bg-custom-purple { background-color: #8E44AD; }
+.text-custom-red { color: #E74C3C; }
+
+/* Font Family helper */
+.font-didact { font-family: 'Didact Gothic', sans-serif; }
+
+/* Cloud Divider Construction */
+.cloud-divider {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.cloud-divider svg {
+    position: relative;
+    display: block;
+    width: calc(150% + 1.3px);
+    height: 70px;
+}
+
+.cloud-divider .shape-fill {
+    fill: #8E44AD;
+}
+
+/* Card Styles */
+.game-card {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+    border: 6px solid white;
+}
+
+.game-card:active { transform: scale(0.95); }
+
+/* Updated Green Pulse for clarity */
+.game-card.selected-correct {
+    border-color: #2ecc71;
+    animation: pulse-green 0.6s infinite;
+}
+
+.game-card.selected-wrong {
+    border-color: #e74c3c;
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* --- Shape Generators --- */
+.pattern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    width: 100%;
+    height: 100%;
+}
+
+.cell-orange { background-color: #F39C12; }
+.cell-red { background-color: #E74C3C; }
+.cell-blue { background-color: #3498DB; }
+.cell-green { background-color: #2ECC71; }
+.cell-purple { background-color: #9B59B6; }
+
+/* Animations */
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}

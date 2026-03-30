@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-R" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emotion Recognition Game</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <script src="face-api.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <div id="entry-screen">
+    <div class="card instructions">
+      <h2>Nasıl Oynanır</h2>
+      <ul>
+        <li>Başlamak için <strong>Oyunu Başlat</strong> butonuna basın.</li>
+        <li>Oyun size hangi duyguyu yapmanız gerektiğini söyleyecek.</li>
+        <li>Duyguyu yansıtan yüz ifadesi yapın ve kamerada sabit tutun.</li>
+        <li>Oyun duygunuzu tanıdığında, kazandınız!</li>
+      </ul>
+      <div class="emotion-tips">
+        <div class="emotion-tip"><h3>😊 Mutlu</h3><p>Genişçe gülümseyin!</p></div>
+        <div class="emotion-tip"><h3>😢 Üzgün</h3><p>Ağzınızı aşağı doğru bükün</p></div>
+        <div class="emotion-tip"><h3>😠 Kızgın</h3><p>Kaşlarınızı çatın</p></div>
+        <div class="emotion-tip"><h3>😲 Şaşkın</h3><p>Gözlerinizi ve ağzınızı açın</p></div>
+      </div>
+    </div>
+    <button id="entryStartBtn" class="btn-primary btn-large">Başla</button>
+  </div>
+  
+  <div id="game-screen">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">Duyguları Öğren</div>
+        <div class="status-text-area">
+          <div id="statusText" class="status">Loading models, please wait...</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="game-area">
+        
+        <div class="card video-card">
+          <div class="video-container">
+            <video id="video" playsinline muted style="display:none;"></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <div class="controls">
+            <button id="startBtn" class="btn-primary" disabled>Oyuna Başla</button>
+            <button id="nextBtn" class="btn-secondary" disabled>Sonraki Duygu</button>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <div class="target-emotion">
+            <div class="target-label">Make this face:</div>
+            <div id="targetWord">READY</div>
+            <div id="targetHint">Press Start to play</div>
+          </div>
+
+          <div class="detection-result">
+            <div class="detection-label">We see you're feeling:</div>
+            <div id="detected">—</div>
+            <div class="confidence-meter">
+              <div class="confidence-level" id="confidenceLevel"></div>
+            </div>
+          </div>
+
+          <div class="feedback">
+            <div id="feedback">Press Start to begin the game!</div>
+          </div>
+
+          <div class="info-controls">
+            <button id="helpBtn" class="btn-secondary">❓ Yardım</button>
+            <button id="muteBtn" class="btn-secondary">🔊 Mute</button>
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <div id="celebrate" role="dialog" aria-hidden="true">
+    <div class="celebration-text">Congratulations! 🎉</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

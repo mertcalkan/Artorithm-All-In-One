@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Cloud Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Grandstander', cursive;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+        }
+
+        /* ANA MENÜ STİLLERİ */
+        #mainMenu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('bg-desktop.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .menu-title {
+            font-size: 5rem;
+            color: white;
+            text-shadow: 3px 3px 0 #89c4f4, -3px -3px 0 #89c4f4, 3px -3px 0 #89c4f4, -3px 3px 0 #89c4f4, 0 6px 15px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            text-align: center;
+            line-height: 1.1;
+            font-weight: 600;
+        }
+
+        .menu-btn {
+            background: linear-gradient(to bottom, #89c4f4, #5daee6);
+            border: 4px solid #e0f6ff;
+            color: white;
+            padding: 15px 50px;
+            font-size: 2rem;
+            border-radius: 40px;
+            margin: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+            font-family: 'Grandstander', cursive;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to bottom, #9bceeb, #4ba3e3);
+        }
+        
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SAĞ ÜST ARAYÜZ (Kamera ve Butonlar) */
+        #topRightUI {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        #videoContainer {
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        #video {
+            display: block;
+            width: 240px;
+            height: 180px;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        #status {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            min-width: 240px;
+        }
+        
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .status-label {
+            color: #ccc;
+            margin-right: 15px;
+        }
+        
+        .status-value {
+            color: #4ade80;
+        }
+        
+        .gesture-indicator {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ef4444;
+            margin-left: 8px;
+        }
+        
+        .gesture-indicator.active {
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        /* MODAL STİLLERİ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-family: 'Grandstander', cursive;
+        }
+
+        .modal-content h3 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .modal-content label, .modal-content p {
+            display: block;
+            font-size: 22px;
+            margin: 8px 0;
+            text-align: left;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .modal-content p {
+            cursor: default;
+        }
+
+        .modal-btn {
+            margin-top: 25px;
+            background: #4ade80;
+            border: none;
+            color: white;
+            font-family: 'Grandstander', cursive;
+            font-size: 22px;
+            padding: 10px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: #22c55e;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            #topRightUI {
+                top: 10px;
+                right: 10px;
+            }
+            #video {
+                width: 160px;
+                height: 120px;
+            }
+            #status {
+                top: 10px;
+                left: 10px;
+                padding: 10px 15px;
+                font-size: 14px;
+                min-width: 180px;
+            }
+            .menu-title {
+                font-size: 3.5rem;
+            }
+            .menu-btn {
+                font-size: 1.5rem;
+                padding: 12px 30px;
+            }
+            .modal-content h3 { font-size: 22px; }
+            .modal-content label, .modal-content p { font-size: 18px; }
+        }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="mainMenu">
+        <h1 class="menu-title">YAĞMUR<br>YAĞDIRMACA</h1>
+        <button class="menu-btn" id="btnHowToPlay">NASIL OYNANIR?</button>
+        <button class="menu-btn" id="btnStart">OYUNA BAŞLA</button>
+    </div>
+
+    <div id="container" class="hidden">
+        <canvas id="canvas"></canvas>
+        
+        <div id="topRightUI">
+            <div class="action-buttons">
+                <button id="btnClearTrees" class="icon-btn" title="Ağaçları Temizle">🌳</button>
+                <button id="btnInfo" class="icon-btn" title="Bilgi">ℹ️</button>
+                <button id="btnSettings" class="icon-btn" title="Ayarlar">⚙️</button>
+            </div>
+            <div id="videoContainer">
+                <video id="video" autoplay playsinline></video>
+            </div>
+        </div>
+        
+        <div id="status">
+            <div class="status-row">
+                <span class="status-label">Çimdik Modu:</span>
+                <span class="status-value" id="gestureText">Kapalı</span>
+                <span class="gesture-indicator" id="gestureIndicator"></span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Mod:</span>
+                <span class="status-value" id="currentModeText">Standart</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Süre:</span>
+                <span class="status-value" id="rainTimer">0.0s</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Hava Durumu</h3>
+            <label><input type="radio" name="weather" value="standard" checked> Standart Yağmur</label>
+            <label><input type="radio" name="weather" value="thunder"> Şimşek Çakmalı</label>
+            <label><input type="radio" name="weather" value="snow"> Kar Yağdırma</label>
+
+            <h3 style="margin-top: 20px;">Zaman</h3>
+            <label><input type="radio" name="timeMode" value="day" checked> Gündüz</label>
+            <label><input type="radio" name="timeMode" value="night"> Gece</label>
+
+            <button id="btnSaveSettings" class="modal-btn">Kaydet</button>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>🌟 Hareket Kontrolleri</h3>
+            <p>✋ Açık El - Bulutu hareket ettir</p>
+            <p>🤏 Sıkıştır - Efekti başlat</p>
+            <p>⚙️ Ayarlardan hava durumunu değiştirebilirsin!</p>
+            <button id="btnCloseInfo" class="modal-btn">Anladım</button>
+        </div>
+    </div>
+    
+    <script type="module" src="game.js"></script>
+</body>
+</html>

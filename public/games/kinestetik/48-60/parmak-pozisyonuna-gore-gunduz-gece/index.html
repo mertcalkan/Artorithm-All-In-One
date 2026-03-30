@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gündüz Gece Serüveni - 3D</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  
+  <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+
+  <div id="main-menu">
+    <div class="menu-bg-container">
+      <img src="bg-desktop.png" alt="Arka Plan" class="menu-bg">
+    </div>
+    <div class="menu-ui">
+      <button id="btn-how-to" class="menu-btn dark-btn">Nasıl Oynanır</button>
+      <button id="btn-start" class="menu-btn orange-btn">Oyuna Başla</button>
+    </div>
+  </div>
+
+  <div id="game-ui" class="hidden">
+    <button id="btn-settings" class="icon-btn">⚙️</button>
+    
+    <div id="time-bar-container">
+      <div id="time-bar">
+        <div id="time-indicator"></div>
+      </div>
+      <div class="time-labels">
+        <span>Gece</span>
+        <span>Öğlen</span>
+        <span>Gece</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="hidden">
+    <div class="modal-content">
+      <h3>Kontrol Seçimi</h3>
+      <div class="radio-group">
+        <label><input type="radio" name="control-mode" value="hand" checked> ✋ El İzleme (Sağa/Sola)</label>
+        <label><input type="radio" name="control-mode" value="head"> 👤 Kafa İzleme (Sağa/Sola)</label>
+        <label><input type="radio" name="control-mode" value="pinch"> 🤏 Pinch (Gece/Gündüz Değişimi)</label>
+       
+      </div>
+      <button id="btn-close-settings" class="menu-btn orange-btn">Kaydet ve Kapat</button>
+    </div>
+  </div>
+
+  <div id="how-to-modal" class="hidden">
+    <div class="modal-content">
+      <h3>Nasıl Oynanır?</h3>
+      <div class="instructions-content">
+        <p>Gökyüzünün hakimi sensin! Kameranı kullanarak gece ve gündüzü şu şekilde kontrol edebilirsin:</p>
+        <ul>
+          <li><strong>✋ El İzleme:</strong> Elini sağa ve sola hareket ettirerek zamanı ileri geri sar.</li>
+          <li><strong>👤 Kafa İzleme:</strong> Başını sağa ve sola hareket ettirerek güneşi ve ayı yönet.</li>
+          <li><strong>🤏 Çimdik (Pinch):</strong> Baş ve işaret parmağını birleştirip bırakarak gece ve gündüz arasında hızlıca geçiş yap!</li>
+        </ul>
+        <p><em>Not: Kontrol yöntemini oyun içindeki ⚙️ (Ayarlar) tuşundan istediğin zaman değiştirebilirsin.</em></p>
+      </div>
+      <button id="btn-close-how-to" class="menu-btn orange-btn">Anladım!</button>
+    </div>
+  </div>
+
+  <video id="video" autoplay muted playsinline class="hidden"></video>
+
+  <script src="script.js"></script>
+</body>
+</html>

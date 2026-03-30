@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konum Eşleştirme Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EŞLEŞTİRME ZAMANI!</h1>
+    </header>
+
+    <div class="main-wrapper">
+        <section id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <div class="info-card">
+                    <h2>Kavramları Öğrenelim</h2>
+                    <p>Yukarıdaki resimleri, aşağıdaki doğru kutucuklarla bir çizgi çekerek birleştir.</p>
+                    <div class="emoji-row">
+                        <span>📦</span>
+                        <span>✏️</span>
+                        <span>🏷️</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">Oyuna Başla</button>
+            </div>
+        </section>
+
+        <section id="game-screen" class="screen">
+            <div class="game-header-controls">
+                <div class="left-controls">
+                    <button id="back-menu-btn" class="small-btn">🏠 Ana Menü</button>
+                    <button id="sound-toggle-btn" class="icon-btn">🔊</button>
+                </div>
+                <div class="level-badge">Soru: <span id="current-round">1</span>/5</div>
+            </div>
+
+            <div class="game-area" id="gameArea">
+                <svg id="lines-svg"></svg>
+                
+                <div class="row top-row" id="images-container"></div>
+
+                <div class="row bottom-row" id="concepts-container"></div>
+            </div>
+            
+            <div id="round-feedback" class="feedback-overlay">
+                <div class="feedback-box">
+                    <h3>Harika! 🌟</h3>
+                    <div class="feedback-buttons">
+                        <button id="replay-round-btn" class="secondary-btn">🔄 Tekrarla</button>
+                        <button id="next-round-btn" class="primary-btn">Sıradaki ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="end-screen" class="screen">
+            <div class="success-card">
+                <h2>Tebrikler! 🏆</h2>
+                <p>Bütün bölümleri başarıyla tamamladın!</p>
+                <button id="restart-btn" class="primary-btn">Tekrar Oyna</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

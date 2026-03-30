@@ -1,0 +1,27 @@
+ stroke('blue')
+  strokeWeight(4)
+  line(200,100,200,150)
+  line(180,100,220,100)
+  //rect(x,y,w,h)
+  noFill()
+  rect(100,150,200,200)
+  
+  //mouth
+  //map takes 5 parameters (value,start,end,new start,new end)
+  let m = map(mouseY,0,height,10,30)
+  fill(175)
+  rect(125,280,150,m)
+  
+  //eyes
+  // ellipse(x,y,w,h)
+  fill(255)
+  ellipse(150,200,50,50)
+  fill(0)
+  noStroke()
+  ellipse(150,200,20,20)
+  fill(255)
+  stroke('blue')
+  ellipse(250,200,50,60)
+  fill(0)
+  noStroke()
+  ellipse(250,200,20,20)

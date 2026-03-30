@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maymunla Muzu Yakala! 🍌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+
+    <div id="loading">Kamera ve Dosyalar Yükleniyor... Lütfen Bekleyin 🐒</div>
+
+    <div id="main-menu">
+        <h1 id="game-title">Muzları Yakala!</h1>
+        <button id="how-to-btn" class="menu-btn orange">Nasıl Oynanır</button>
+        <button id="start-btn" class="menu-btn">Oyuna Başla</button>
+
+        <div id="how-to-popup">
+            <button id="how-to-close">&times;</button>
+            <h2>Nasıl Oynanır</h2>
+            <div id="how-to-content">
+                Muzları Yakala Oyununa Hoş Geldiniz! 🍌<br><br>
+                1. Kamera açıldığında ekrandaki sevimli maymun vücut hareketlerinizi birebir taklit edecektir.<br>
+                2. Kollarınızı hareket ettirerek yukarıdan düşen muzları yakalayın!<br>
+                3. Her yakaladığınız muz için puan kazanacaksınız.<br>
+                4. Muzlar hızlanacak, dikkatli olun!<br>
+                5. Vücut pozu olarak kamera karşısında durulması gerekiyor, aksi takdirde oyunda aksamalar yaşanabilir.<br><br>
+                İyi oyunlar!
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen">
+        <div id="p5-canvas-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+        
+        <div id="ui-layer">
+            Skor: <span id="score">0</span>
+        </div>
+        
+        <div id="camera-container">
+            <video id="webcam-preview" autoplay playsinline></video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

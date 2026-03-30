@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Jumper: Wingman Edition</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style2.css">
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="camera-panel">
+            <div class="panel-header">KAMERA & KONTROL</div>
+            <div class="camera-wrapper">
+                <video id="input_video" playsinline></video>
+                <canvas id="pose_canvas"></canvas>
+                
+                <div id="status-overlay">
+                    <div id="arm-state-indicator">DURUM: BEKLENİYOR</div>
+                </div>
+            </div>
+            <div class="instructions">
+                <h3>Nasıl Oynanır?</h3>
+                <p>1. Kollarını yukarı kaldır (Hazır Ol).</p>
+                <p>2. Hızla aşağı indir (Kanat Çırp).</p>
+                <p>3. Karakter zıplayarak ilerler!</p>
+            </div>
+        </div>
+
+        <div id="game-panel">
+            <div class="sky-objects">
+                <div class="moon"></div>
+                <div class="star star-1"></div>
+                <div class="star star-2"></div>
+                <div class="star star-3"></div>
+                <div class="star star-4"></div>
+                <div class="star star-5"></div>
+                <div class="star star-6"></div>
+            </div>
+
+            <div id="lives-container">
+                <div id="lives-display">❤❤❤</div>
+            </div>
+
+            <div id="score-container">
+                <div id="score-label">SKOR</div>
+                <div id="score-display">0</div>
+            </div>
+
+            <div id="countdown-overlay" class="hidden">
+                <div id="countdown-text">3</div>
+            </div>
+            
+            <div id="game-message">
+                <h1>Cloud Jumper</h1>
+                <p>Zıplamak için kanat çırp!</p>
+                <button id="start-btn">OYUNA BAŞLA</button>
+            </div>
+
+            <canvas id="three-canvas"></canvas>
+        </div>
+    </div>
+
+    <script type="module" src="script2.js"></script>
+</body>
+</html>

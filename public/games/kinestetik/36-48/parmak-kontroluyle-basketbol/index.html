@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Hand Tracking Basketball</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="main-menu">
+        <div class="menu-content">
+            <h1>Parmak<br>Kontrolüyle<br>Basketbol</h1>
+            <button id="btn-nasil-oynanir">NASIL OYNANIR</button>
+            <button id="btn-oyna">OYNA</button>
+        </div>
+    </div>
+
+    <div id="how-to-play-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h2>Nasıl Oynanır?</h2>
+            <p><strong>Sağ Elinizle (Güç Barı):</strong> Baş parmağınız ve işaret parmağınız arasındaki mesafeyi açıp kapatarak şutunuzun gücünü ayarlayın.</p>
+            <p><strong>Sol Elinizle (Şut):</strong> İşaret parmağınızı ve baş parmağınızı birleştirerek (Pinch/Çimdik hareketi) topu fırlatın.</p>
+            <p>Zamanlamayı doğru yapın ve en yüksek skoru elde edin!</p>
+        </div>
+    </div>
+
+    <div id="game-container" style="display: none;">
+        <video id="video-feed" autoplay playsinline></video>
+        <canvas id="game-canvas"></canvas>
+
+        <div class="ui-container">
+            <label for="power-bar" class="text-lg font-semibold">Shot Power</label>
+            <div id="power-bar-container">
+                <div id="power-bar"></div>
+            </div>
+        </div>
+
+        <div id="message">Basket!</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

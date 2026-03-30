@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayıları Keşfediyoruz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="menu-screen" class="screen active">
+        <h1 class="menu-title">Sayı Oyunu</h1>
+        <div class="mode-cards">
+            <div class="mode-card" onclick="setMode('increase')">Artırma (+1)</div>
+            <div class="mode-card" onclick="setMode('decrease')">Azaltma (-1)</div>
+            <div class="mode-card selected" onclick="setMode('mixed')">Karışık</div>
+        </div>
+        <button class="start-btn" onclick="startGame()">OYUNA BAŞLA</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="top-nav">
+            <button class="nav-icon" onclick="location.reload()">
+                <img src="./assets/icons/home.png" alt="Home" class="icon-img">
+            </button>
+            <div class="audio-controls">
+                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" onchange="updateVolume(this.value)" />
+                <button id="mute-btn" class="nav-icon" onclick="toggleMute()">
+                    <img src="./assets/icons/audio.png" alt="Sound" id="sound-icon" class="icon-img">
+                </button>
+            </div>
+        </div>
+
+        <div id="instruction-text" class="instruction">Hazırsan başlayalım!</div>
+
+        <div id="game-area" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+
+        <div id="flow-arrow" class="arrow">↑</div>
+
+        <div id="drag-container" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <span id="draggable-unit" class="object" draggable="true" ondragstart="drag(event)"></span>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">🌟 Harika! 🌟</h2>
+            <div class="modal-buttons">
+                <button id="repeat-btn" class="modal-btn repeat" onclick="repeatQuestion()">Tekrarla</button>
+                <button id="next-btn" class="modal-btn next" onclick="handleNextClick()">Sıradaki</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

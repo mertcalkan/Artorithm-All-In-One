@@ -1,0 +1,39 @@
+:root {
+    --primary: #9C27B0;
+    --secondary: #FFCA28;
+    --background-light: #FFF9F5;
+    --card-light: #FFFFFF;
+}
+
+body {
+    background-color: var(--background-light);
+    font-family: 'Nunito', sans-serif;
+}
+
+.font-display { font-family: 'Fredoka', sans-serif; }
+
+.bg-primary { background-color: var(--primary); }
+.text-primary { color: var(--primary); }
+.bg-secondary { background-color: var(--secondary); }
+.text-secondary { color: var(--secondary); }
+
+/* Tasarımlardaki Animasyonlar */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(-5%); }
+    50% { transform: translateY(0); }
+}
+
+.animate-bounce-slow { animation: bounce-slow 3s infinite; }
+
+.hidden { display: none !important; }
+
+/* Mikrofon ve Ses Aktif Durumu */
+.active-mic { background-color: #ef4444 !important; color: white !important; }
+.muted { opacity: 0.5; }

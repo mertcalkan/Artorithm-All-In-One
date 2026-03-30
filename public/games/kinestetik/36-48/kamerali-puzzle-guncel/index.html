@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Çocuklar İçin Yapboz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="guideCanvas"></canvas>
+
+    <div id="ui-layer">
+        <button id="btn-menu" class="icon-btn" onclick="window.gameController.showMenu()">
+            <img src="images/home-icon.png" alt="Home">
+        </button>
+
+        <div class="sound-controls">
+            <button id="btn-sound" class="icon-btn" onclick="window.gameController.toggleSound()">
+                <img src="images/audio-icon.png" alt="Sound">
+            </button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1" oninput="window.gameController.setVolume(this.value)">
+        </div>
+    </div>
+
+    <div id="forPuzzle"></div>
+
+    <video id="webcam" autoplay playsinline muted></video>
+    <div id="handCursor"></div>
+
+    <div id="startModal" class="modal">
+        <div class="menu-content">
+            <h1>Yapboz Tamamla</h1>
+            <div class="btn-group">
+                <button class="btn-play" onclick="window.gameController.startGame()">Oyna ▶</button>
+                <button class="btn-tutorial" onclick="openTutorial()">Nasıl Oynanır?</button>
+            </div>
+            <p style="margin-top:15px; font-size: 0.9rem; color: #666;">
+                📷 Kamera izni gereklidir
+            </p>
+        </div>
+    </div>
+
+    <div id="tutorialModal" class="modal hidden">
+        <div class="tutorial-card">
+            <h2 style="color: var(--btn-green); font-family: var(--font-heading);">Nasıl Oynanır?</h2>
+            <div class="tutorial-step">
+                <div class="tutorial-icon">✋ ➡ 👌</div>
+                <p class="modal-text">Parçayı tutmak için<br><b>"Çimdik"</b> hareketi yap.</p>
+            </div>
+            <div class="tutorial-step">
+                <div class="tutorial-icon">🧩</div>
+                <p class="modal-text">Parçayı tahtadaki<br>gölgeli yerine bırak.</p>
+            </div>
+            <button class="btn-secondary" style="font-size: 1.5rem; padding: 15px 50px;" onclick="closeTutorial()">Anladım 👍</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal hidden">
+        <div class="menu-content">
+            <h1>Tebrikler! 🎉</h1>
+            <p class="modal-text">Harika bir iş çıkardın!</p>
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="window.gameController.restart()">Tekrar Oyna ↺</button>
+                <button class="btn-play" onclick="window.gameController.nextLevel()">Sonraki Resim ➔</button>
+                <button class="btn-secondary" style="background-color: #ff7675;" onclick="window.gameController.showMenu()">Ana Menü 🏠</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    
+    <script>
+        function openTutorial() {
+            document.getElementById('tutorialModal').classList.remove('hidden');
+        }
+        function closeTutorial() {
+            document.getElementById('tutorialModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

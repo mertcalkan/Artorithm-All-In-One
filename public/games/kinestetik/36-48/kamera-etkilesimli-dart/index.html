@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Sadeleştirilmiş Dart ve Ok Atma Oyunu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #151413; /* Koyu kahverengimsi/antrasit ton */
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #video-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 240px;
+            height: 180px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            background: #000;
+        }
+        
+        #video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        
+        #hand-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transform: scaleX(-1);
+        }
+        
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        /* UI Overlay */
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        /* Scoreboard */
+        #scoreboard {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 83, 0.9));
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #scoreboard h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        #score {
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.1s ease;
+        }
+        
+        /* Ammo Display */
+        #ammo-display {
+            position: absolute;
+            top: 160px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.9), rgba(85, 239, 196, 0.9));
+            padding: 12px 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(78, 205, 196, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #ammo-display h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        #ammo {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* Status Display */
+        #status {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        #status.ready {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.8), rgba(38, 222, 129, 0.8));
+            border-color: rgba(46, 213, 115, 0.5);
+        }
+        
+        #status.pulling {
+            background: linear-gradient(135deg, rgba(255, 165, 2, 0.8), rgba(255, 195, 18, 0.8));
+            border-color: rgba(255, 165, 2, 0.5);
+        }
+        
+        /* Instructions */
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: left;
+            backdrop-filter: blur(5px);
+            max-width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #instructions h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #ffd32a;
+            opacity: 0.9;
+        }
+        
+        #instructions p {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        /* Power Gauge */
+        #power-gauge {
+            position: absolute;
+            left: 50%;
+            bottom: 200px;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        #power-gauge.active {
+            opacity: 1;
+        }
+        
+        #power-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2ed573, #ffd32a, #ff4757);
+            border-radius: 8px;
+            transition: width 0.05s ease;
+        }
+        
+        /* Hit Display */
+        #hit-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 72px;
+            font-weight: 900;
+            color: #ffd32a;
+            text-shadow: 0 0 20px rgba(255, 211, 42, 0.8),
+                         0 0 40px rgba(255, 211, 42, 0.6),
+                         4px 4px 0 #ff6b6b;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        #hit-display.show {
+            animation: hitPopup 0.8s ease-out forwards;
+        }
+        
+        @keyframes hitPopup {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            30% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) translateY(-80px);
+            }
+        }
+        
+        /* Loading */
+        #loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #151413;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+        
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #loading p {
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+        
+        /* Result Screen */
+        #result-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        #result-screen.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        #result-screen h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd32a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+        
+        #final-score {
+            font-size: 96px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .score-label, .highscore-label {
+            font-size: 18px;
+            color: #ffd32a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        #best-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+        
+        #restart-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border: none;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-family: inherit;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.5);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        
+        #restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="three-canvas"></canvas>
+        
+        <div id="video-container">
+            <video id="video" playsinline></video>
+            <canvas id="hand-canvas"></canvas>
+        </div>
+        
+        <div id="ui-overlay">
+            <div id="scoreboard">
+                <h2>SKOR</h2>
+                <div id="score">0</div>
+            </div>
+            
+            <div id="ammo-display">
+                <h3>KALAN OK</h3>
+                <div id="ammo">15</div>
+            </div>
+            
+            <div id="power-gauge">
+                <div id="power-fill"></div>
+            </div>
+            
+            <div id="status">Kamera başlatılıyor...</div>
+            
+            <div id="instructions">
+                <h3>🎮 Nasıl Oynanır</h3>
+                <p>Baş parmağınız ve işaret parmağınızla sıkıştırıp çekin, ok fırlatmak için bırakın!<br>Hedefi merkeze ne kadar yakın vurursanız o kadar yüksek puan kazanırsınız!</p>
+            </div>
+            
+            <div id="hit-display"></div>
+        </div>
+        
+        <div id="loading">
+            <div class="loader"></div>
+            <p>Oyun yükleniyor...</p>
+        </div>
+        
+        <div id="result-screen">
+            <h1>🎉 OYUN BİTTİ!</h1>
+            <div class="score-label">SKOR</div>
+            <div id="final-score">0</div>
+            <div class="highscore-label">EN İYİ SKOR</div>
+            <div id="best-score">0</div>
+            <button id="restart-btn">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script>
+        class DartGame {
+            constructor() {
+                // DOM Elements
+                this.video = document.getElementById('video');
+                this.handCanvas = document.getElementById('hand-canvas');
+                this.handCtx = this.handCanvas.getContext('2d');
+                this.threeCanvas = document.getElementById('three-canvas');
+                this.statusEl = document.getElementById('status');
+                this.scoreEl = document.getElementById('score');
+                this.ammoEl = document.getElementById('ammo');
+                this.powerGauge = document.getElementById('power-gauge');
+                this.powerFill = document.getElementById('power-fill');
+                this.hitDisplayEl = document.getElementById('hit-display');
+                this.loadingEl = document.getElementById('loading');
+                this.resultScreen = document.getElementById('result-screen');
+                this.finalScoreEl = document.getElementById('final-score');
+                
+                // Game State
+                this.score = 0;
+                this.ammo = 15;
+                this.maxAmmo = 15;
+                this.projectiles = [];
+                this.stuckDarts = []; 
+                this.particles = [];
+                this.isGameEnded = false;
+                
+                // Audio
+                this.popSound = new Audio('pop.mp3'); 
+                this.popSound.volume = 0.5;
+                
+                // Slingshot/Bow State
+                this.isPinching = false;
+                this.wasPinching = false;
+                this.pinchStartPos = null;
+                this.currentPinchPos = null;
+                this.pullVector = { x: 0, y: 0 };
+                this.pullPower = 0;
+                
+                // Three.js
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.slingshot = null;
+                this.rubberBands = [];
+                this.projectileMesh = null;
+                this.dartboard = null;
+                this.boardRingsData = []; 
+                
+                // Animation
+                this.clock = new THREE.Clock();
+                this.uniforms = { time: { value: 0.0 } };
+                
+                this.init();
+            }
+            
+            async init() {
+                await this.setupThreeJS();
+                await this.setupMediaPipe();
+                this.setupEventListeners();
+                this.animate();
+                
+                this.ammoEl.textContent = this.ammo;
+                
+                setTimeout(() => {
+                    this.loadingEl.classList.add('hidden');
+                }, 1000);
+            }
+            
+            async setupThreeJS() {
+                this.scene = new THREE.Scene();
+                this.scene.fog = new THREE.FogExp2(0x151413, 0.025); // #151413 sis eklendi
+                
+                this.camera = new THREE.PerspectiveCamera(
+                    60,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    1000
+                );
+                this.camera.position.set(0, 2, 12);
+                this.camera.lookAt(0, 2, 0);
+                
+                this.renderer = new THREE.WebGLRenderer({
+                    canvas: this.threeCanvas,
+                    antialias: true,
+                    alpha: true
+                });
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.renderer.shadowMap.enabled = true;
+                this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                
+                this.setupLightingAndEnvironment();
+                this.createSlingshot();
+                this.createGLSLDartboard(); 
+            }
+            
+            setupLightingAndEnvironment() {
+                // Loş genel ortam ışığı
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.1); 
+                this.scene.add(ambientLight);
+                
+                // Panoyu hedef alan dramatik spot ışığı
+                const spotLight = new THREE.SpotLight(0xfff0dd, 3.0);
+                spotLight.position.set(0, 12, -2);
+                spotLight.angle = Math.PI / 4;
+                spotLight.penumbra = 0.6;
+                spotLight.decay = 2;
+                spotLight.distance = 40;
+                spotLight.castShadow = true;
+                
+                const targetObject = new THREE.Object3D();
+                targetObject.position.set(0, 4, -10);
+                this.scene.add(targetObject);
+                spotLight.target = targetObject;
+                
+                this.scene.add(spotLight);
+                
+                // Sapanı aydınlatan hafif yan ışık
+                const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+                fillLight.position.set(5, 5, 10);
+                this.scene.add(fillLight);
+
+                /* --- SADELEŞTİRİLMİŞ DART ALANI ARKA PLANI --- */
+                // Ana Duvar rengi #151413 (0x151413) yapıldı
+                const wallGeo = new THREE.PlaneGeometry(100, 60);
+                const wallMat = new THREE.MeshStandardMaterial({ 
+                    color: 0x151413, 
+                    roughness: 1.0, 
+                    metalness: 0.0 
+                });
+                const wall = new THREE.Mesh(wallGeo, wallMat);
+                wall.position.z = -12; 
+                wall.receiveShadow = true;
+                this.scene.add(wall);
+                
+                // Dart Dolabı (Cabinet) 
+                const cabMat = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.9 }); 
+                
+                const backBoard = new THREE.Mesh(new THREE.BoxGeometry(14, 16, 0.4), cabMat);
+                backBoard.position.set(0, 4, -10.4); 
+                backBoard.receiveShadow = true;
+                this.scene.add(backBoard);
+            }
+            
+            createSlingshot() {
+                this.slingshot = new THREE.Group();
+                
+                const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+                const forkGeometry = new THREE.CylinderGeometry(0.15, 0.2, 2, 8);
+                
+                const leftFork = new THREE.Mesh(forkGeometry, woodMaterial);
+                leftFork.position.set(-0.6, 1.5, 0);
+                leftFork.rotation.z = 0.3;
+                this.slingshot.add(leftFork);
+                
+                const rightFork = new THREE.Mesh(forkGeometry, woodMaterial);
+                rightFork.position.set(0.6, 1.5, 0);
+                rightFork.rotation.z = -0.3;
+                this.slingshot.add(rightFork);
+                
+                const handleGeometry = new THREE.CylinderGeometry(0.18, 0.15, 1.5, 8);
+                const handle = new THREE.Mesh(handleGeometry, woodMaterial);
+                handle.position.set(0, -0.2, 0);
+                this.slingshot.add(handle);
+                
+                const leftRubber = this.createRubberBand();
+                this.slingshot.add(leftRubber);
+                this.rubberBands.push(leftRubber);
+                
+                const rightRubber = this.createRubberBand();
+                this.slingshot.add(rightRubber);
+                this.rubberBands.push(rightRubber);
+                
+                this.projectileMesh = this.createArrowMesh();
+                this.projectileMesh.position.set(0, 1.8, 0.3);
+                this.slingshot.add(this.projectileMesh);
+                
+                this.slingshot.position.set(0, 0, 8);
+                this.slingshot.scale.set(0.6, 0.6, 0.6);
+                this.scene.add(this.slingshot);
+                
+                this.updateRubberBands({ x: 0, y: 0 });
+            }
+
+            createArrowMesh() {
+                const group = new THREE.Group();
+                
+                const needleGeo = new THREE.CylinderGeometry(0.015, 0.02, 0.5, 8);
+                needleGeo.rotateX(Math.PI / 2);
+                const needleMat = new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.9, roughness: 0.2 });
+                const needle = new THREE.Mesh(needleGeo, needleMat);
+                needle.position.z = 0.75; 
+                
+                const barrelGeo = new THREE.CylinderGeometry(0.07, 0.05, 0.7, 16);
+                barrelGeo.rotateX(Math.PI / 2);
+                const barrelMat = new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.8, roughness: 0.4 });
+                const barrel = new THREE.Mesh(barrelGeo, barrelMat);
+                barrel.position.z = 0.15;
+                
+                const shaftGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.6, 8);
+                shaftGeo.rotateX(Math.PI / 2);
+                const shaftMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }); 
+                const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+                shaft.position.z = -0.5;
+                
+                const flightGeo = new THREE.PlaneGeometry(0.25, 0.4);
+                const flightMat = new THREE.MeshStandardMaterial({ color: 0xff4757, side: THREE.DoubleSide });
+                
+                const flight1 = new THREE.Mesh(flightGeo, flightMat);
+                flight1.rotation.y = Math.PI / 2;
+                flight1.position.z = -0.9;
+                
+                const flight2 = new THREE.Mesh(flightGeo, flightMat);
+                flight2.rotation.x = Math.PI / 2;
+                flight2.rotation.y = Math.PI / 2;
+                flight2.position.z = -0.9;
+
+                group.add(needle);
+                group.add(barrel);
+                group.add(shaft);
+                group.add(flight1);
+                group.add(flight2);
+                
+                group.castShadow = true;
+                return group;
+            }
+            
+            createRubberBand() {
+                const geometry = new THREE.TubeGeometry(
+                    new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0,0.5)]), 8, 0.03, 8, false
+                );
+                const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+                return new THREE.Mesh(geometry, material);
+            }
+            
+            updateRubberBands(pull) {
+                const leftStart = new THREE.Vector3(-0.85, 2.4, 0);
+                const rightStart = new THREE.Vector3(0.85, 2.4, 0);
+                
+                const pullX = pull.x * 2;
+                const pullY = -pull.y * 2;
+                const pullZ = Math.sqrt(pull.x * pull.x + pull.y * pull.y) * 1.5;
+                
+                const center = new THREE.Vector3(pullX, 1.8 + pullY, 0.3 + pullZ);
+                
+                if (this.projectileMesh) {
+                    this.projectileMesh.position.copy(center);
+                    this.projectileMesh.visible = this.ammo > 0;
+
+                    if (pull.x !== 0 || pull.y !== 0) {
+                        const aimDir = new THREE.Vector3(-pull.x, pull.y, -1).normalize();
+                        this.projectileMesh.lookAt(center.clone().add(aimDir));
+                    } else {
+                        this.projectileMesh.rotation.set(0, 0, 0);
+                    }
+                }
+                
+                const leftCurve = new THREE.CatmullRomCurve3([
+                    leftStart, new THREE.Vector3(leftStart.x + pullX*0.5, leftStart.y + pullY*0.5, leftStart.z + pullZ*0.5), center
+                ]);
+                this.rubberBands[0].geometry.dispose();
+                this.rubberBands[0].geometry = new THREE.TubeGeometry(leftCurve, 16, 0.04, 8, false);
+                
+                const rightCurve = new THREE.CatmullRomCurve3([
+                    rightStart, new THREE.Vector3(rightStart.x + pullX*0.5, rightStart.y + pullY*0.5, rightStart.z + pullZ*0.5), center
+                ]);
+                this.rubberBands[1].geometry.dispose();
+                this.rubberBands[1].geometry = new THREE.TubeGeometry(rightCurve, 16, 0.04, 8, false);
+            }
+            
+            createGLSLDartboard() {
+                this.dartboard = new THREE.Group();
+                
+                const baseGeo = new THREE.CylinderGeometry(4.6, 4.6, 0.4, 64);
+                baseGeo.rotateX(Math.PI / 2);
+                const baseMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 });
+                const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+                baseMesh.castShadow = true;
+                this.dartboard.add(baseMesh);
+
+                const faceGeo = new THREE.CircleGeometry(4.5, 64);
+                
+                const vs = `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                    }
+                `;
+                
+                const fs = `
+                    varying vec2 vUv;
+                    
+                    float random(vec2 st) {
+                        return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                    }
+
+                    void main() {
+                        vec2 center = vec2(0.5);
+                        float dist = distance(vUv, center) * 2.0;
+                        
+                        vec3 color = vec3(0.0);
+                        float noise = random(vUv * 200.0) * 0.08;
+
+                        float r1 = 0.5 / 4.5;
+                        float r2 = 1.5 / 4.5;
+                        float r3 = 3.0 / 4.5;
+                        
+                        if (dist <= r1) {
+                            color = vec3(0.9, 0.2, 0.2);
+                        } else if (dist <= r2) {
+                            color = vec3(0.1, 0.8, 0.3);
+                        } else if (dist <= r3) {
+                            color = vec3(0.9, 0.9, 0.85);
+                        } else if (dist <= 1.0) {
+                            color = vec3(0.15, 0.15, 0.18); 
+                        } else {
+                            discard;
+                        }
+
+                        color -= noise;
+
+                        float wire = 0.008;
+                        if (abs(dist - r1) < wire || abs(dist - r2) < wire || abs(dist - r3) < wire || abs(dist - 1.0) < wire) {
+                            color = vec3(0.8, 0.8, 0.8);
+                        }
+
+                        gl_FragColor = vec4(color, 1.0);
+                    }
+                `;
+                
+                const faceMat = new THREE.ShaderMaterial({
+                    uniforms: this.uniforms,
+                    vertexShader: vs,
+                    fragmentShader: fs
+                });
+                
+                const faceMesh = new THREE.Mesh(faceGeo, faceMat);
+                faceMesh.position.z = 0.21;
+                this.dartboard.add(faceMesh);
+
+                this.boardRingsData = [
+                    { radius: 0.5, color: 0xff4757, points: 100 },
+                    { radius: 1.5, color: 0x2ed573, points: 50 },
+                    { radius: 3.0, color: 0xeeeeee, points: 25 },
+                    { radius: 4.5, color: 0x26262e, points: 10 } 
+                ];
+
+                this.dartboard.position.set(0, 4, -10);
+                this.scene.add(this.dartboard);
+            }
+            
+            async setupMediaPipe() {
+                this.hands = new Hands({
+                    locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+                });
+                
+                this.hands.setOptions({
+                    maxNumHands: 1,
+                    modelComplexity: 1,
+                    minDetectionConfidence: 0.7,
+                    minTrackingConfidence: 0.7
+                });
+                
+                this.hands.onResults((results) => this.onHandResults(results));
+                
+                this.mpCamera = new Camera(this.video, {
+                    onFrame: async () => { await this.hands.send({ image: this.video }); },
+                    width: 640,
+                    height: 480
+                });
+                
+                await this.mpCamera.start();
+                this.handCanvas.width = 640;
+                this.handCanvas.height = 480;
+            }
+            
+            onHandResults(results) {
+                this.handCtx.clearRect(0, 0, this.handCanvas.width, this.handCanvas.height);
+                
+                if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                    const landmarks = results.multiHandLandmarks[0];
+                    this.drawHandLandmarks(landmarks);
+                    this.detectPinch(landmarks);
+                } else {
+                    if (this.isPinching) this.releasePinch();
+                    this.updateStatus('Lütfen elinizi kameraya gösterin', '');
+                }
+            }
+            
+            drawHandLandmarks(landmarks) {
+                const connections = [
+                    [0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8],
+                    [0, 9], [9, 10], [10, 11], [11, 12], [0, 13], [13, 14], [14, 15], [15, 16],
+                    [0, 17], [17, 18], [18, 19], [19, 20], [5, 9], [9, 13], [13, 17]
+                ];
+                
+                this.handCtx.strokeStyle = 'rgba(78, 205, 196, 0.8)';
+                this.handCtx.lineWidth = 3;
+                
+                connections.forEach(([i, j]) => {
+                    this.handCtx.beginPath();
+                    this.handCtx.moveTo(landmarks[i].x * this.handCanvas.width, landmarks[i].y * this.handCanvas.height);
+                    this.handCtx.lineTo(landmarks[j].x * this.handCanvas.width, landmarks[j].y * this.handCanvas.height);
+                    this.handCtx.stroke();
+                });
+                
+                landmarks.forEach((landmark, i) => {
+                    const x = landmark.x * this.handCanvas.width;
+                    const y = landmark.y * this.handCanvas.height;
+                    
+                    if (i === 4 || i === 8) {
+                        this.handCtx.fillStyle = this.isPinching ? '#ff4757' : '#ffd32a';
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 12, 0, Math.PI * 2);
+                        this.handCtx.fill();
+                        
+                        this.handCtx.strokeStyle = this.isPinching ? 'rgba(255, 71, 87, 0.5)' : 'rgba(255, 211, 42, 0.5)';
+                        this.handCtx.lineWidth = 4;
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 18, 0, Math.PI * 2);
+                        this.handCtx.stroke();
+                    } else {
+                        this.handCtx.fillStyle = '#ffffff';
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 5, 0, Math.PI * 2);
+                        this.handCtx.fill();
+                    }
+                });
+                
+                if (this.isPinching && this.pinchStartPos) {
+                    const midX = (landmarks[4].x + landmarks[8].x) / 2 * this.handCanvas.width;
+                    const midY = (landmarks[4].y + landmarks[8].y) / 2 * this.handCanvas.height;
+                    
+                    this.handCtx.strokeStyle = 'rgba(255, 71, 87, 0.8)';
+                    this.handCtx.lineWidth = 4;
+                    this.handCtx.setLineDash([10, 5]);
+                    this.handCtx.beginPath();
+                    this.handCtx.moveTo(this.pinchStartPos.x * this.handCanvas.width, this.pinchStartPos.y * this.handCanvas.height);
+                    this.handCtx.lineTo(midX, midY);
+                    this.handCtx.stroke();
+                    this.handCtx.setLineDash([]);
+                }
+            }
+            
+            detectPinch(landmarks) {
+                const thumb = landmarks[4];
+                const index = landmarks[8];
+                const dx = thumb.x - index.x;
+                const dy = thumb.y - index.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                const pinchThreshold = 0.06;
+                const releaseThreshold = 0.1;
+                const midX = (thumb.x + index.x) / 2;
+                const midY = (thumb.y + index.y) / 2;
+                
+                if (!this.isPinching && distance < pinchThreshold) {
+                    this.isPinching = true;
+                    this.pinchStartPos = { x: midX, y: midY };
+                    this.updateStatus('Çekiliyor...', 'pulling');
+                    this.powerGauge.classList.add('active');
+                } else if (this.isPinching && distance > releaseThreshold) {
+                    this.releasePinch();
+                } else if (this.isPinching) {
+                    this.currentPinchPos = { x: midX, y: midY };
+                    
+                    const pullX = midX - this.pinchStartPos.x;
+                    const pullY = midY - this.pinchStartPos.y;
+                    const pullDist = Math.sqrt(pullX * pullX + pullY * pullY);
+                    
+                    this.pullPower = Math.min(pullDist / 0.3, 1);
+                    this.pullVector = { x: -pullX / 0.3, y: pullY / 0.3 };
+                    
+                    this.powerFill.style.width = `${this.pullPower * 100}%`;
+                    this.updateRubberBands(this.pullVector);
+                }
+                
+                if (!this.isPinching && this.ammo > 0) {
+                    this.updateStatus('Nişan almak için sıkıştırıp çekin!', 'ready');
+                }
+            }
+            
+            releasePinch() {
+                if (this.isPinching && this.pullPower > 0.1 && this.ammo > 0) {
+                    this.fireProjectile();
+                }
+                
+                this.isPinching = false;
+                this.pinchStartPos = null;
+                this.pullPower = 0;
+                this.pullVector = { x: 0, y: 0 };
+                this.powerGauge.classList.remove('active');
+                this.powerFill.style.width = '0%';
+                
+                this.updateRubberBands({ x: 0, y: 0 });
+            }
+            
+            fireProjectile() {
+                this.ammo--;
+                this.ammoEl.textContent = this.ammo;
+                
+                this.statusEl.textContent = '🎯 Fırlatıldı!';
+                setTimeout(() => {
+                    if (this.ammo > 0) this.updateStatus('Sonraki atışa hazır...', 'ready');
+                    else this.updateStatus('Cephane bitti!', '');
+                }, 500);
+                
+                const arrow = this.projectileMesh.clone();
+                arrow.castShadow = true;
+                
+                const startPos = this.projectileMesh.position.clone();
+                startPos.add(this.slingshot.position);
+                arrow.position.copy(startPos);
+                
+                const power = this.pullPower * 45; 
+                const velocity = new THREE.Vector3(
+                    -this.pullVector.x * power,
+                    this.pullVector.y * power * 0.5 + power * 0.2, 
+                    -power
+                );
+                
+                arrow.userData = { velocity: velocity, gravity: -15 };
+                this.projectiles.push(arrow);
+                this.scene.add(arrow);
+            }
+            
+            setupEventListeners() {
+                window.addEventListener('resize', () => {
+                    this.camera.aspect = window.innerWidth / window.innerHeight;
+                    this.camera.updateProjectionMatrix();
+                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+                document.getElementById('restart-btn').addEventListener('click', () => this.restartGame());
+            }
+            
+            updateStatus(text, className) {
+                this.statusEl.textContent = text;
+                this.statusEl.className = className;
+            }
+            
+            showHitText(text) {
+                this.hitDisplayEl.textContent = text;
+                this.hitDisplayEl.classList.remove('show');
+                void this.hitDisplayEl.offsetWidth;
+                this.hitDisplayEl.classList.add('show');
+            }
+            
+            addScore(points) {
+                this.score += points;
+                this.scoreEl.textContent = this.score;
+                this.scoreEl.style.transform = 'scale(1.3)';
+                setTimeout(() => { this.scoreEl.style.transform = 'scale(1)'; }, 150);
+            }
+            
+            hitDartboard(points, position, color) {
+                const sound = this.popSound.cloneNode();
+                sound.volume = 0.5;
+                sound.play().catch(e => console.log('Audio error:', e));
+                
+                this.createHitEffect(position, color);
+                this.addScore(points);
+                
+                if (points === 100) {
+                    this.showHitText("TAM İSABET! +100");
+                } else {
+                    this.showHitText(`+${points}`);
+                }
+            }
+            
+            createHitEffect(position, color) {
+                for (let i = 0; i < 20; i++) {
+                    const particle = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.08, 8, 8),
+                        new THREE.MeshBasicMaterial({ color: color, transparent: true })
+                    );
+                    particle.position.copy(position);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 2 + Math.random() * 4;
+                    
+                    particle.userData = {
+                        velocity: new THREE.Vector3(Math.cos(angle) * speed, Math.sin(angle) * speed, Math.random() * 2),
+                        life: 1
+                    };
+                    
+                    this.particles.push(particle);
+                    this.scene.add(particle);
+                }
+            }
+            
+            checkGameEnd() {
+                if (this.isGameEnded) return;
+
+                if (this.ammo <= 0 && this.projectiles.length === 0) {
+                    this.isGameEnded = true;
+                    setTimeout(() => { this.showResult('🎉 OYUN BİTTİ'); }, 1000);
+                }
+            }
+            
+            showResult(message) {
+                document.querySelector('#result-screen h1').textContent = message;
+                this.finalScoreEl.textContent = this.score;
+
+                let bestScore = localStorage.getItem('dart_best_score') || 0;
+                if (this.score > parseInt(bestScore)) {
+                    bestScore = this.score;
+                    localStorage.setItem('dart_best_score', bestScore);
+                }
+                document.getElementById('best-score').textContent = bestScore;
+
+                this.resultScreen.classList.add('show');
+            }
+            
+            restartGame() {
+                this.isGameEnded = false;
+                this.score = 0;
+                this.ammo = this.maxAmmo;
+                this.scoreEl.textContent = '0';
+                this.ammoEl.textContent = this.ammo;
+                
+                this.projectiles.forEach(p => this.scene.remove(p));
+                this.projectiles = [];
+                
+                this.stuckDarts.forEach(p => this.scene.remove(p));
+                this.stuckDarts = [];
+                
+                this.particles.forEach(p => this.scene.remove(p));
+                this.particles = [];
+                
+                this.resultScreen.classList.remove('show');
+                this.updateStatus('Nişan almak için sıkıştırıp çekin!', 'ready');
+            }
+            
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                const delta = this.clock.getDelta();
+                
+                const boardFaceZ = this.dartboard ? this.dartboard.position.z + 0.21 : -9.79;
+
+                this.projectiles = this.projectiles.filter((projectile) => {
+                    const oldZ = projectile.position.z;
+                    
+                    projectile.userData.velocity.y += projectile.userData.gravity * delta;
+                    projectile.position.add(projectile.userData.velocity.clone().multiplyScalar(delta));
+                    
+                    projectile.lookAt(projectile.position.clone().add(projectile.userData.velocity));
+                    
+                    if (oldZ > boardFaceZ && projectile.position.z <= boardFaceZ) {
+                        const t = (boardFaceZ - oldZ) / (projectile.position.z - oldZ);
+                        const hitX = projectile.position.x - (projectile.userData.velocity.x * delta) * (1-t);
+                        const hitY = projectile.position.y - (projectile.userData.velocity.y * delta) * (1-t);
+                        
+                        const dx = hitX - this.dartboard.position.x;
+                        const dy = hitY - this.dartboard.position.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+                        
+                        if (distance <= 4.5) {
+                            let hitRing = this.boardRingsData.find(ring => distance <= ring.radius);
+                            if (hitRing) {
+                                this.hitDartboard(hitRing.points, new THREE.Vector3(hitX, hitY, boardFaceZ), hitRing.color);
+                            }
+                            
+                            projectile.position.set(hitX, hitY, boardFaceZ - 0.2); 
+                            this.stuckDarts.push(projectile);
+                            
+                            return false; 
+                        }
+                    }
+                    
+                    if (projectile.position.y < -10 || Math.abs(projectile.position.x) > 30 || projectile.position.z < -40) {
+                        this.scene.remove(projectile);
+                        return false;
+                    }
+                    return true;
+                });
+
+                if (this.ammo <= 0 && this.projectiles.length === 0) {
+                    this.checkGameEnd();
+                }
+                
+                this.particles = this.particles.filter((particle) => {
+                    particle.position.add(particle.userData.velocity.clone().multiplyScalar(delta));
+                    particle.userData.life -= delta * 2;
+                    particle.material.opacity = particle.userData.life;
+                    if (particle.userData.life <= 0) {
+                        this.scene.remove(particle);
+                        return false;
+                    }
+                    return true;
+                });
+                
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            new DartGame();
+        });
+    </script>
+</body>
+</html>

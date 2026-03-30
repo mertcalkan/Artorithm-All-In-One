@@ -1,0 +1,396 @@
+:root{
+  --bg: #f8faff;
+  --panel: #ffffff;
+  --accent: #0051fe;
+  --accent-light: #ccdcff;
+  --accent-2: #ff6b8b;
+  --success: #2ecc71;
+  --text: #1a1a2e;
+  --muted: #6c757d;
+  --shadow: 0 10px 30px rgba(0, 81, 254, 0.1);
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0; 
+  font-family: "Urbanist", system-ui, sans-serif;
+  background: linear-gradient(135deg, #f8faff 0%, #e6eeff 100%);
+  color: var(--text);
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* --- YENİ: Kart Stili --- */
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  border: 1px solid #eef2ff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- GİRİŞ EKRANI --- */
+#entry-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+.instructions {
+  padding: 24px 32px;
+}
+.instructions h2 {
+  text-align: center;
+  color: var(--accent);
+  margin-top: 0;
+}
+.instructions ul {
+  line-height: 1.8;
+  font-size: 16px;
+}
+.emotion-tips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.emotion-tip {
+  background: #f8faff;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+.emotion-tip h3 { margin: 0 0 4px 0; color: var(--accent); }
+.emotion-tip p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* --- OYUN EKRANI --- */
+#game-screen {
+  display: none; /* JS ile gösterilecek */
+  width: 100%; 
+  max-width: 1200px; 
+  /* Ana app'in kendisi artık card değil, o yüzden arka planı buradan alıyor */
+}
+
+.header {
+  width: 100%;
+  background: var(--panel);
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.status {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.container {
+  width: 100%;
+}
+
+.game-area {
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 24px; 
+  align-items: start;
+}
+
+/* --- Sol Sütun: Video Kartı --- */
+.video-card {
+  padding: 16px;
+  gap: 16px;
+}
+.video-container {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: #000;
+}
+
+video, canvas { 
+  width: 100%; 
+  height: auto; 
+  display: block;
+}
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.controls button {
+  flex: 1;
+  max-width: 200px;
+}
+
+/* --- Sağ Sütun: Bilgi Kartı --- */
+.info-card {
+  padding: 16px; 
+  gap: 20px;
+  height: 100%;
+}
+
+/* HUD (İki el modu) */
+.hud {
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+  justify-content: space-between;
+  padding: 8px;
+  background: #fdfdff;
+  border-radius: 12px;
+  border: 1px solid var(--accent-light);
+}
+.game-info {
+  font-weight: 800; 
+  font-size: 18px;
+}
+.mode-toggle { 
+  display: flex; 
+  gap: 8px; 
+  align-items: center; 
+}
+.mode-label {
+  font-size: 14px;
+  color: var(--muted); 
+  font-weight: 300;
+}
+
+/* Hedef Sayı */
+.target-number {
+  height: 200px; 
+  border-radius: var(--radius);
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center;
+  gap: 8px; 
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(204,220,255,0.3) 100%);
+  border: 2px solid var(--accent-light);
+  padding: 20px;
+}
+.target-label {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+#targetWord {
+  font-size: 64px; 
+  font-weight: 600; 
+  color: var(--accent); 
+  letter-spacing: 2px;
+  text-shadow: 0 4px 8px rgba(0, 81, 254, 0.15);
+}
+#targetHint {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Algılama Sonucu */
+.detection-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.detection-label {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+#detected {
+  background: var(--accent-light);
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 600; 
+  font-size: 20px;
+  color: var(--accent);
+}
+
+/* Geri Bildirim */
+.feedback {
+  font-size: 18px; 
+  font-weight: 500; 
+  padding: 16px; 
+  border-radius: 12px; 
+  background: #f8faff;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Bilgi Kontrolleri */
+.info-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: auto; /* En alta iter */
+}
+.info-controls button {
+  flex: 1;
+}
+
+/* --- BUTONLAR --- */
+button {
+  appearance: none; 
+  border: 0; 
+  padding: 12px 20px; 
+  border-radius: 12px;
+  font-weight: 600; 
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "Urbanist", sans-serif;
+  font-size: 16px;
+}
+.btn-primary {
+  background: var(--accent); 
+  color: white; 
+  box-shadow: 0 6px 14px rgba(0,81,254,0.18);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,81,254,0.25);
+}
+.btn-primary:disabled {
+  background: #ccc;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: transparent; 
+  color: var(--accent); 
+  border: 2px solid var(--accent-light); 
+  box-shadow: none; 
+}
+.btn-secondary:hover {
+  background: var(--accent-light);
+}
+.btn-large {
+  font-size: 18px;
+  padding: 16px;
+}
+
+/* --- Toggle Switch --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px; width: 16px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+/* --- KUTLAMA POPUP'I --- */
+#celebrate {
+  display: none; /* Varsayılan olarak gizli */
+  position: fixed; /* Ekrana göre ortala */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  
+  /* İçeriği ortala */
+  align-items: center;
+  justify-content: center;
+}
+#celebrate[aria-hidden="false"] {
+  display: flex; 
+}
+.celebration-text {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--accent);
+  text-shadow: 0 4px 15px rgba(0, 81, 254, 0.2);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 980px){
+  .game-area { 
+    grid-template-columns: 1fr; 
+  }
+  #game-screen {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px){
+  body {
+    padding: 12px;
+  }
+  .header {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .logo { font-size: 18px; }
+  
+  .game-area {
+    gap: 16px;
+  }
+  
+  .card { padding: 12px; }
+  .info-card { gap: 16px; }
+
+  .target-number { height: 160px; }
+  #targetWord { font-size: 48px; }
+  #targetHint { font-size: 16px; }
+  
+  .controls, .info-controls {
+    flex-direction: column;
+  }
+  .controls button { max-width: 100%; }
+
+  .emotion-tips { grid-template-columns: 1fr; }
+  .instructions { padding: 16px; }
+  
+  .celebration-text { font-size: 48px; }
+}

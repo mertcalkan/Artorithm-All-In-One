@@ -1,0 +1,234 @@
+:root {
+    --primary-orange: #FF8C42;
+    --primary-green: #88C545;
+    --secondary-blue: #4FC3F7;
+    --wood-dark: #8D6E63;
+    --text-color: #5D4037;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background-image: url('assets/bg-desktop.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* --- Menu Cards --- */
+.menu-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 90%;
+}
+
+.mode-selection {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.mode-card {
+    background: white;
+    border: 3px solid var(--primary-orange);
+    border-radius: 15px;
+    padding: 15px;
+    width: 140px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    background: #FFF3E0;
+}
+
+.card-icon { font-size: 3rem; margin-bottom: 10px; }
+.mode-card h3 { margin: 0; font-size: 1.1rem; color: var(--text-color); }
+.mode-card p { margin: 5px 0 0; color: #888; font-size: 0.9rem; }
+h1 { font-family: 'Fredoka One', cursive; color: var(--primary-orange); font-size: 2.5rem; margin: 0; text-shadow: 2px 2px 0px #fff; }
+.mascot-placeholder { font-size: 4rem; animation: float 3s ease-in-out infinite; }
+
+/* --- Game UI --- */
+header {
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 50;
+}
+
+#instruction-panel {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 3px solid var(--primary-green);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#replay-voice-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+.icon-btn { background: #fff; border: 2px solid var(--wood-dark); font-size: 1.5rem; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; }
+
+#active-gameplay-area {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.3s;
+}
+#active-gameplay-area.obscured { opacity: 0; pointer-events: none; }
+
+.game-area { flex: 1; display: flex; justify-content: center; align-items: center; }
+
+/* Layout Handling for Variable Items */
+.zones-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* Wraps on mobile */
+    justify-content: center;
+    align-items: center;
+    max-width: 95%;
+}
+
+@media (min-width: 768px) {
+    .zones-row {
+        flex-wrap: nowrap;
+        gap: 20px;
+    }
+    .drop-zone { width: 90px; height: 90px; font-size: 2rem; }
+}
+
+.drop-zone {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 3px dashed var(--wood-dark);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--wood-dark);
+}
+
+.drop-zone.filled {
+    border-style: solid;
+    background-color: #fff;
+    color: var(--primary-green);
+}
+
+.number-bank-container { width: 100%; padding: 20px; display: flex; justify-content: center; }
+
+.wood-plank {
+    background-color: var(--wood-dark);
+    width: 90%;
+    max-width: 800px;
+    min-height: 90px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 4px solid #5D4037;
+    flex-wrap: wrap;
+}
+
+.draggable-number {
+    width: 60px;
+    height: 60px;
+    background-color: #FFF;
+    border: 3px solid var(--primary-orange);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    cursor: grab;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    touch-action: none; 
+    position: relative; 
+    z-index: 100;
+}
+
+.draggable-number.correct { background-color: var(--primary-green); color: white; border-color: #fff; }
+
+/* Modal */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 200;
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white; padding: 30px; border-radius: 20px;
+    text-align: center; width: 85%; max-width: 400px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    color: white; border: none; padding: 12px 20px;
+    font-size: 1.1rem; font-family: 'Fredoka One', cursive;
+    border-radius: 50px; cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    min-width: 120px;
+}
+.primary-btn { background-color: var(--primary-orange); }
+.secondary-btn { background-color: var(--secondary-blue); }
+
+.primary-btn:active, .secondary-btn:active { transform: translateY(4px); box-shadow: none; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }

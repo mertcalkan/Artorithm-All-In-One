@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realistik GLSL Uçuş Simülasyonu</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Font ailesi Quicksand olarak güncellendi */
+    body { margin: 0; padding: 0; overflow: hidden; background: #87CEEB; font-family: 'Quicksand', sans-serif; }
+    #container { width: 100vw; height: 100vh; position: relative; }
+    #threejs-canvas { width: 100%; height: 100%; display: block; }
+    
+    #score-container { position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; align-items: center; background: rgba(0, 0, 0, 0.6); padding: 10px 20px; border-radius: 8px; border: 1px solid rgba(0,255,255,0.3); }
+    #score-container span { font-size: 24px; font-weight: bold; color: #00FFFF; margin-left: 10px; }
+    #score-container .icon { font-size: 28px; }
+
+    #ui-layer { position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; }
+    .panel { background: rgba(0, 0, 0, 0.6); color: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; width: 240px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); }
+    .panel h3 { margin: 0 0 10px 0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; color: #4FA9E6; }
+    .panel p { margin: 5px 0; font-size: 13px; font-weight: bold; display: flex; justify-content: space-between; }
+    
+    #output-canvas { width: 240px; height: auto; transform: scaleX(-1); border-radius: 8px; border: 2px solid #4FA9E6; background: #111; }
+    #video { display: none; }
+    .val { color: #FFD700; }
+    
+    #loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; color: #ffffff; font-weight: bold; background: rgba(0,0,0,0.8); padding: 20px 40px; border-radius: 10px; z-index: 100;}
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.151.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="container">
+    <div id="loading">SİSTEM BAŞLATILIYOR...</div>
+    
+    <div id="score-container">
+      <div class="icon">💎</div>
+      <span id="score-val">0</span>
+    </div>
+
+    <div id="ui-layer">
+      <div class="panel">
+        <h3>✈️ UÇUŞ TELEMETRİSİ</h3>
+        <p>Yön (Roll): <span id="steer-val" class="val">DÜZ</span></p>
+        <p>İrtifa (Y): <span id="alt-val" class="val">35.0</span></p>
+        <p>Tırmanış: <span id="pitch-val" class="val">0.0</span></p>
+      </div>
+      <canvas id="output-canvas"></canvas>
+      <video id="video" autoplay muted playsinline></video>
+    </div>
+
+    <canvas id="threejs-canvas"></canvas>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

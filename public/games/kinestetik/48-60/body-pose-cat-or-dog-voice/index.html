@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayvanları Tanıyalım</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div id="custom-cursor"></div>
+
+  <video id="input_video" class="webcam-feed hidden" autoplay playsinline></video>
+
+  <div id="main-menu" class="screen active">
+    <div class="menu-content right-aligned">
+      <img src="assets/images/bg-desktop.png" alt="Arka Plan" class="bg-img">
+      <div class="ui-container">
+        <h1 class="title-board">Hayvanları Tanıyalım</h1>
+        <button id="btn-settings-main" class="btn blue-btn">Ayarlar</button>
+        <button id="btn-how-to-play" class="btn blue-btn">Nasıl Oynanır</button>
+        <button id="btn-start-game" class="btn green-btn">Oyuna Başla</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <img src="assets/images/bg-game.png" alt="Oyun Arka Plan" class="bg-img">
+    <div class="game-top-bar">
+      <h2 id="question-text">Hangi hayvanı arıyoruz?</h2>
+      <div class="icon-group">
+        <button id="btn-settings-game" class="icon-btn blue-btn"><span class="material-icons">settings</span></button>
+        <button id="btn-sound" class="icon-btn blue-btn"><span class="material-icons">volume_up</span></button>
+        <button id="btn-music" class="icon-btn blue-btn"><span class="material-icons">music_note</span></button>
+      </div>
+    </div>
+    
+    <div id="animal-container" class="animal-grid">
+      </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Oyun Modunu Seçin</h2>
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="controlMode" value="mouse" checked> Fare Tıklaması
+        </label>
+        <label>
+          <input type="radio" name="controlMode" value="head"> Kafa Takibi (Üzerinde Bekleme)
+        </label>
+        <label>
+          <input type="radio" name="controlMode" value="hand"> El Takibi (Pinch/Çimdik Hareketi)
+        </label>
+      </div>
+      <button id="btn-save-settings" class="btn green-btn">Kaydet</button>
+    </div>
+  </div>
+
+  <div id="how-to-play-modal" class="modal hidden">
+    <div class="modal-content relative-content">
+      <button id="btn-close-how-to-play" class="close-btn">&times;</button>
+      <h2>Nasıl Oynanır?</h2>
+      <div class="how-to-play-text">
+        <p>🖱️ <strong>Fare Modu:</strong> Doğru hayvanın üzerine tıklayın.</p>
+        <p>👤 <strong>Kafa Takibi:</strong> Burnunuzla ekrandaki doğru hayvanı işaret edip bekleyin.</p>
+        <p>🤏 <strong>El Takibi:</strong> Baş parmağınız ve işaret parmağınızı birleştirerek doğru hayvanı seçin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="success-popup" class="modal hidden">
+    <div class="modal-content success-content">
+      <div class="emoji-container">✅</div>
+      <h2 style="color: #2ecc71;">Harika!</h2>
+      <div class="popup-buttons">
+        <button id="btn-repeat" class="btn blue-btn">Tekrarla</button>
+        <button id="btn-next" class="btn green-btn">Sonraki Soru</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

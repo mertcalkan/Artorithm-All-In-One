@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parmak Sayma Oyunu</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <!-- MediaPipe CDN scripts (Face-api değil, bizimki) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <!-- CSS (Adı style.css olarak değişti) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== GİRİŞ EKRANI ===== -->
+  <div id="entry-screen">
+    <div class="card instructions">
+      <h2>Nasıl Oynanır</h2>
+      <ul>
+        <li>Başlamak için <strong>Başla</strong> butonuna basın.</li>
+        <li>Oyun size hangi sayıyı göstermeniz gerektiğini söyleyecek.</li>
+        <li>İstenen sayı kadar parmağınızı kameraya gösterin ve sabit tutun.</li>
+        <li>Oyun sayıyı tanıdığında, kazandınız!</li>
+      </ul>
+      <div class="emotion-tips">
+        <div class="emotion-tip"><h3>☝️ Bir-Beş</h3><p>Tek elinizi kullanın</p></div>
+        <div class="emotion-tip"><h3>✌️ Altı-On</h3><p>İki el modunu açın!</p></div>
+      </div>
+    </div>
+    <button id="entryStartBtn" class="btn-primary btn-large">Başla</button>
+  </div>
+  
+  <!-- ===== OYUN EKRANI (Başlangıçta gizli) ===== -->
+  <div id="game-screen">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">Parmak Saymayı Öğren</div>
+        <div class="status-text-area">
+          <div id="statusText" class="status">Modeller yükleniyor...</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="game-area">
+        
+        <!-- Sol Sütun: Video Kartı -->
+        <div class="card video-card">
+          <div class="video-container">
+            <video id="video" playsinline muted autoplay></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <div class="controls">
+            <button id="startBtn" class="btn-primary" disabled>Oyuna Başla</button>
+            <button id="newBtn" class="btn-secondary" disabled>Yeni Sayı</button>
+          </div>
+        </div>
+
+        <!-- Sağ Sütun: Bilgi Kartı -->
+        <div class="card info-card">
+          
+          <!-- İki El Modu (HUD'dan taşındı) -->
+          <div class="hud">
+            <div class="game-info">
+              <div class="game-title">Göster & Söyle</div>
+            </div>
+            <div class="mode-toggle">
+              <label class="mode-label">İki-el modu</label>
+              <label class="switch">
+                <input id="modeCheckbox" type="checkbox" aria-label="Toggle two-hand mode">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Hedef Sayı -->
+          <div class="target-number">
+            <div class="target-label">Bu sayıyı göster:</div>
+            <div id="targetWord">READY</div>
+            <div id="targetHint">Başlamak için 'Başla'ya bas</div>
+          </div>
+
+          <!-- Algılama Sonucu -->
+          <div class="detection-result">
+            <div class="detection-label">Gösterdiğin sayı:</div>
+            <div id="detected">—</div>
+            <!-- Parmak saymada güven skoru (confidence) olmadığı için o barı kaldırdım -->
+          </div>
+
+          <!-- Geri Bildirim -->
+          <div class="feedback">
+            <div id="feedback">Oyuna başlamak için 'Başla'ya bas!</div>
+          </div>
+
+          <!-- Bilgi Kontrolleri -->
+          <div class="info-controls">
+            <button id="helpBtn" class="btn-secondary">❓ Yardım</button>
+            <button id="muteBtn" class="btn-secondary">🔊 Ses Açık</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KUTLAMA POPUP'I ===== -->
+  <div id="celebrate" role="dialog" aria-hidden="true">
+    <div class="celebration-text">Congratulations! 🎉</div>
+  </div>
+
+  <!-- JavaScript (Adı sketch.js olarak kaldı) -->
+  <script src="sketch.js"></script>
+</body>
+</html>

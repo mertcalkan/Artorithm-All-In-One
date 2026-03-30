@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Number Learning Game: Number 3</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9C27B0", // Purple for Number 3
+                        secondary: "#FFCA28", // Golden Yellow for Swirl/Accents
+                        "background-light": "#FFF9F5", 
+                        "background-dark": "#1F1D2B",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#2D2B3F",
+                        "text-light": "#4A4A4A",
+                        "text-dark": "#E0E0E0"
+                    },
+                    fontFamily: {
+                        display: ["Fredoka", "sans-serif"],
+                        body: ["Nunito", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body min-h-screen flex items-center justify-center p-4 transition-colors duration-300">
+<main class="w-full max-w-4xl bg-card-light dark:bg-card-dark rounded-3xl shadow-2xl overflow-hidden flex flex-col relative pb-12 min-h-[600px]">
+<div class="px-6 py-6 md:px-10 md:py-8 flex justify-between items-center z-10">
+<div class="flex items-center gap-4">
+<button aria-label="Home" class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-purple-300 p-4 rounded-2xl transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-4xl">home</span>
+</button>
+<button aria-label="Repeat" class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-purple-300 p-4 rounded-2xl transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-4xl">replay</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Microphone" class="bg-secondary/10 hover:bg-secondary/20 text-yellow-600 dark:text-yellow-400 p-4 rounded-2xl transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-4xl">mic</span>
+</button>
+<button aria-label="Audio" class="bg-secondary/10 hover:bg-secondary/20 text-yellow-600 dark:text-yellow-400 p-4 rounded-2xl transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-4xl">volume_up</span>
+</button>
+</div>
+</div>
+<div class="flex-1 px-4 md:px-12 flex flex-col relative">
+<header class="text-center mb-2">
+<h1 class="text-4xl md:text-5xl font-display font-bold text-gray-800 dark:text-white">
+                    Sayıyı Söyle
+                </h1>
+</header>
+<div class="flex flex-col items-center flex-1 w-full">
+<div class="w-full flex justify-start pl-4 md:pl-10 mb-2">
+<div class="bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 px-6 py-3 rounded-tr-3xl rounded-br-3xl rounded-bl-3xl rounded-tl-none font-bold text-xl font-display animate-pulse shadow-sm border-2 border-blue-200 dark:border-blue-800 transform -rotate-1 origin-bottom-left">
+                        Bu sayı kaç?
+                    </div>
+</div>
+<div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center mt-4 group">
+<div class="absolute inset-0 bg-primary/5 dark:bg-primary/20 rounded-full scale-75 blur-3xl animate-pulse-slow"></div>
+<svg class="w-full h-full drop-shadow-xl z-10 transform transition-transform hover:scale-105 duration-500 cursor-pointer" fill="none" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+<path d="M40 200 C 10 120, 40 40, 120 30 C 200 20, 220 120, 180 180" fill="none" stroke="#FFCA28" stroke-linecap="round" stroke-opacity="0.4" stroke-width="24"></path>
+<circle class="animate-bounce-slow" cx="50" cy="80" fill="#FFCA28" r="5" style="animation-delay: 0.1s"></circle>
+<circle class="animate-bounce-slow" cx="210" cy="50" fill="#FFCA28" r="6" style="animation-delay: 0.5s"></circle>
+<circle class="animate-bounce-slow" cx="190" cy="200" fill="#FFCA28" r="4" style="animation-delay: 0.8s"></circle>
+<text class="drop-shadow-sm" fill="#9C27B0" font-family="Fredoka" font-size="220" font-weight="700" text-anchor="middle" x="50%" y="78%">3</text>
+<g transform="translate(0, -15)">
+<ellipse cx="95" cy="85" fill="white" rx="7" ry="9"></ellipse>
+<circle cx="95" cy="85" fill="#333" r="3"></circle>
+<ellipse cx="145" cy="85" fill="white" rx="7" ry="9"></ellipse>
+<circle cx="145" cy="85" fill="#333" r="3"></circle>
+<circle cx="97" cy="82" fill="white" opacity="0.8" r="2"></circle>
+<circle cx="147" cy="82" fill="white" opacity="0.8" r="2"></circle>
+</g>
+</svg>
+<div class="absolute top-4 right-8 text-secondary animate-bounce-slow">
+<span class="material-symbols-outlined text-5xl">auto_awesome</span>
+</div>
+<div class="absolute bottom-8 left-6 text-primary animate-pulse-slow">
+<span class="material-symbols-outlined text-4xl">star</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

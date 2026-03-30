@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Pose Ball</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.4/lib/p5.js"></script>
+  <script src="https://p5play.org/v3/planck.min.js"></script>
+  <script src="https://p5play.org/v3/p5play.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div id="main-menu">
+    <div class="buttons-container">
+      <button class="btn btn-green" onclick="startGame()">Oyuna Başla</button>
+      <button class="btn btn-blue" onclick="openHowToPlay()">Nasıl Oynanır?</button>
+    </div>
+  </div>
+
+  <div id="game-ui">
+    <div class="score-container">
+      <span>🏐 Tutulan Top:</span>
+      <span id="score-text">0</span>
+    </div>
+    <button class="settings-btn" onclick="openSettings()">⚙️</button>
+  </div>
+
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeSettings()">✖</button>
+      <h2>Ayarlar</h2>
+      <div class="slider-container">
+        <label for="speed-slider">Topların Düşüş Hızı</label>
+        <input type="range" id="speed-slider" min="5" max="30" value="12">
+      </div>
+      <button class="btn btn-green save-btn" onclick="saveSettings()">Kaydet</button>
+    </div>
+  </div>
+
+  <div id="how-to-play-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeHowToPlay()">✖</button>
+      <h2>Nasıl Oynanır?</h2>
+      <p style="font-size: 1.2rem; font-weight: 600; color: #333; line-height: 1.4; margin: 20px 0;">
+        Kameranın karşısına geç!<br><br>
+        Ekranda beliren iskeletinle kollarını hareket ettir ve yukarıdan düşen renkli topları kollarına çarptırarak sepetlere düşürmeye çalış.<br><br>
+        Hadi başlayalım!
+      </p>
+      <button class="btn btn-blue save-btn" onclick="closeHowToPlay()">Anladım</button>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

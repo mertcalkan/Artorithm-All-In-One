@@ -1,0 +1,213 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Sayfa genelinde kaydırma çubuğunu kesinlikle engeller */
+    font-family: 'Michroma', sans-serif; 
+    background-color: #1a1a2e;
+}
+
+/* --- ANA MENÜ TASARIMI --- */
+#main-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a2e; 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-sizing: border-box; 
+    padding: 2vh 2vw; /* Boşlukları yüksekliğe göre ayarladık */
+    overflow: hidden; /* Ana menüde slider çıkmasını engeller */
+}
+
+.menu-title {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 3vh; /* Yüksekliğe duyarlı alt boşluk */
+    /* vmin: ekranın en dar/kısa kenarını baz alır. Yazı asla taşmaz. */
+    font-size: clamp(1.5rem, 6vmin, 3.5rem); 
+    color: white;
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.difficulty-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh; /* Butonlar arası boşluk ekran basıklaştıkça azalır */
+    width: 100%;
+    align-items: center;
+}
+
+.menu-btn {
+    border: 2px solid #fff;
+    border-radius: 8px;
+    color: white;
+    font-size: clamp(0.9rem, 3.5vmin, 1.5rem); /* Dinamik buton fontu */
+    font-family: 'Michroma', sans-serif;
+    padding: 1.5vh 2vw; /* Yüksekliğe duyarlı iç boşluk */
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    transition: transform 0.1s, filter 0.2s;
+    width: 80%; 
+    max-width: 300px; 
+    box-sizing: border-box;
+    text-transform: uppercase;
+    max-height: 12vh; /* Butonların dikeyde çok yer kaplamasını engeller */
+}
+
+.menu-btn:hover { filter: brightness(1.2); }
+.menu-btn:active { transform: scale(0.95); }
+
+/* Renkler */
+.menu-btn.easy { background: linear-gradient(to right, #4caf50, #2e7d32); border-color: #1b5e20; }
+.menu-btn.medium { background: linear-gradient(to right, #ff9800, #ef6c00); border-color: #e65100; }
+.menu-btn.hard { background: linear-gradient(to right, #f44336, #c62828); border-color: #b71c1c; }
+.menu-btn.very-hard { background: linear-gradient(to right, #9c27b0, #6a1b9a); border-color: #4a148c; }
+.menu-btn.info { background: linear-gradient(to right, #008CBA, #005f73); border-color: #005f73; margin-top: 1vh;}
+
+/* --- MODAL / POPUP TASARIMI --- */
+.modal {
+    display: none;
+    position: fixed; 
+    z-index: 100; 
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.85);
+    justify-content: center; 
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #1a1a2e; 
+    border: 3px solid #fff;
+    padding: clamp(15px, 4vmin, 30px); 
+    border-radius: 15px; 
+    color: white;
+    text-align: center; 
+    width: 90%; 
+    max-width: 600px;
+    box-sizing: border-box;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    max-height: 90vh; 
+    overflow-y: auto; /* Sadece popup içeriği çok uzunsa kendi içinde kaydırılır */
+}
+
+.modal-content h2 { 
+    margin-top: 0; 
+    color: #ffeb3b; 
+    font-size: clamp(1.2em, 5vmin, 2em);
+    letter-spacing: 1px;
+}
+
+.modal-content p { 
+    font-size: clamp(0.85em, 3vmin, 1.1em); 
+    line-height: 1.5; 
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/* --- OYUN EKRANI TASARIMI --- */
+#game-container {
+    display: none; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#settings-btn {
+    position: absolute;
+    top: 2vh;
+    right: 3vw;
+    font-size: clamp(1.5em, 5vmin, 3em);
+    cursor: pointer;
+    z-index: 20;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+    transition: transform 0.2s;
+}
+
+#settings-btn:hover { transform: scale(1.15) rotate(15deg); }
+
+#webgl-output {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+#webgl-output canvas { display: block; }
+
+#camera-container {
+    position: absolute;
+    bottom: 2vh;
+    right: 2vw;
+    width: clamp(120px, 25vw, 240px); 
+    height: clamp(90px, 18vw, 180px);
+    border: 3px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 5;
+    background-color: #000;
+}
+
+#resize-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 50%);
+    cursor: nwse-resize;
+    z-index: 10;
+}
+
+#input_video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#score-board {
+    position: absolute;
+    top: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(1.2em, 5vmin, 2.5em);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    z-index: 5;
+    letter-spacing: 1px;
+    white-space: nowrap; 
+}
+
+#status-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(2em, 8vmin, 4em);
+    color: #ffeb3b;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    z-index: 5;
+    display: none;
+}

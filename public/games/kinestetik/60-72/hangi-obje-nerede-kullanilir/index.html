@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eşya Serüveni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <div class="title-ribbon">
+            <h1>Eşya Serüveni</h1>
+        </div>
+        
+        <div class="card-container">
+            <div class="menu-card" onclick="startGame('bilmece')">
+                <div class="card-label">Sesli Bilmece</div>
+                <div class="card-content wood-pattern">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3774/3774358.png" alt="Bilmece" class="card-icon">
+                </div>
+            </div>
+
+            <div class="menu-card" onclick="startGame('secme')">
+                <div class="card-label">Seçme Modu</div>
+                <div class="card-content wood-pattern">
+                    <img src="https://cdn-icons-png.flaticon.com/512/8036/8036109.png" alt="Seçme" class="card-icon">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="riddle-screen" class="screen">
+        <button class="back-btn" onclick="showMainMenu()">🏠 Ana Menü</button>
+        
+        <div class="game-area">
+            <h2 id="question-text">Bu hangi nesne?</h2>
+            <div class="image-container">
+                <img id="object-image" src="" alt="Soru Nesnesi">
+            </div>
+            <div class="controls">
+                <button id="record-btn" onclick="startRecording()">🎤 Konuşmak İçin Bas</button>
+                <p id="speech-status">Sıra sende, butona bas ve söyle!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="selection-screen" class="screen">
+        <button class="back-btn" onclick="showMainMenu()">🏠 Ana Menü</button>
+        <button class="settings-btn" onclick="toggleSettings()">⚙️ Ayarlar</button>
+        
+        <div class="game-area selection-area">
+            <div class="drop-zones">
+                <div class="drop-zone" data-category="kiyafet">
+                    <span class="zone-text">Dolap (Kıyafet)</span>
+                </div>
+                <div class="drop-zone" data-category="mutfak">
+                    <span class="zone-text">Mutfak</span>
+                </div>
+                <div class="drop-zone" data-category="sinif">
+                    <span class="zone-text">Sınıf / Çanta</span>
+                </div>
+            </div>
+            
+            <div class="items-pool" id="items-pool">
+            </div>
+        </div>
+
+        <video id="webcam" autoplay playsinline></video>
+        <div id="hand-cursor" class="hand-cursor hidden"></div>
+    </div>
+
+    <div id="settings-popup" class="popup hidden">
+        <div class="reward-popup-content">
+            <div class="reward-ribbon">⚙️ AYARLAR</div>
+            <div class="setting-options">
+                <label>
+                    <input type="radio" name="controlMode" value="click" checked onchange="changeMode(this.value)"> 
+                    👆 Tıklamalı / Dokunmatik
+                </label>
+                <label>
+                    <input type="radio" name="controlMode" value="pinch" onchange="changeMode(this.value)"> 
+                    🤏 Kamera ile Pinch (Çimdik)
+                </label>
+            </div>
+            <div class="reward-buttons" style="justify-content: center;">
+                <button onclick="toggleSettings()" class="btn-green">KAPAT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="congrats-popup" class="popup hidden">
+        <div class="reward-popup-content">
+            <div class="reward-ribbon">TEBRİKLER!</div>
+            
+            <img src="https://cdn-icons-png.flaticon.com/512/3112/3112946.png" alt="Madalya" class="reward-chest">
+            
+            <p class="reward-text">Doğru cevapladın!</p>
+
+            <div class="reward-buttons">
+                <button class="btn-green btn-outline" onclick="handleReward('tekrarla')">TEKRARLA</button>
+                <button class="btn-green" onclick="handleReward('sonraki')">SONRAKİ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="objects.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Şekilleri Tamamla Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop></audio>
+
+    <div class="app-container">
+        
+        <section id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">Şekil Ustası</h1>
+                <div class="info-box">
+                    <p>
+                        <strong>Kazanım:</strong> Daire, üçgen, kare ve dikdörtgen şekillerini 
+                        farklı materyaller kullanarak oluşturur.
+                    </p>
+                    <p>İki yarım parçayı birleştir ve şekli tamamla!</p>
+                </div>
+                <button id="start-btn" class="primary-btn">Oyuna Başla</button>
+            </div>
+        </section>
+
+        <section id="game-screen" class="screen hidden">
+            <header class="game-header">
+                <button id="home-btn" class="icon-btn"><i class="fa-solid fa-house"></i></button>
+                
+                <div class="sound-controls">
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
+                    <button id="sound-btn" class="icon-btn"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            </header>
+
+            <div class="game-area">
+                <h2 id="question-text">Bu hangi şekil?</h2>
+                
+                <div class="drop-zone-container">
+                    <div id="target-shape" class="target-shape"></div>
+                </div>
+
+                <div class="pieces-wrapper">
+                    <div class="pieces-container" id="pieces-container">
+                        </div>
+                </div>
+            </div>
+
+            <div id="transition-overlay" class="hidden"></div>
+        </section>
+
+        <div id="success-popup" class="popup-overlay hidden">
+            <div class="popup-content">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <h2>Harika İş!</h2>
+                <div class="popup-buttons">
+                    <button id="repeat-btn" class="secondary-btn">Tekrar Et</button>
+                    <button id="next-btn" class="primary-btn">Sonraki Soru</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

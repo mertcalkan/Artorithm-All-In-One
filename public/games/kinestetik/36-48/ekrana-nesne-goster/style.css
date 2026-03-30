@@ -1,0 +1,227 @@
+/* style.css */
+
+/* Global Font Güncellemesi */
+* {
+    font-family: 'Sour Gummy', cursive, sans-serif;
+}
+
+body {
+    text-align: center;
+    margin: 0;
+    /* Iframe içinde scroll bar çıkmasını engeller */
+    overflow: hidden; 
+    width: 100vw;
+    height: 100vh;
+    transition: background-image 0.5s ease;
+}
+
+/* Ekran Durumları */
+.menu-state {
+    /* MENÜ ARKA PLANI */
+    background-image: url('bg-desktop.png');
+    background-size: cover;
+    /* Üstteki 'Objeleri Göster' yazısının kesilmemesi için top center yapıldı */
+    background-position: top center; 
+}
+
+.game-state {
+    /* OYUN ARKA PLANI */
+    background-image: url('bg-game.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Ekran Görünürlük Kontrolü */
+#menu-screen { 
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    /* Butonları ortadan alıp, alttaki boş çimenlik alana (flex-end) taşıyoruz */
+    justify-content: flex-end; 
+    height: 100vh; 
+    /* Alttan iframe boyutuna göre esnek boşluk */
+    padding-bottom: 6%; 
+    box-sizing: border-box; 
+}
+
+#game-screen { 
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: flex-start; 
+    width: 100%; 
+    height: 100vh; 
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.menu-state #menu-screen { display: flex; }
+.game-state #game-screen { display: flex; }
+
+/* Menü Butonları */
+#menu-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Iframe içine daha şık oturması için buton boyutları hafif küçültüldü */
+.menu-btn {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.menu-btn.secondary {
+    background: linear-gradient(135deg, #2196F3, #03A9F4);
+    font-size: 18px;
+    padding: 10px 30px;
+}
+
+/* Oyun Paneli ve Video */
+.header-panel {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 5px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative; 
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.header-panel h1 {
+    margin: 5px 0;
+    font-size: 22px;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: calc(100vh - 70px); 
+}
+
+#mission-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 5px solid #2196F3;
+    border-radius: 20px;
+    display: inline-block;
+    padding: 10px 20px;
+    min-width: 280px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#mission-card h3 { 
+    margin: 5px 0; 
+    font-size: 16px; 
+}
+
+#target-text {
+    font-size: 28px;
+    color: #E91E63;
+    margin: 5px 0 10px 0;
+    font-weight: bold;
+}
+
+.skip-btn {
+    background: #ffc107;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#video-wrapper {
+    border: 8px solid #ffcc00;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    max-width: 95%; 
+}
+
+#webcam {
+    width: 100%;
+    max-width: 500px; 
+    height: auto;
+    max-height: 40vh; 
+    object-fit: cover;
+    transform: scaleX(-1); 
+    display: block;
+}
+
+/* Nesne Etiket Overlay Canvas */
+#overlay-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+}
+
+#status-bar {
+    margin-top: 10px;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* Pop-up Overlay */
+#popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    max-width: 90%;
+    border: 8px solid #4CAF50;
+    text-align: center;
+}
+
+.next-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}

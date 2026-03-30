@@ -1,0 +1,317 @@
+:root {
+    --primary-color: #4a90e2;
+    --accent-color: #ff6b6b;
+    --bg-color: #e0f7fa;
+    --font-heading: 'Fredoka One', cursive;
+    --font-body: 'Nunito', sans-serif;
+    
+    /* GÜNCELLEME: Kart boyutu uzatıldı */
+    --char-width: 280px;  
+    --char-height: 550px; /* Eski değer: 480px - Daha uzun yapıldı */
+    --piece-size: 100px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+h1, h2, h3, button { font-family: var(--font-heading); }
+button { font-family: var(--font-body); }
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden { display: none !important; }
+
+/* --- MENÜ --- */
+#main-menu { justify-content: center; }
+.menu-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.menu-content h1 {
+    font-family: var(--font-body); /* 'Nunito' fontunu kullanır */
+    font-weight: 800; /* Normalden (400) daha kalın, tam bold (700-800) yapar */
+}
+.big-btn {
+    background: var(--accent-color);
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    margin-top: 20px;
+    box-shadow: 0 5px 0 #d44040;
+    cursor: pointer;
+}
+.big-btn:active { transform: translateY(5px); box-shadow: none; }
+
+/* --- OYUN ALANI NAV --- */
+.game-nav {
+    width: 100%;
+    padding: 10px 20px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    z-index: 10;
+    box-sizing: border-box;
+    height: 70px;
+    position: relative;
+}
+
+#question-title {
+    font-family : var(--font-body);
+    font-weight : 800;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+    pointer-events: none;
+}
+
+.nav-icon-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.2s;
+    z-index: 2;
+}
+.nav-icon-btn:hover {
+    background: #eef2f5;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.nav-icon-btn svg {
+    stroke: currentColor;
+}
+
+#progress-container {
+    z-index: 2;
+    font-weight: bold;
+    color: #666;
+}
+
+/* --- OYUN ALANI --- */
+.play-area {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: calc(100% - 70px);
+    gap: 40px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.character-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.outline-container {
+    width: var(--char-width);
+    height: var(--char-height);
+    background-color: rgba(255, 255, 255, 0.5); 
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column; 
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    gap: 0; 
+}
+
+.slot {
+    width: 100%;
+    flex: 1; 
+    border: 1px dashed rgba(0,0,0,0.2); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    transition: background 0.2s;
+    background-size: 100% 300%; 
+    background-repeat: no-repeat;
+}
+
+.pieces-panel {
+    min-width: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scrolling-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    max-height: 80vh;
+    overflow-y: auto;
+    align-items: center;
+}
+
+.piece {
+    width: var(--piece-size);
+    height: var(--piece-size);
+    background-color: white;
+    border: 3px solid white;
+    border-radius: 12px;
+    cursor: grab;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    background-size: 100% 300%; 
+    background-repeat: no-repeat;
+    flex-shrink: 0; 
+}
+.piece:hover { transform: scale(1.05); }
+.piece:active { cursor: grabbing; }
+
+.piece[data-type="head"], .slot[data-type="head"] { background-position: top center; }
+.piece[data-type="torso"], .slot[data-type="torso"] { background-position: center center; }
+.piece[data-type="feet"], .slot[data-type="feet"] { background-position: bottom center; }
+
+.slot.filled {
+    border: none;
+    background-color: transparent;
+}
+.slot.hovered { background-color: rgba(74, 144, 226, 0.2); }
+
+/* --- POPUP MODAL STYLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Higher than animation z-index */
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    transform: scale(1);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-title {
+    color: var(--accent-color);
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+}
+
+#modal-message-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-buttons .nav-icon-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #e0e0e0;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .play-area {
+        flex-direction: column-reverse;
+        gap: 20px; /* Increased gap slightly */
+        justify-content: center; /* Better vertical alignment */
+    }
+    
+    .pieces-panel { 
+        width: 100%; 
+        height: auto; 
+        min-width: auto;
+        min-height: 110px;
+    }
+
+    .scrolling-wrapper {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        /* CHANGE 1: Center the cards horizontally */
+        justify-content: center; 
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        padding-bottom: 10px;
+        gap: 15px; /* Ensures even space between cards */
+    }
+
+    /* Hide text on small screens */
+    .nav-icon-btn span { display: none; }
+    .nav-icon-btn { padding: 10px; }
+    
+    /* CHANGE 2: Make the target area larger and more square-ish */
+    :root {
+        --char-width: 280px;  /* Increased from 220px (Wider = Squarer look) */
+        --char-height: 500px; /* Increased from 360px (Taller as requested) */
+        --piece-size: 90px;
+    }
+}

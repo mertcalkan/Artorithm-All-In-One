@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pürüzsüz Tamamlama</title>
+       <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-menu" class="screen">
+        <div class="menu-content">
+            <h1>Vücut Bölümlerini Eşleştir</h1>
+            <p> Vücut parçalarını doğru yere sürükle ve karakteri oluştur!</p>
+            <button id="start-btn" class="big-btn">Başla</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <nav class="game-nav">
+            <button id="return-btn" class="nav-icon-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Ana Menü</span>
+            </button>
+            
+            <h2 id="question-title">Bebek</h2>
+            
+            <div id="progress-container">
+                <span id="current-level">1</span> / <span id="total-levels">1</span>
+            </div>
+        </nav>
+
+        <div class="play-area">
+            <div class="pieces-panel">
+                <div id="source-container" class="scrolling-wrapper"></div>
+            </div>
+
+            <div class="character-panel">
+                <div id="character-outline" class="outline-container">
+                </div>
+                
+                </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 class="modal-title">Harika!</h2>
+            <p id="modal-message-text">Karakter tamamlandı.</p>
+            
+            <div class="modal-buttons">
+                <button id="modal-home-btn" class="nav-icon-btn" style="justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </button>
+
+                <button id="modal-retry-btn" class="nav-icon-btn" style="justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                </button>
+
+                <button id="modal-next-btn" class="big-btn" style="margin: 0; padding: 10px 30px; font-size: 1.2rem;">
+                    Sonraki
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Şekillerle Oluştur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="audio-intro-car" src="assets/arabaOlustur.mp3"></audio>
+    <audio id="audio-intro-cat" src="assets/kediyiOlustur.mp3"></audio>
+    <audio id="audio-intro-face" src="assets/yuzOlustur.mp3"></audio>
+    <audio id="audio-success" src="assets/aferin.mp3"></audio>
+
+    <div id="main-menu" class="screen">
+        <h1>Şekillerle Eğlence</h1>
+        <p style="font-size: 1.5rem; color: #555; margin-bottom: 30px;">Haydi şekilleri birleştirelim!</p>
+        <button class="btn-start" onclick="startGame()">OYUNA BAŞLA</button>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        
+        <div id="top-controls">
+            <button class="btn-control btn-menu" onclick="returnToMenu()">Ana Menü</button>
+            <div class="volume-control-container">
+                <span id="volume-icon">Ses</span>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1" oninput="setVolume(this.value)">
+            </div>
+        </div>
+
+        <div id="sidebar">
+            <div class="sidebar-title">Şekil Deposu</div>
+            <div class="shape source-shape circle" data-type="circle" onmousedown="startDrag(event, 'circle')" ontouchstart="startDrag(event, 'circle')"></div>
+            <div class="shape source-shape square" data-type="square" onmousedown="startDrag(event, 'square')" ontouchstart="startDrag(event, 'square')"></div>
+            <div class="shape source-shape triangle" data-type="triangle" onmousedown="startDrag(event, 'triangle')" ontouchstart="startDrag(event, 'triangle')"></div>
+            <div class="shape source-shape rectangle" data-type="rectangle" onmousedown="startDrag(event, 'rectangle')" ontouchstart="startDrag(event, 'rectangle')"></div>
+        </div>
+
+        <div id="game-board">
+            <!-- Hedef alanlar buraya yüklenecek -->
+        </div>
+
+      
+    </div>
+
+    <div id="overlay" class="hidden">
+        <div class="modal">
+            <h2>Harika İş!</h2>
+            <p>Şekli tamamladın.</p>
+            <div class="modal-buttons">
+                <button class="btn-modal btn-repeat" onclick="repeatLevel()">Tekrar Et</button>
+                <button id="btn-next" class="btn-modal btn-next" onclick="nextLevelTrigger()">Sıradaki Soru</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

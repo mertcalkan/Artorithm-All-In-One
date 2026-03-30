@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keith Haring - Pinch & Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <div id="loading">
+        <h1>SİSTEM BAŞLATILIYOR...</h1>
+        <div class="spinner"></div>
+    </div>
+
+    <div class="ui-overlay">
+        Parmağınla Yakala ve Bırak!
+    </div>
+
+    <div class="buttons-container">
+        <button id="save-btn" class="arcade-button">KAYDET</button>
+        <button id="reset-btn" class="arcade-button">YENİLE</button>
+    </div>
+
+    <video id="webcam" autoplay playsinline></video>
+    
+    <canvas id="output_canvas"></canvas>
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

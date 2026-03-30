@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renk Avcısı 🎨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-state"> 
+    <div id="menu-screen">
+        <div id="menu-buttons-container">
+            <button class="menu-btn btn-red" onclick="startGame()">Oyuna başla</button>
+            <button class="menu-btn btn-blue">Nasıl oynanır?</button>
+        </div>
+    </div>
+
+    <div id="game-screen">
+        <div class="header-panel">
+            <h1>Puanın: <span id="score-display">0</span> ⭐</h1>
+        </div>
+
+        <div class="game-content">
+            <div id="mission-card">
+                <h3>Sıradaki Renk:</h3>
+                <div id="target-text">Yükleniyor...</div>
+                <button class="skip-btn" onclick="skipObject()">Bunu Bulamadım (Pas Geç) ⏭️</button>
+            </div>
+
+            <br>
+
+            <div id="video-wrapper">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="overlay-canvas"></canvas>
+            </div>
+
+            <div id="status-bar">🔍 Rengi kameranın ortasındaki kutuya göster...</div>
+        </div>
+    </div>
+
+    <div id="popup-overlay">
+        <div class="popup-content">
+            <h1>🌟 HARİKA! 🌟</h1>
+            <p id="vlm-description"></p>
+            <button class="next-btn" onclick="closePopup()">Sonraki Renge Geç ➡️</button>
+        </div>
+    </div>
+
+    <canvas id="hidden-canvas" style="display:none;"></canvas>
+
+    <script src="colors.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

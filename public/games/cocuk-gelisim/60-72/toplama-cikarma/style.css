@@ -1,0 +1,322 @@
+:root {
+    --bg-dark: #77098e;
+    --bg-mid: #9011a8;
+    --bg-light: #9e1eb1;
+    --btn-purple-light: #d69ae5;
+    --btn-text-dark: #4a0558;
+    --menu-card-bg: #e0aaff;
+    --white: #ffffff;
+    --correct-color: #2ecc71;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-image: url("./assets/background_desktop.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- MAIN MENU --- */
+.main-title {
+    color: var(--white);
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--menu-card-bg);
+    width: 180px;
+    height: 240px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 6px solid var(--white);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.card:active {
+    transform: scale(0.95);
+}
+
+.icon-circle i {
+    font-size: 4rem;
+    color: var(--bg-dark);
+}
+.card .label {
+    font-size: 1.5rem;
+    color: var(--bg-dark);
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+/* --- GAME SCREEN --- */
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--white);
+    color: var(--bg-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.left-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* --- SES ÇUBUĞU (SLIDER) DÜZENLEMESİ --- */
+.volume-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Yuvarlak butonun tasarımı (Chrome, Safari, Edge) */
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-dark) !important; /* Kırmızı yerine ana mor renk */
+    cursor: pointer;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Yuvarlak butonun tasarımı (Firefox) */
+#volume-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-dark) !important;
+    cursor: pointer;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.score-display {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.question-area {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 20px;
+    width: 95%;
+    max-width: 600px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 0px #bfaee3;
+}
+
+.visual-equation {
+    font-size: 2.5rem;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.emoji-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 40%;
+}
+
+.operator-display {
+    color: var(--bg-light);
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 10px;
+}
+
+.text-equation {
+    font-size: 3rem;
+    color: var(--bg-dark);
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.option-btn {
+    background: var(--btn-purple-light);
+    color: var(--btn-text-dark);
+    border: none;
+    border-radius: 20px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    height: 90px;
+    cursor: pointer;
+    box-shadow: 0 6px 0px rgba(0, 0, 0, 0.1);
+}
+
+.option-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(119, 9, 142, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    width: 85%;
+    max-width: 400px;
+}
+
+#modal-message {
+    color: var(--bg-mid);
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+.modal-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    color: white;
+}
+.modal-btn.next {
+    background: var(--correct-color);
+    min-width: 120px;
+}
+.modal-btn.repeat {
+    background: var(--bg-light);
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    .card {
+        width: 140px;
+        height: 180px;
+    }
+    .visual-equation {
+        font-size: 1.8rem;
+    }
+    .text-equation {
+        font-size: 2.2rem;
+    }
+    .option-btn {
+        height: 70px;
+        font-size: 2rem;
+    }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+    animation: popIn 0.5s ease-out forwards;
+}

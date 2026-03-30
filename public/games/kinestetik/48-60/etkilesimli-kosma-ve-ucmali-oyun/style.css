@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    overflow: hidden;
+}
+/* Video elementini sayfanın tamamını kaplayacak şekilde en arkaya yerleştir */
+#webcam {
+    /* Videoyu sağ üst köşede küçük bir kutu yap */
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 240px; /* Genişlik */
+    height: 180px; /* Yükseklik */
+    border-radius: 10px;
+    border: 3px solid white;
+    z-index: 10; /* Her zaman en üstte */
+}
+/* Canvas'ın pozisyonunu sıfırla, artık overlay değil */
+#game-canvas {
+    display: block;
+}
+#ui-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1; /* En öndeki katman */
+}

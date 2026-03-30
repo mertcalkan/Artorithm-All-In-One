@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<script src="https://openprocessing.org/openprocessing_sketch.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+	<script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+	<script src="https://p5play.org/v3/planck.min.js"></script>
+	<script src="https://p5play.org/v3/p5play.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+    <div id="control-panel">
+        <h3>Arka Plan Seç</h3>
+        
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="bgSelect" value="none" checked onchange="changeBackground(this.value)">
+                Desen 1 (Kamera)
+            </label>
+            <label>
+                <input type="radio" name="bgSelect" value="bg1" onchange="changeBackground(this.value)">
+                Desen 2
+            </label>
+            <label>
+                <input type="radio" name="bgSelect" value="bg2" onchange="changeBackground(this.value)">
+                Desen 3
+            </label>
+        </div>
+
+        <hr style="border: 1px dashed #000; width: 100%; margin: 15px 0;">
+        
+        <h3>Resmi Kaydetme Türünü Seç</h3>
+        <div class="radio-group" id="saveModeGroup">
+            <label>
+                <input type="radio" name="saveMode" value="standard" checked>
+                Standart Kaydetme
+            </label>
+            <label class="conditional-option">
+                <input type="radio" name="saveMode" value="segmentation" disabled>
+                Selfie Segmentation
+            </label>
+            <label class="conditional-option">
+                <input type="radio" name="saveMode" value="bg_selfie" disabled>
+                Arka Planlı Selfie
+            </label>
+        </div>
+        <div class="button-group" style="margin-top: 20px;">
+            <button onclick="changePuppetColor()" class="action-btn">Renk Değiştir</button>
+            <button onclick="saveWithLogos()" class="action-btn save-btn">Resmi Kaydet</button>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+    <script src="ui_manager.js"></script>
+</body>
+</html>

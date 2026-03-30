@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayıları Sayalım</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <div class="menu-content">
+            <h1>Sayı Macerası!</h1>
+            <p>Hayvanları sayabilir misin?</p>
+            <button id="start-btn" class="game-btn">Oyuna Başla</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="ui-bar">
+            <button id="back-btn" class="nav-btn">⬅ Menü</button>
+            <div class="progress">Soru: <span id="question-count">1</span></div>
+        </div>
+
+        <div class="instruction-box">
+            <p id="instruction-text">Doğru sayıyı bul.</p>
+        </div>
+        
+        <div id="feedback-message" class="feedback-text hidden"></div>
+
+        <div class="game-area">
+            <div class="options-container" id="options-container">
+                </div>
+
+            <div class="card-container">
+                <div id="drop-zone" class="drop-zone">
+                    <div id="object-container" class="object-grid">
+                        </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="success-overlay" class="hidden">
+            <div class="star-burst">⭐ Harikasın! ⭐</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

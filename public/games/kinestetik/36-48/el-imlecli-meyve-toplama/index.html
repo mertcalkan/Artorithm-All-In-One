@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepeti Doldur</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <h1 class="game-title">Sepeti<br>Doldur</h1>
+        <div class="buttons">
+            <button id="btn-start" class="btn btn-green">
+                <span class="play-icon">▶</span> Oyuna Başla
+            </button>
+            <button id="btn-how-to" class="btn btn-orange">Nasıl Oynanır?</button>
+        </div>
+    </div>
+
+    <div id="howto-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <button class="close-btn" id="btn-close-howto">✖</button>
+            <h2 style="color: #FF7F50;">Nasıl Oynanır?</h2>
+            <ul class="howto-list">
+                <li>Kameranıza erişim izni verin.</li>
+                <li>Elinizi kamerada göstererek ekrandaki 🖐 imlecini kontrol edin.</li>
+                <li>Sadece ağaçlardaki meyvelerin üzerine gelerek onları alın.</li>
+                <li>Aldığınız meyveyi, doğru ağacın altındaki sepete sürükleyerek bırakın.</li>
+                <li>Yabancı objelere (toplara) dokunmayın, onları sepete koyamazsınız.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <canvas id="gameCanvas"></canvas>
+        <video id="webcam" autoplay playsinline style="display: none;"></video>
+        
+        <div id="loading" class="overlay-text">Kamera Hazırlanıyor...</div>
+    </div>
+
+    <div id="popup-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <h2>Tebrikler!</h2>
+            <p>Bölümü başarıyla tamamladın.</p>
+            <div class="buttons">
+                <button id="btn-retry" class="btn btn-orange">Tekrarla</button>
+                <button id="btn-next" class="btn btn-green">Sonraki Etap</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

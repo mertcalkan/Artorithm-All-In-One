@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nesneleri Topla</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="menu-screen" class="screen active">
+            <h1 class="main-title">NESNELERİ TOPLA</h1>
+            <div class="card-container">
+                <div class="card" onclick="startGame('addition')">
+                    <div class="icon-circle"><i class="fa-solid fa-plus"></i></div>
+                    <div class="label">TOPLAMA</div>
+                </div>
+                <div class="card" onclick="startGame('subtraction')">
+                    <div class="icon-circle"><i class="fa-solid fa-minus"></i></div>
+                    <div class="label">ÇIKARMA</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <button class="nav-btn left-btn" onclick="goHome()">
+                <i class="fa-solid fa-house"></i>
+            </button>
+            
+            <div class="score-display">Soru: <span id="question-count">1</span></div>
+            
+            <div class="volume-container">
+                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1" oninput="updateVolume(this.value)">
+                <button class="nav-btn" id="audio-toggle-btn" onclick="toggleAudio()">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+
+            <div class="question-area">
+                <div id="visual-equation" class="visual-equation"></div>
+                <div id="text-equation" class="text-equation"></div>
+            </div>
+
+            <div class="options-container" id="options-container"></div>
+            
+            </div>
+
+    </div>
+
+    <div id="feedback-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-message">Harika! Doğru Bildin</h2>
+            <div class="modal-buttons">
+                <button class="modal-btn repeat" onclick="closeModalAndRepeat()">
+                    <i class="fa-solid fa-rotate-right"></i> Tekrar
+                </button>
+                <button id="next-btn" class="modal-btn next" onclick="nextQuestion()">
+                    İleri <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

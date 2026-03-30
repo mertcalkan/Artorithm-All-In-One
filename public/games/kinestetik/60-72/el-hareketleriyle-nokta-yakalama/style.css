@@ -1,0 +1,87 @@
+/* --- Genel Sıfırlama ve Body Stilleri --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+    color: #333;
+    padding: 20px;
+}
+
+/* DEĞİŞİKLİK: Ana içerik konteynerini ortalamak için yeni kural */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+
+/* --- Başlık ve Açıklama Stilleri --- */
+h1 {
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #2c3e50;
+    text-align: center; /* Metni kendi bloğu içinde ortala */
+}
+
+p {
+    font-weight: 500;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #7f8c8d;
+    margin-top: 5px;
+    margin-bottom: 25px;
+    max-width: 500px;
+    text-align: center; /* Metni kendi bloğu içinde ortala */
+}
+
+/* --- Canvas Taşıyıcı --- */
+#canvas-container {
+    width: 100%;
+    max-width: 800px; /* Oyunun orijinal eni */
+    display: flex; /* İçindeki canvas'ın tam oturmasını sağlar */
+    justify-content: center; /* Yatayda ortalar */
+}
+
+
+/* --- Oyun Alanı (Canvas) Stilleri --- */
+canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Buton Stilleri --- */
+#restart-button {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 30px;
+    margin-top: 30px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #3498db, #8e44ad);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#restart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+#restart-button:active {
+    transform: translateY(-1px);
+}

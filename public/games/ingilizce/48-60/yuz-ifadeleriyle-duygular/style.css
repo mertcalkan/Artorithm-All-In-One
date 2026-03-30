@@ -1,0 +1,417 @@
+/* -----------------------------
+   New Styles based on Screenshot
+   ----------------------------- */
+
+:root {
+  --primary-blue: #007BFF; /* Clean blue from screenshot buttons */
+  --primary-blue-dark: #0056b3;
+  --bg-color: #F8F9FA;    /* Light gray page background */
+  --card-bg: #FFFFFF;     /* White for cards */
+  --text-dark: #212529;
+  --text-muted: #6C757D;
+  --border-color: #E9ECEF;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* -----------------------------
+   YENİ EKRAN YÖNETİMİ
+   ----------------------------- */
+#entry-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  margin-top: 40px;
+}
+
+#game-screen {
+  display: none; /* Varsayılan olarak gizli */
+  width: 100%;
+}
+
+/* -----------------------------
+   Header
+   ----------------------------- */
+
+.header {
+  width: 100%;
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 25px;
+  border-radius: 12px;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.status {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-color);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* -----------------------------
+   Main Layout
+   ----------------------------- */
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto; /* Konteyneri ortala */
+}
+
+.game-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* -----------------------------
+   Video Card (Left)
+   ----------------------------- */
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-top: 75%; /* 4:3 Aspect ratio */
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#video, #overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#video {
+  /* This element is hidden, but used as source */
+  display: none;
+}
+
+/* -----------------------------
+   Info Card (Right)
+   ----------------------------- */
+
+.info-card {
+  justify-content: space-around;
+}
+
+.target-emotion, .detection-result, .feedback {
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.target-emotion {
+  background-color: #E7F3FF; /* Light blue */
+  border: 1px solid #B8D8FF;
+}
+
+.target-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+#targetWord {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+#targetHint {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.detection-result {
+  background-color: #F8F9FA;
+  border: 1px solid var(--border-color);
+}
+
+.detection-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+#detected {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  min-height: 48px;
+}
+
+.confidence-meter {
+  margin-top: 10px;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.confidence-level {
+  height: 100%;
+  background: var(--primary-blue);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.feedback {
+  background-color: #F8F9FA;
+  border: 1px solid var(--border-color);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-controls {
+  display: flex;
+  gap: 15px;
+}
+
+/* -----------------------------
+   Buttons (Styled like screenshot)
+   ----------------------------- */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1; /* Make buttons grow */
+}
+
+.btn-primary {
+  background: var(--primary-blue);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-blue-dark);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #E7F3FF; /* Light blue tint */
+}
+
+button:disabled {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  border-color: var(--border-color);
+  cursor: not-allowed;
+}
+
+/* YENİ: Giriş ekranı butonu */
+.btn-large {
+  padding: 16px 40px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  width: 50%;
+  max-width: 300px;
+  flex: none; /* flex: 1'i geçersiz kıl */
+}
+
+
+/* Specific button groups */
+.video-card .controls {
+  display: flex;
+  gap: 15px;
+}
+
+/* -----------------------------
+   Instructions Card
+   ----------------------------- */
+.instructions {
+  margin-top: 0;
+  width: 100%; /* Giriş ekranında tam genişlik al */
+}
+
+/* YENİ: Giriş ekranındaki talimat kartına boşluk ver */
+#entry-screen .instructions {
+  margin-bottom: 25px;
+}
+
+.instructions h2 {
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.instructions ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.instructions li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.instructions li strong {
+  color: var(--text-dark);
+}
+
+.emotion-tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.emotion-tip {
+  background: var(--bg-color);
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+.emotion-tip h3 {
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.emotion-tip p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+
+/* -----------------------------
+   Modal & Responsive
+   ----------------------------- */
+
+#celebrate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#celebrate.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.celebration-text {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--primary-blue);
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@media (max-width: 960px) {
+  .game-area {
+    grid-template-columns: 1fr;
+  }
+  .header-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  .card {
+    padding: 15px;
+  }
+  #targetWord {
+    font-size: 2.2rem;
+  }
+  #detected {
+    font-size: 1.8rem;
+  }
+  .controls, .info-controls {
+    flex-direction: column;
+  }
+  .emotion-tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}

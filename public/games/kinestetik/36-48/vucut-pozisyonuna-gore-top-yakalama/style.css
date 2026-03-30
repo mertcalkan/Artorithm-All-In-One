@@ -1,0 +1,190 @@
+/* Genel Ayarlar ve Tam Ekran Yapılandırması */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Baloo 2', cursive, sans-serif;
+  overflow: hidden; 
+  background-color: #171542; 
+}
+
+/* Ana Menü Konteyneri */
+#main-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/games/kinestetik/36-48/vucut-pozisyonuna-gore-top-yakalama/image.png');
+  background-size: cover; 
+  background-position: top center; 
+  background-repeat: no-repeat;
+  background-color: #171542; 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 20;
+}
+
+/* Butonların bulunduğu alt kısım - Genişliği artırdık */
+.buttons-container {
+  display: flex;
+  flex-direction: column; 
+  gap: 12px; 
+  margin-bottom: 5%; 
+  width: 240px; /* 200px'den 240px'e çıkarıldı ki yazı sığsın */
+}
+
+/* Ortak Buton Stilleri */
+.btn {
+  width: 100%;
+  font-family: 'Baloo 2', cursive, sans-serif;
+  font-size: 1.6rem; 
+  font-weight: 800;
+  padding: 8px 15px; 
+  border-radius: 25px; 
+  cursor: pointer;
+  color: white;
+  text-transform: capitalize;
+  box-shadow: 0 5px 0px rgba(0, 0, 0, 0.4); 
+  transition: transform 0.1s, box-shadow 0.1s;
+  white-space: nowrap; /* Yazının alt satıra inmesini kesin olarak engeller */
+}
+
+/* Tıklanma efekti */
+.btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0px rgba(0, 0, 0, 0.4);
+}
+
+/* OYUNA BAŞLA Butonu (Yeşil) */
+.btn-green {
+  background: linear-gradient(180deg, #38ea00 0%, #0ead00 100%);
+  border: 3px solid #0a7a00;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* AYARLAR / NASIL OYNANIR Butonu (Mavi) */
+.btn-blue {
+  background: linear-gradient(180deg, #3bb3ff 0%, #0073e6 100%);
+  border: 3px solid #004b99;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Oyun Ekranı UI (Sağ Üst) */
+#game-ui {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: none; 
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+}
+
+/* Skor Tabelası */
+.score-container {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #0088cc;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Oyun İçi Ayarlar Butonu */
+.settings-btn {
+  background: #ff6600;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.1s;
+}
+.settings-btn:active {
+  transform: scale(0.9);
+}
+
+/* --- POP-UP MODALLAR (ORTAK SINIFLAR) --- */
+.modal-overlay {
+  display: none; 
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  border: 5px solid #0088cc;
+  position: relative;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin: 0 0 15px 0;
+  color: #005bb5;
+  font-size: 2rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff3333;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.close-btn:active {
+  transform: scale(0.8);
+}
+
+.slider-container {
+  margin: 20px 0 30px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.slider-container input[type="range"] {
+  width: 100%;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.save-btn {
+  font-size: 1.4rem;
+  padding: 8px 20px;
+  width: 80%;
+}
+
+/* p5.js Oyun Alanı */
+#game-container {
+  display: none; 
+  width: 100%;
+  height: 100%;
+}

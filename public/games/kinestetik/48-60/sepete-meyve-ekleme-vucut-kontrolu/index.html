@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meyve Yakalama Oyunu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="main-menu" class="main-menu">
+      <div class="menu-content">
+        <div class="menu-buttons">
+          <button id="start-game-btn" class="menu-btn start-btn">
+            Oyuna Başla
+          </button>
+          <button id="how-to-play-btn" class="menu-btn how-to-btn">
+            Nasıl Oynanır?
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="how-to-play-popup" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="close-how-to">&times;</span>
+        <h2>🍎 Nasıl Oynanır?</h2>
+        <p><strong>1. Kameraya Geç:</strong> Ekranın karşısında yerini al.</p>
+        <p>
+          <strong>2. Hareket Et:</strong> Sepeti sağa sola kaydırmak için
+          vücudunu kullan.
+        </p>
+        <p>
+          <strong>3. Puanları Yakala:</strong> Düşen meyveleri sepette topla,
+          her biri tam 10 puan!
+        </p>
+      </div>
+    </div>
+
+    <div class="game-container" id="game-container" style="display: none">
+      <div class="ui-layer">
+        <div class="score-board">Skor: <span id="score">0</span></div>
+        <div id="settings-icon" class="settings-icon">
+          <svg
+            viewBox="0 0 24 24"
+            width="36"
+            height="36"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+            ></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="camera-container" id="cameraContainer">
+        <video id="input_video" autoplay playsinline></video>
+      </div>
+
+      <div id="basket" class="basket"></div>
+
+      <div id="settings-panel" class="modal">
+        <div class="modal-content settings-content">
+          <span class="close-modal" id="close-settings">&times;</span>
+          <h2>Sepet Kontrolü Ayarları</h2>
+          <div id="control-options">
+            <label>
+              <input type="radio" name="controlMethod" value="head" checked />
+              Kafa Takibi </label
+            ><br />
+            <label>
+              <input type="radio" name="controlMethod" value="body" />
+              Vücut Takibi </label
+            ><br />
+            <label>
+              <input type="radio" name="controlMethod" value="hand" />
+              El Takibi </label
+            ><br />
+            <button type="button" id="save-settings-btn" class="save-btn">
+              Kaydet
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şekil Avcıları</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    
+    <audio id="correct-sound" src="correct.mp3"></audio>
+
+    <div id="start-screen" class="screen">
+        <div class="hero-content">
+            <div class="hero-img">🎨</div>
+            <h1>Şekil Avcıları</h1>
+            <p>Bakalım şekilleri ne kadar iyi tanıyorsun?</p>
+            <button class="btn" onclick="initNewGame()">Oyuna Başla</button>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="screen hidden">
+        <header>
+            <button id="home-btn" onclick="goToHome()">
+                <span class="home-icon">🏠</span>
+                <span class="home-text">Ana Menü</span>
+            </button>
+            <div class="header-title">Şekil Avcıları</div>
+            <div class="score-badge">Puan: <span id="score">0</span></div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div class="question-section">
+                <div class="question-box">
+                    <img id="question-image" class="hidden-img" src="" alt="Soru Görseli">
+                    <div id="question-text">Soru buraya gelecek...</div>
+                </div>
+                <div class="mascot">🤔</div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen hidden centered-screen">
+        <div class="hero-img">🏆</div>
+        <h1>Tebrikler!</h1>
+        <p>Bütün şekilleri buldun!</p>
+        <p>Toplam Puan: <span id="final-score">0</span></p>
+        <button class="btn" onclick="initNewGame()">Tekrar Oyna</button>
+        <button class="btn btn-secondary" onclick="goToHome()">Ana Menü</button>
+    </div>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

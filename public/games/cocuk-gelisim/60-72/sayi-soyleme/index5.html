@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Number Learning Game: Number 5</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9C27B0", // Purple
+                        secondary: "#FFCA28", // Yellow/Gold
+                        "background-light": "#FFF9F5", // Warm off-white
+                        "background-dark": "#1F1D2B", // Deep dark blue-grey
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#2D2B3F",
+                        "text-light": "#4A4A4A",
+                        "text-dark": "#E0E0E0"
+                    },
+                    fontFamily: {
+                        display: ["Fredoka", "sans-serif"],
+                        body: ["Nunito", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .cute-shadow {
+            box-shadow: 0 10px 30px -10px rgba(156, 39, 176, 0.3);
+        }
+        .text-outline {
+             -webkit-text-stroke: 2px #fff;
+        }
+        .dark .text-outline {
+             -webkit-text-stroke: 2px #2D2B3F;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body min-h-screen flex items-center justify-center p-4 transition-colors duration-300">
+<main class="w-full max-w-4xl bg-card-light dark:bg-card-dark rounded-3xl shadow-2xl overflow-hidden flex flex-col relative min-h-[600px]">
+<div class="px-8 pt-8 md:px-12 md:pt-10 flex justify-between items-center z-10">
+<div class="flex items-center gap-6">
+<button aria-label="Home" class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-purple-300 p-4 rounded-2xl transition-all duration-300 hover:scale-110">
+<span class="material-icons-round text-5xl">home</span>
+</button>
+<button aria-label="Repeat" class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-purple-300 p-4 rounded-2xl transition-all duration-300 hover:scale-110">
+<span class="material-icons-round text-5xl">replay</span>
+</button>
+</div>
+<div class="flex items-center gap-6">
+<button aria-label="Microphone" class="bg-secondary/10 hover:bg-secondary/20 text-yellow-600 dark:text-yellow-400 p-4 rounded-2xl transition-all duration-300 hover:scale-110">
+<span class="material-icons-round text-5xl">mic</span>
+</button>
+<button aria-label="Audio" class="bg-secondary/10 hover:bg-secondary/20 text-yellow-600 dark:text-yellow-400 p-4 rounded-2xl transition-all duration-300 hover:scale-110">
+<span class="material-icons-round text-5xl">volume_up</span>
+</button>
+</div>
+</div>
+<div class="flex-1 px-8 pb-8 md:px-12 md:pb-12 flex flex-col relative">
+<header class="mb-4 text-left mt-6 md:mt-2">
+<h1 class="text-5xl md:text-6xl font-display font-bold text-gray-800 dark:text-white mb-2">
+                    Sayıyı Söyle
+                </h1>
+<p class="text-primary dark:text-purple-300 text-3xl md:text-4xl font-bold font-display leading-relaxed">
+                    Bu sayı kaç?
+                </p>
+</header>
+<div class="flex flex-col items-center justify-center flex-1">
+<div class="relative w-80 h-80 md:w-96 md:h-96 flex items-center justify-center group cursor-pointer transform hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-primary/10 dark:bg-primary/20 rounded-full scale-90 blur-3xl"></div>
+<svg class="w-full h-full drop-shadow-2xl z-10" fill="none" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+<path class="opacity-80" d="M160 50 Q 190 60, 180 100 T 150 150" fill="none" stroke="#FFCA28" stroke-linecap="round" stroke-width="12"></path>
+<path class="opacity-60" d="M40 180 Q 20 160, 30 120" fill="none" stroke="#FFCA28" stroke-linecap="round" stroke-width="8"></path>
+<text fill="#9C27B0" font-family="'Fredoka', sans-serif" font-size="220" font-weight="600" text-anchor="middle" x="100" y="200">5</text>
+<g transform="translate(0, 5)">
+<circle cx="85" cy="135" fill="#333" r="7"></circle>
+<circle cx="125" cy="135" fill="#333" r="7"></circle>
+<circle cx="78" cy="145" fill="#FF8A80" opacity="0.6" r="8"></circle>
+<circle cx="132" cy="145" fill="#FF8A80" opacity="0.6" r="8"></circle>
+<path d="M95 145 Q 105 155, 115 145" fill="none" stroke="#333" stroke-linecap="round" stroke-width="4"></path>
+</g>
+</svg>
+<div class="absolute top-0 right-10 text-secondary animate-bounce-slow">
+<span class="material-icons-round text-5xl">auto_awesome</span>
+</div>
+<div class="absolute bottom-10 left-0 text-secondary animate-pulse">
+<span class="material-icons-round text-4xl">star</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

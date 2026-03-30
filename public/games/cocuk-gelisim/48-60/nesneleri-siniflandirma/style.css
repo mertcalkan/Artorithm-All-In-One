@@ -1,0 +1,452 @@
+/* Import Outfit Font */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap");
+
+:root {
+    --bg-color: #1a237e; /* Dark Blue */
+    --text-color: #ffffff;
+    --primary-btn-color: #ffca28; /* Amber */
+    --primary-btn-hover: #ffb300;
+    --secondary-btn-color: #42a5f5; /* Blue */
+    --secondary-btn-hover: #1e88e5;
+    --drop-zone-border: #f48fb1; /* Pink dashed */
+    --font-family: "Outfit", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none; /* Prevent text selection during drag */
+    font-family: "Outfit", sans-serif !important;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    /* Dalgalı halka (radial-gradient) motifleri buradan tamamen temizlendi. */
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Main Menu */
+.menu-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    max-width: 90%;
+    width: 500px;
+}
+
+.menu-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.info-section {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    font-family: var(--font-family);
+    font-size: 1.2rem;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+    font-weight: 600;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.primary-btn {
+    background-color: var(--primary-btn-color);
+    color: #333;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-btn-hover);
+    box-shadow: 0 4px 15px rgba(255, 202, 40, 0.4);
+}
+
+.secondary-btn {
+    background-color: var(--secondary-btn-color);
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: var(--secondary-btn-hover);
+    box-shadow: 0 4px 15px rgba(66, 165, 245, 0.4);
+}
+
+/* Game Screen */
+.game-header {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.icon-btn {
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.sound-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#volume-slider {
+    width: 100px;
+    cursor: pointer;
+}
+
+.question-area {
+    margin-top: 80px;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 5;
+}
+
+.question-area h2 {
+    font-size: 2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.game-area {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Distribute space */
+    align-items: center;
+    padding-bottom: 40px;
+}
+
+.items-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    min-height: 150px;
+    align-items: center;
+}
+
+.draggable-item {
+    cursor: grab;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.draggable-item:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+/* Shapes */
+.shape {
+    display: inline-block;
+    background-size: cover;
+    background-position: center;
+    /* Ensure regular aspect ratios */
+    aspect-ratio: 1 / 1;
+}
+
+.shape.circle {
+    border-radius: 50%;
+}
+
+.shape.triangle {
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background-color: currentColor; /* Use background instead of border hack */
+}
+
+.shape.square {
+    border-radius: 8px;
+}
+
+.shape.rectangle {
+    aspect-ratio: 3 / 2; /* Not generic, but consistent */
+    border-radius: 8px;
+}
+
+.shape.hexagon {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.shape.pentagon {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+.shape.star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Drop Zones */
+.drop-zones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows boxes to wrap to next line on small screens */
+    width: 95%;
+    max-width: 1200px;
+    gap: 15px;
+    margin: 0 auto;
+}
+
+.drop-zone {
+    /* Responsive sizing: scales down based on screen width */
+    flex: 1 1 150px; 
+    max-width: 200px;
+    min-height: 150px;
+    border: 3px dashed var(--drop-zone-border);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.drop-zone.drag-over {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+    border-color: #fff;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    color: #333;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Loading Button State */
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    right: 15px;
+    margin-top: -10px;
+    border: 2px solid #333;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .menu-content h1 {
+        font-size: 2rem;
+    }
+
+    .drop-zones {
+        flex-direction: row; /* Keep side by side if possible, or stack if too small */
+        gap: 10px;
+    }
+
+    .drop-zone {
+        width: 45%;
+        height: 120px;
+    }
+
+    .items-container {
+        gap: 20px;
+    }
+
+    .question-area h2 {
+        font-size: 1.5rem;
+    }
+}
+/* Target Zone Flashing Effect */
+.target-flash {
+    border-color: #fff !important;
+    animation: flash-border 1s infinite alternate;
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+@keyframes flash-border {
+    from {
+        box-shadow: 0 0 5px #fff;
+        border-style: dashed;
+    }
+    to {
+        box-shadow: 0 0 20px #ffca28;
+        border-style: solid;
+    }
+}
+
+/* Animated Guide Arrow */
+.guide-arrow {
+    position: absolute;
+    top: -50px;
+    font-size: 40px;
+    color: #ffca28;
+    font-weight: bold;
+    animation: bounce-arrow 0.8s infinite;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+@keyframes bounce-arrow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Adjust Drop Zone to contain multiple items */
+.drop-zone {
+    min-width: 220px;
+    min-height: 180px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    position: relative;
+    padding: 10px;
+}
+
+/* Error feedback */
+.shake {
+    animation: shake-anim 0.5s;
+}
+
+@keyframes shake-anim {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .drop-zone {
+        flex: 1 1 100px; /* Smaller boxes on mobile */
+        min-height: 100px;
+    }
+    
+    .items-container {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}

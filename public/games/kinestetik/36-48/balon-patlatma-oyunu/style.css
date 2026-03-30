@@ -1,0 +1,194 @@
+:root {
+  --primary-blue: #007bff;
+  --primary-blue-dark: #0056b3;
+  --primary-orange: #ff9f43;
+  --primary-orange-dark: #ff7600;
+  --bg-color: #f8f9fa;
+  --text-dark: #212529;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  font-family: 'Fuzzy Bubbles', cursive;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url('./bg-desktop.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-dark);
+}
+
+#main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85); 
+  padding: 3rem 4rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  max-width: 450px; 
+  width: 90%;
+  text-align: center;
+}
+
+.game-title {
+  font-size: 3.5rem;
+  color: var(--primary-blue-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.menu-btn {
+  font-family: 'Fuzzy Bubbles', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-soft);
+}
+
+.menu-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.menu-btn.primary {
+  background-color: var(--primary-orange);
+  color: white;
+}
+
+.menu-btn.primary:hover {
+  background-color: var(--primary-orange-dark);
+}
+
+.menu-btn.secondary {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.menu-btn.secondary:hover {
+  background-color: var(--primary-blue-dark);
+}
+
+main#game-main {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: transparent; 
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sound-btn {
+  position: absolute;
+  top: 20px;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--primary-blue);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s;
+}
+
+#sound-toggle {
+  right: 20px;
+}
+
+.sound-btn:hover {
+  transform: scale(1.1);
+  background-color: white;
+}
+
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+}
+
+#loading-message {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-blue-dark);
+}
+
+#how-to-play-modal, #settings-modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.modal-content {
+  background: white;
+  padding: 3rem;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+}
+.modal-content h2 { color: var(--primary-blue-dark); }
+.modal-content p { font-size: 1.2rem; margin-bottom: 2rem; }
+
+.settings-options {
+  text-align: left;
+  margin: 1.5rem 0 2rem 0;
+  font-size: 1.25rem;
+}
+.settings-options label {
+  display: block;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+.settings-options input {
+  margin-right: 10px;
+  transform: scale(1.2);
+  cursor: pointer;
+}

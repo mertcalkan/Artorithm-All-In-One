@@ -1,0 +1,127 @@
+/* Sağladığınız root renkleri */
+:root {
+  --primary-blue: #007bff;
+  --primary-blue-dark: #0056b3;
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-dark: #212529;
+  --text-muted: #6c757d;
+  --border-color: #e9ecef;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: 'Urbanist', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 2rem; /* Masaüstü için üst boşluk */
+}
+
+main {
+  width: 90%;
+  /* Oyun alanını genişletmek için max-width artırıldı */
+  max-width: 1024px;
+  text-align: center;
+}
+
+h1 {
+  color: var(--primary-blue-dark);
+  font-weight: 700;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  /* Masaüstü için varsayılan 16:9 en-boy oranı */
+  aspect-ratio: 16 / 9;
+  background-color: #000; /* Video yüklenirken siyah arka plan */
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden; /* Canvas'ın kenarlardan taşmasını engeller */
+}
+
+/* p5.js canvas'ı bu konteynere tam oturacak */
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  border-radius: 12px;
+}
+
+#loading-message {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+#start-button {
+  display: none; /* JavaScript ile gösterilecek */
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#start-button:hover {
+  background-color: var(--primary-blue-dark);
+}
+
+/* Video elementini gizli tutuyoruz, p5.js onu canvas'a çizecek */
+#webcam {
+  display: none;
+}
+
+/* === YENİ EKLENEN MOBİL UYUMLULUK KODU === */
+
+@media (max-width: 768px) {
+  body {
+    /* Mobil cihazlarda üst boşluğu azalt */
+    padding-top: 1rem;
+  }
+
+  main {
+    /* Ekranın daha fazlasını kullan */
+    width: 98%;
+  }
+
+  #game-container {
+    /* Mobil (dikey) ekranlar için en-boy oranını 3:4 yap */
+    aspect-ratio: 3 / 4;
+  }
+
+  h1 {
+    font-size: 1.8rem; /* Başlığı biraz küçült */
+  }
+
+  #start-button {
+    font-size: 1.1rem;
+    padding: 0.8rem 1.5rem;
+  }
+}

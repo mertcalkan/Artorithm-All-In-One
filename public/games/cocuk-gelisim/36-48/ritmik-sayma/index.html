@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritmik Sayma Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="main-menu" class="screen">
+        <div class="menu-content">
+            <h1>Ritmik Sayma</h1>
+            <p>Hangi saymayı öğrenmek istersin?</p>
+            
+            <div class="mode-selection">
+                <div class="mode-card" onclick="selectGameMode(1)">
+                    <div class="card-icon">1️⃣</div>
+                    <h3>Birer Sayma</h3>
+                    <p>1, 2, 3...</p>
+                </div>
+                <div class="mode-card" onclick="selectGameMode(2)">
+                    <div class="card-icon">2️⃣</div>
+                    <h3>İkişer Sayma</h3>
+                    <p>2, 4, 6...</p>
+                </div>
+                <div class="mode-card" onclick="selectGameMode(3)">
+                    <div class="card-icon">3️⃣</div>
+                    <h3>Üçer Sayma</h3>
+                    <p>3, 6, 9...</p>
+                </div>
+            </div>
+            
+            <div class="mascot-placeholder">🐞</div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <header>
+            <button id="home-btn" class="icon-btn">🏠</button>
+            <div id="instruction-panel">
+                <button id="replay-voice-btn">🔊</button>
+                <span id="instruction-text">Yükleniyor...</span>
+            </div>
+        </header>
+
+        <div id="active-gameplay-area">
+            <main class="game-area">
+                <div class="track-container">
+                    <div id="drop-zones" class="zones-row"></div>
+                </div>
+            </main>
+
+            <footer class="number-bank-container">
+                <div id="number-bank" class="wood-plank"></div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Harika İş! 🎉</h2>
+            <p>Doğru sıraladın.</p>
+            <div class="modal-actions">
+                <button id="replay-btn" class="secondary-btn">🔄 Tekrar Et</button>
+                <button id="next-level-btn" class="primary-btn">Yeni Soru ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

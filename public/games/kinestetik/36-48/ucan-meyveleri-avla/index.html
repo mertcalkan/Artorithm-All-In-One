@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uçan Meyveleri Topla</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+
+    <div id="main-menu" class="screen active">
+        <h1 class="game-title">Uçan Meyveleri<br>Topla</h1>
+        <div class="buttons">
+            <button id="btn-start" class="btn btn-green">
+                <span class="play-icon">▶</span> Oyuna Başla
+            </button>
+            <button id="btn-how-to" class="btn btn-orange">Nasıl Oynanır?</button>
+        </div>
+    </div>
+
+    <div id="howto-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <button class="close-btn" id="btn-close-howto">✖</button>
+            <h2 style="color: #FF7F50;">Nasıl Oynanır?</h2>
+            <ul class="howto-list">
+                <li>Kameranıza erişim izni verin.</li>
+                <li>Elinizi kamerada göstererek ekrandaki sepeti kontrol edin.</li>
+                <li>Havada uçuşan meyveleri sepetinizle yakalamaya çalışın.</li>
+                <li>Yabancı objelerden (toplardan) kaçının.</li>
+                <li>Her 12 meyvede bir sepet dolar. 5 sepeti doldur ve oyunu kazan!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <canvas id="gameCanvas"></canvas>
+        
+        <video id="webcam" class="webcam-view" autoplay playsinline></video>
+        
+        <button id="btn-sound" class="sound-toggle-btn">🔊</button>
+        
+        <div id="loading" class="overlay-text">Kamera Hazırlanıyor...</div>
+    </div>
+
+    <div id="popup-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <h2>Tebrikler!</h2>
+            <p>Bütün sepetleri başarıyla doldurdun!</p>
+            <div class="buttons">
+                <button id="btn-retry" class="btn btn-green">Yeniden Oyna</button>
+                <button id="btn-home" class="btn btn-orange">Ana Menü</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

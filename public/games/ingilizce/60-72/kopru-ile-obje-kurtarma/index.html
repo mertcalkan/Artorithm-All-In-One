@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/IDMNYU/p5.js-speech@0.0.3/lib/p5.speech.js"></script>
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+
+     <style>
+        /* Reset and full-screen setup */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevent scrollbars on mobile */
+            font-family: 'Urbanist', sans-serif;
+            background: #222; /* Dark background for better video contrast */
+            touch-action: none; /* Prevent default touch gestures (zooming, scrolling) */
+        }
+
+        /* Main game container fills the screen */
+        main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Canvas should be absolute to sit behind UI */
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* UI Elements layered on top */
+        #game-ui {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%); /* Center horizontally */
+            width: 90%; /* Responsive width */
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #command-display {
+            font-size: 1.5rem; /* Responsive font size unit */
+            font-weight: 700;
+            color: #2b67af;
+            margin-bottom: 5px;
+        }
+
+        #feedback-display {
+            font-size: 1.1rem;
+            color: #ef562f;
+            min-height: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Controls moved to bottom for easier mobile reach */
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+            pointer-events: none; /* Let clicks pass through container */
+        }
+
+        #controls button {
+            pointer-events: auto; /* Re-enable clicks for buttons */
+        }
+
+        button {
+            font-family: 'Urbanist', sans-serif;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px; /* More modern rounded look */
+            background: #2b67af;
+            color: white;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #start-btn {
+            background: #14976b;
+            font-size: 1.3rem;
+            padding: 15px 40px;
+            margin-top: 20px;
+        }
+
+        #instruction-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(240, 240, 240, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        #instruction-overlay h2 {
+            font-size: 2.5rem;
+            color: #2b67af;
+            margin-bottom: 1rem;
+        }
+
+        #instruction-overlay p {
+            font-size: 1.2rem;
+            color: #444;
+            max-width: 500px;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Highlight active mode */
+        .active-mode {
+            box-shadow: inset 0 0 0 3px white, 0 4px 6px rgba(0,0,0,0.3) !important;
+            background: #1e4a7b !important;
+        }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="instruction-overlay">
+        <h2>Hoş Geldiniz!</h2>
+        <p>
+          Komutu dinleyin ve doğru nesneyi köprünün üzerinde yakalayın.
+          <br/><br/>
+          <strong>Kamera Modu:</strong> Köprünün uçlarını kontrol etmek için baş ve işaret parmağınızı kullanın.
+          <br/>
+          <strong>Fare Modu:</strong> Köprüyü oluşturmak için ekranda iki noktaya tıklayın.
+        </p>
+        <button id="start-btn">Oyuna Başla</button>
+      </div>
+
+      <div id="game-ui">
+        <div id="command-display">Yükleniyor...</div>
+        <div id="feedback-display"></div>
+      </div>
+    </main>
+
+    <div id="controls">
+      <button id="camera-btn">Kamera Modu</button>
+      <button id="mouse-btn">Fare Modu</button>
+    </div>
+
+    <script src="sketch.js"></script>
+    <script src="bridge.js"></script>
+    <script src="gameObject.js"></script> </body>
+</html>

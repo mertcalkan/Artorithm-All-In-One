@@ -1,0 +1,679 @@
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --accent-color: #ffe66d;
+    --bg-overlay: rgba(255, 255, 255, 0.9);
+    --text-color: #292f36;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: "Lexend", sans-serif;
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url("assets/bg_mobile.jpg");
+    background-color: #f0f4f8;
+}
+
+@media (min-width: 600px) {
+    body {
+        background-image: url("assets/bg_tablet.jpg");
+    }
+}
+@media (min-width: 1024px) {
+    body {
+        background-image: url("assets/bg_desktop.jpg");
+    }
+}
+
+.app-container {
+    width: 95%;
+    height: 95%;
+    max-width: 1200px;
+    position: relative;
+    background: var(--bg-overlay);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Menu Screen */
+#menu-screen {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+}
+
+.game-title {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+    background: #fff;
+    border: 2px solid #eee;
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    max-width: 700px;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+    transition:
+        transform 0.1s,
+        box-shadow 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.primary-btn {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    padding: 18px 60px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 6px 0 #e6c200;
+    border: 2px solid #fff;
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 35px;
+    font-size: 1.4rem;
+    border-radius: 50px;
+    margin-right: 15px;
+    box-shadow: 0 4px 0 #3dbbb3;
+}
+
+.icon-btn {
+    background: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Game Header */
+.game-header {
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    z-index: 10;
+}
+
+.sound-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+#volume-slider {
+    width: 100px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Game Area */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: 60px;
+}
+
+#question-text {
+    margin-bottom: 30px;
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Drop Zone */
+.drop-zone-container {
+    width: 320px;
+    height: 320px;
+    border: 4px dashed #ccc;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    background-color: rgba(255, 255, 255, 0.5);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Highlight for Drop Zone */
+.drop-zone-container.highlight {
+    border-color: #4ecdc4;
+    background-color: rgba(78, 205, 196, 0.1);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+}
+
+.pieces-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 20px;
+    min-height: 180px;
+}
+
+.pieces-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+}
+
+/* Shapes & Dragging */
+.shape-piece {
+    width: 100px;
+    height: 200px;
+    background-color: var(--secondary-color);
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth pop */
+}
+
+.shape-piece:hover {
+    transform: scale(1.05);
+}
+
+.shape-piece.dragging {
+    cursor: grabbing;
+    z-index: 1000;
+    opacity: 0.95;
+    transform: scale(1.1);
+    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.3));
+}
+
+/* LOCKED STATE - Force alignment */
+.shape-piece.placed {
+    cursor: default;
+    transform: none !important; /* CRITICAL: Remove scale to ensure pixel-perfect alignment */
+    filter: none; /* Remove shadow to look flat like a sticker */
+    z-index: 5; /* Ensure both pieces are on same level */
+}
+
+/* Guide Arrow Animation */
+.shape-piece::after {
+    content: "\f062"; /* FontAwesome arrow-up */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    animation: bounceArrow 1.5s infinite;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.shape-piece.dragging::after,
+.shape-piece.placed::after {
+    display: none;
+}
+
+@keyframes bounceArrow {
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, -10px);
+    }
+}
+
+/* Clean Shapes (Straight Edges) */
+
+/* CIRCLE */
+.circle-left {
+    width: 100px;
+    height: 200px;
+    border-radius: 200px 0 0 200px;
+    background: var(--primary-color);
+}
+.circle-right {
+    width: 100px;
+    height: 200px;
+    border-radius: 0 200px 200px 0;
+    background: var(--primary-color);
+}
+.target-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px dashed #bbb;
+    opacity: 0.4;
+}
+
+/* SQUARE */
+.square-left {
+    width: 100px;
+    height: 200px;
+    background: var(--accent-color);
+}
+.square-right {
+    width: 100px;
+    height: 200px;
+    background: var(--accent-color);
+}
+.target-square {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed #bbb;
+    opacity: 0.4;
+}
+
+/* TRIANGLE */
+.triangle-left {
+    width: 100px;
+    height: 200px;
+    background: var(--secondary-color);
+    clip-path: polygon(0 100%, 100% 100%, 100% 0);
+    position: relative;
+}
+
+.triangle-right {
+    width: 100px;
+    height: 200px;
+    background: var(--secondary-color);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    position: relative;
+}
+
+.target-triangle {
+    width: 200px;
+    height: 200px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: #ccc;
+    opacity: 0.4;
+    position: relative;
+}
+#target-shape {
+    position: relative; /* Necessary for pieces to snap inside */
+    box-sizing: border-box;
+}
+/* RECTANGLE */
+.rect-left {
+    width: 140px;
+    height: 160px;
+    background: #9b5de5;
+}
+.rect-right {
+    width: 140px;
+    height: 160px;
+    background: #9b5de5;
+}
+.target-rect {
+    width: 280px;
+    height: 160px;
+    border: 3px dashed #bbb;
+    opacity: 0.4;
+}
+
+/* Popup */
+.popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.popup-content {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stars {
+    color: #ffd700;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+#transition-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#transition-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+/* --- NEW SHAPES (Add to your existing shape styles) --- */
+
+/* STAR (Yıldız) */
+.star-left {
+    width: 100px;
+    height: 200px;
+    background: #ffd93d;
+    clip-path: polygon(100% 0, 80% 35%, 100% 70%, 42% 91%, 64% 57%, 0 35%, 78% 35%);
+}
+.star-right {
+    width: 100px;
+    height: 200px;
+    background: #ffd93d;
+    clip-path: polygon(0 0, 20% 35%, 0 70%, 58% 91%, 36% 57%, 100% 35%, 22% 35%);
+}
+.target-star {
+    width: 200px;
+    height: 200px;
+    opacity: 0.4;
+    background: #ccc;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* HEART (Kalp) */
+.heart-left {
+    width: 100px;
+    height: 200px;
+    background: #ff6b6b;
+    border-radius: 100px 0 0 50px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 70%); /* Simplified clip */
+}
+/* Refined Heart Shape using purely radial borders for smoother look */
+.heart-left {
+    width: 100px;
+    height: 160px;
+    background: #ff6b6b;
+    border-radius: 80px 0 0 80px;
+    transform-origin: 100% 100%;
+}
+.heart-right {
+    width: 100px;
+    height: 160px;
+    background: #ff6b6b;
+    border-radius: 0 80px 80px 0;
+    transform-origin: 0 100%;
+}
+/* We use a mask for the target to look like a heart */
+.target-heart {
+    width: 200px;
+    height: 160px;
+    opacity: 0.4;
+    border: 3px dashed #bbb;
+    position: relative;
+}
+.target-heart::before,
+.target-heart::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 160px;
+    background: #ccc;
+    border-radius: 80px 0 0 80px;
+    left: 0;
+}
+.target-heart::after {
+    left: 100px;
+    border-radius: 0 80px 80px 0;
+}
+
+/* TRAPEZOID (Yamuk) */
+.trapezoid-left {
+    width: 120px;
+    height: 160px;
+    background: #6bcb77;
+    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.trapezoid-right {
+    width: 120px;
+    height: 160px;
+    background: #6bcb77;
+    clip-path: polygon(0 0, 60% 0, 100% 100%, 0 100%);
+}
+.target-trapezoid {
+    width: 240px;
+    height: 160px;
+    opacity: 0.4;
+    border: 3px dashed #bbb;
+    /* Visual representation helper if needed */
+}
+
+/* HEXAGON (Altıgen) */
+.hexagon-left {
+    width: 100px;
+    height: 180px;
+    background: #4d96ff;
+    clip-path: polygon(0 50%, 50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+.hexagon-right {
+    width: 100px;
+    height: 180px;
+    background: #4d96ff;
+    clip-path: polygon(100% 50%, 50% 0, 0 0, 0 100%, 50% 100%);
+}
+.target-hexagon {
+    width: 200px;
+    height: 180px;
+    opacity: 0.4;
+    background: #ccc;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/* X */
+.x-left {
+    width: 100px;
+    height: 180px;
+    background: #9b5de5;
+    clip-path: polygon(100% 20%, 20% 0, 0 30%, 40% 50%, 0 80%, 20% 100%, 100% 80%);
+}
+.x-right {
+    width: 100px;
+    height: 180px;
+    background: #9b5de5;
+    clip-path: polygon(0 20%, 80% 0, 100% 30%, 60% 50%, 100% 80%, 80% 100%, 0 80%);
+}
+.target-X {
+    width: 200px;
+    height: 180px;
+    opacity: 0.4;
+    background: #ccc;
+    clip-path: polygon(
+        50% 20%,
+        10% 0,
+        0 30%,
+        20% 50%,
+        0 80%,
+        10% 100%,
+        50% 80%,
+        90% 100%,
+        100% 80%,
+        80% 50%,
+        100% 30%,
+        90% 0,
+        50% 20%
+    );
+}
+
+/* --- RESPONSIVE FIXES (Add to end of style.css) --- */
+
+@media (max-width: 768px) {
+    /* 1. Adjust Layout Spacing */
+    .game-area {
+        justify-content: space-evenly; /* Better vertical distribution */
+        padding-top: 50px; /* Make room for header but less gap */
+    }
+
+    /* 2. Smaller Question Text */
+    #question-text {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    /* 3. Smaller Drop Zone */
+    .drop-zone-container {
+        width: 240px;
+        height: 240px;
+        margin-bottom: 20px; /* Reduce gap between box and pieces */
+    }
+
+    /* 4. Scale Down Target Shapes inside the zone */
+    .target-circle,
+    .target-square,
+    .target-triangle,
+    
+    .target-hexagon,
+    .target-X
+    {
+        transform: scale(0.8); /* Shrink visual targets to fit smaller box */
+    }
+    .target-rect,
+    .target-trapezoid {
+        transform: scale(0.7); /* These are wider, shrink more */
+    }
+
+    /* 5. Pieces Container */
+    .pieces-wrapper {
+        min-height: 140px;
+        align-items: flex-start; /* Align to top to save space */
+    }
+
+    .pieces-container {
+        gap: 30px; /* Bring pieces closer together */
+    }
+
+    /* 6. Smaller Pieces */
+    .shape-piece {
+        transform: scale(0.8); /* Scale down drag pieces */
+        transform-origin: center top; /* Scale from top so they don't push down */
+    }
+
+    /* Adjust dragging state to be slightly larger than the small mobile size */
+    .shape-piece.dragging {
+        transform: scale(1) !important;
+    }
+
+    /* 7. Header adjustments */
+    .game-header {
+        padding: 15px;
+    }
+    .icon-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+    .sound-controls {
+        padding: 5px 10px;
+    }
+    #volume-slider {
+        width: 70px;
+    }
+}
+
+/* Super Small Screens (iPhone SE, etc) */
+@media (max-height: 650px) {
+    .drop-zone-container {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 10px;
+    }
+    #question-text {
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+    }
+    .pieces-wrapper {
+        min-height: 120px;
+    }
+    .shape-piece {
+        transform: scale(0.7);
+    }
+}

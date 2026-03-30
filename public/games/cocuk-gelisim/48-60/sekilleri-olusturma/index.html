@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şekilleri Oluştur</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="menu-screen" class="screen active">
+        <div class="menu-content">
+            <h1>Şekilleri Oluştur</h1>
+            <button id="start-btn" class="primary-btn">BAŞLA</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="header">
+            <button id="home-btn" class="icon-btn">
+                <img src="assets/home.png" alt="Anasayfa">
+            </button>
+            
+            <div id="question-text" style="cursor: pointer;" title="Tekrar dinlemek için tıkla">Şekli Oluştur</div>
+            
+            <div class="sound-group">
+                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                <button id="audio-btn" class="icon-btn">
+                    <img id="audio-icon" src="assets/audio.png" alt="Ses">
+                </button>
+            </div>
+        </div>
+
+        <div id="game-area">
+        </div>
+
+        <div id="inventory-area">
+        </div>
+    </div>
+
+    <div id="popup-overlay" class="hidden">
+        <div class="popup-content">
+            <div class="stars">⭐⭐⭐</div>
+            <h2>Doğru yaptın, tebrikler!</h2>
+            <div class="popup-buttons">
+                <button id="repeat-btn" class="secondary-btn">Tekrar Et</button>
+                <button id="next-btn" class="primary-btn">Sıradaki Soru</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <audio id="feedback-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

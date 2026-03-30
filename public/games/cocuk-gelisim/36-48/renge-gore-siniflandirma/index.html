@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Renkleri Eşleştirme Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-bubbles">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    </div>
+    <div class="seabed"></div>
+
+    <div id="main-menu" class="screen active">
+        <div id="menu-background-decor"></div>
+        <div class="menu-content bubble-container">
+            <h1>Renkleri Ayrıştır</h1>
+            <p>Aşağıdaki nesneleri doğru renkteki baloncuklara sürükleyip bırakarak eşleştir.</p>
+            <button id="start-btn" class="btn-primary">Oyuna Başla</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="header">
+            <button id="home-btn" class="btn-back" aria-label="Ana Menü">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>
+            </button>
+            
+            <div class="header-right">
+                <div class="level-indicator bubble-container">
+                    <span class="label">Seviye</span>
+                    <span id="level-display" class="val">1</span>
+                </div>
+                <button id="sound-btn" class="btn-icon bubble-container" aria-label="Sesi Aç/Kapat">🔊</button>
+            </div>
+        </div>
+
+        <div class="game-title-bar">
+            <h2>Renkler</h2>
+            <p class="sub-instruction">Nesneleri kendi rengindeki baloncuklara yerleştir</p>
+        </div>
+
+        <div id="game-area">
+            <div id="baskets-container" class="zone-container"></div>
+            <div id="objects-container" class="zone-container"></div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content bubble-container">
+            <h2>Harika İş! 🎉</h2>
+            <p>Tüm baloncukları doğru doldurdun.</p>
+            <div class="modal-buttons">
+                <button id="repeat-btn" class="btn-secondary">Tekrar Et</button>
+                <button id="next-level-btn" class="btn-primary">Sonraki Seviye</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-start" src="assets/yonerge.mp3"></audio>
+    <audio id="audio-success" src="assets/tebrikler.mp3"></audio> 
+    <audio id="audio-good" src="assets/aferin.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

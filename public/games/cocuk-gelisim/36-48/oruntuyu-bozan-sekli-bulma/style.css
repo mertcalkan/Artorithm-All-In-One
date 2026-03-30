@@ -1,0 +1,141 @@
+/* --- CSS STYLES --- */
+body {
+    font-family: 'Didact Gothic', sans-serif;
+    background-color: #f3f4f6;
+    touch-action: manipulation;
+}
+
+.bg-custom-purple { background-color: #8E44AD; }
+.text-custom-red { color: #E74C3C; }
+
+/* Font Family helper */
+.font-didact { font-family: 'Didact Gothic', sans-serif; }
+
+/* --- Geometric Shapes CSS --- */
+.shape-base {
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+/* Üçgen: CSS clip-path ile */
+.shape-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Yıldız: CSS clip-path ile */
+.shape-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Dikdörtgen: Yüksekliği daraltarak */
+.shape-rectangle {
+    height: 60% !important;
+    margin-top: 20%;
+    border-radius: 8px;
+}
+
+/* Daire */
+.shape-circle {
+    border-radius: 50%;
+}
+
+/* Kare (Varsayılan) */
+.shape-square {
+    border-radius: 12px;
+}
+
+/* --- Animated Background Shapes (Home Page) --- */
+.blob {
+    position: absolute;
+    filter: blur(40px);
+    z-index: 0;
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out;
+}
+
+.blob-1 { top: -10%; left: -10%; width: 300px; height: 300px; background: #FFD700; animation-delay: 0s; }
+.blob-2 { bottom: -10%; right: -10%; width: 350px; height: 350px; background: #FF6B6B; animation-delay: 2s; }
+.blob-3 { top: 40%; left: 40%; width: 250px; height: 250px; background: #4ECDC4; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* Cloud Divider Construction */
+.cloud-divider {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.cloud-divider svg {
+    position: relative;
+    display: block;
+    width: calc(150% + 1.3px);
+    height: 70px;
+}
+
+.cloud-divider .shape-fill {
+    fill: #8E44AD;
+}
+
+/* Card Styles */
+.game-card {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+    border: 6px solid white;
+}
+
+.game-card:active { transform: scale(0.95); }
+
+/* Updated Green Pulse for clarity */
+.game-card.selected-correct {
+    border-color: #2ecc71;
+    animation: pulse-green 0.6s infinite;
+}
+
+.game-card.selected-wrong {
+    border-color: #e74c3c;
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* --- Shape Generators (Grid Patterns) --- */
+.pattern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cell-orange { background-color: #F39C12; }
+.cell-red { background-color: #E74C3C; }
+.cell-blue { background-color: #3498DB; }
+.cell-green { background-color: #2ECC71; }
+.cell-purple { background-color: #9B59B6; }
+
+/* Animations */
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}

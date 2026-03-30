@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sayıyı Söyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body min-h-screen flex items-center justify-center p-4 transition-colors duration-300">
+
+    <div id="main-menu" class="relative z-10 w-full max-w-4xl bg-card-light dark:bg-card-dark rounded-3xl shadow-2xl p-8 md:p-12 lg:p-16 flex flex-col items-center justify-center text-center">
+        <div class="mb-8 relative">
+            <div class="relative w-48 h-48 md:w-64 md:h-64 mx-auto animate-float">
+                <svg class="w-full h-full drop-shadow-xl" fill="none" viewBox="0 0 200 200">
+                    <path class="dark:stroke-purple-500" d="M85 160V60L60 75" stroke="#9C27B0" stroke-linecap="round" stroke-linejoin="round" stroke-width="35"></path>
+                    <path class="dark:stroke-yellow-400" d="M40 120C20 120 10 100 30 80C50 60 130 60 150 80C170 100 160 140 130 140C100 140 110 110 110 110" stroke="#FFC107" stroke-linecap="round" stroke-opacity="0.8" stroke-width="25"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="space-y-4 mb-10">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white font-display">Sayıyı Söyle</h1>
+            <p class="text-lg md:text-xl text-gray-500 dark:text-gray-300">Verilen sayıyı doğru söyle ve soruları tamamla</p>
+        </div>
+        <button id="start-game" class="bg-primary text-white px-10 py-5 text-xl font-bold rounded-2xl hover:scale-105 transition-transform flex items-center gap-2">
+            Oyuna Başla <span class="material-icons-round">play_arrow</span>
+        </button>
+    </div>
+
+    <main id="game-screen" class="hidden w-full max-w-4xl bg-card-light dark:bg-card-dark rounded-3xl shadow-2xl overflow-hidden flex flex-col relative min-h-[600px]">
+        <div class="px-8 pt-8 md:px-12 md:pt-10 flex justify-between items-center z-10">
+            <div class="flex items-center gap-6">
+                <button onclick="location.reload()" class="bg-primary/10 text-primary p-4 rounded-2xl hover:scale-110 transition-transform">
+                    <span class="material-icons-round text-5xl">home</span>
+                </button>
+                <button id="btn-repeat" class="bg-primary/10 text-primary p-4 rounded-2xl hover:scale-110 transition-transform">
+                    <span class="material-icons-round text-5xl">replay</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-6">
+                <button id="btn-mic" class="bg-secondary/10 text-yellow-600 p-4 rounded-2xl hover:scale-110 transition-transform">
+                    <span class="material-icons-round text-5xl">mic</span>
+                </button>
+                <button id="btn-volume" class="bg-secondary/10 text-yellow-600 p-4 rounded-2xl hover:scale-110 transition-transform">
+                    <span class="material-icons-round text-5xl">volume_up</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 px-8 pb-8 md:px-12 md:pb-12 flex flex-col relative">
+            <header class="mb-6 text-left mt-6">
+                <h1 class="text-3xl md:text-4xl font-display font-bold text-gray-400 mb-2">Sayıyı Söyle</h1>
+                <p class="text-primary text-5xl md:text-6xl font-display font-bold">Bu sayı kaç?</p>
+            </header>
+            <div id="number-container" class="flex-1 flex items-center justify-center">
+                </div>
+        </div>
+
+        <div id="success-popup" class="hidden absolute inset-0 z-50 bg-white/90 dark:bg-card-dark/95 flex items-center justify-center p-6 text-center">
+            <div class="animate-bounce-slow">
+                <span class="material-icons-round text-9xl text-secondary">auto_awesome</span>
+                <h2 class="text-5xl font-display font-bold text-primary mb-8">Harika!</h2>
+                <div class="flex flex-col gap-4">
+                    <button id="btn-next" class="bg-primary text-white px-12 py-4 rounded-2xl text-2xl font-bold hover:scale-105 transition-all">Sonraki Soru</button>
+                    <button id="btn-retry" class="text-gray-500 font-bold">Tekrar Dene</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

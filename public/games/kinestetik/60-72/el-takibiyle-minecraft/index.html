@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prosedürel Arazi Mini Oyunu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; padding: 0; margin: 0; font-family: "Fuzzy Bubbles", sans-serif; }
+    body { background: #C8E6F0; color: #333; overflow: hidden; } 
+    #container { display: flex; width: 100vw; height: 100vh; }
+    
+    /* Left Panel: Camera Feed */
+    #left-panel { width: 45vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #222; position: relative; border-right: 4px solid #fff; }
+    
+    /* Right Panel: 3D Scene */
+    #right-panel { width: 55vw; height: 100vh; position: relative; background: #C8E6F0; }
+    
+    #video { display: none; }
+    #output-canvas { width: 100%; height: 100%; object-fit: cover; }
+    
+    .text-box {
+        font-weight: bold;
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid #333;
+        font-size: 24px;
+        color: #0000FF;
+        z-index: 100;  line-height: 1.4; pointer-events: none;
+        padding: 10px;
+        backdrop-filter: blur(10px);
+        border-radius: 8px;
+    }
+    #info { position: absolute; }
+    #fps { position: absolute; top: 10px; left: 10px;  z-index: 100; }
+    #score-box { position: absolute; top: 10px; right: 10px; z-index: 100; color: #ffaa00; background: rgba(0, 0, 0, 0.6);}
+    #loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 30px; color: #ffffff; display: block; font-weight: bold; z-index: 300;}
+    
+    .gesture-indicator {
+        color: #d32f2f;
+        font-size: 20px;
+        margin-top: 5px;
+        text-transform: uppercase;
+    }
+
+    /* --- Camera Select Styles --- */
+    #cam-select-container {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        z-index: 200; /* Above canvas */
+        pointer-events: auto; /* Enable clicking */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        flex-wrap: wrap; /* Handle small screens */
+        max-width: 90%;
+    }
+    #cam-select {
+        background: transparent;
+        border: none;
+        font-family: "Fuzzy Bubbles", sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        color: #0000FF;
+        cursor: pointer;
+        outline: none;
+        max-width: 150px;
+    }
+    #cam-select option { background: #fff; color: #333; }
+
+    /* --- Character Select Dropdown (Fallback) --- */
+    #char-select-container {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        z-index: 200;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+    }
+    #char-select {
+        background: transparent;
+        border: none;
+        font-family: "Fuzzy Bubbles", sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        color: #0000FF;
+        cursor: pointer;
+        outline: none;
+    }
+    #char-select option { background: #fff; color: #333; }
+
+    .divider { width: 2px; height: 20px; background: #333; margin: 0 2px; }
+    .control-label { cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    #mirror-check { width: 18px; height: 18px; cursor: pointer; accent-color: #0000FF; }
+    #sens-slider { width: 80px; cursor: pointer; accent-color: #0000FF; height: 10px; }
+
+    /* --- RADIAL MENU STYLES --- */
+    #radial-menu {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 400px; height: 400px;
+        z-index: 500;
+        display: none; /* Hidden by default */
+        pointer-events: none;
+    }
+    .wheel-svg { width: 100%; height: 100%; overflow: visible; }
+    .slice {
+        fill: rgba(100, 100, 100, 0.7);
+        stroke: #fff;
+        stroke-width: 4;
+        transition: fill 0.2s;
+        cursor: pointer;
+    }
+    .slice.active { fill: #0000ff; }
+    .slice-text {
+        font-size: 80px;
+        fill: #fff;
+        font-weight: bold;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        pointer-events: none;
+    }
+    .slice.active + .slice-text { fill: #aaa; }
+
+    /* --- FIST PROGRESS INDICATOR --- */
+    #fist-progress-container {
+        position: absolute;
+        top: 20px; right: 20px;
+        width: 60px; height: 60px;
+        z-index: 400;
+        display: none;
+    }
+    .progress-ring__circle {
+        transition: stroke-dashoffset 0.1s;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        stroke: #ffffff;
+    }
+
+    #instruction-overlay {
+        position: absolute;
+        bottom: 80px; left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 18px;
+        display: none;
+        z-index: 501;
+        white-space: nowrap;
+    }
+
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="container">
+    <div id="left-panel">
+      <div id="fps" class="text-box" >FPS: <span id="fps-value">--</span></div>
+      
+      <div id="cam-select-container" class="text-box">
+          <label>KAMERA:</label>
+          <select id="cam-select">
+              <option value="" disabled selected>Yükleniyor...</option>
+          </select>
+          <div class="divider"></div>
+          <label class="control-label">AYNA<input type="checkbox" id="mirror-check" checked></label>
+          <div class="divider"></div>
+          <label class="control-label">HIZ<input type="range" id="sens-slider" min="10" max="80" value="24" step="2"></label>
+      </div>
+
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="output-canvas"></canvas>
+      
+      <div id="info" class="text-box" style="display: none;">
+        <div>hareket et & zıpla</div>
+        <div id="gesture-msg" class="gesture-indicator"></div>
+      </div>
+
+      <div id="fist-progress-container">
+          <svg width="60" height="60">
+             <circle stroke="rgba(255,255,255,0.3)" stroke-width="6" fill="transparent" r="26" cx="30" cy="30"/>
+             <circle class="progress-ring__circle" stroke-width="6" fill="transparent" r="26" cx="30" cy="30" stroke-dasharray="163" stroke-dashoffset="163"/>
+          </svg>
+      </div>
+
+    </div>
+    
+    <div id="right-panel">
+      <div id="loading">DÜNYA OLUŞTURULUYOR...</div>
+      <div id="score-box" class="text-box">ELMASLAR: <span id="score-value">0</span></div>
+      
+      <div id="char-select-container" class="text-box">
+          <label>OYUNCU:</label>
+          <select id="char-select">
+              <option value="assets/1.gltf" selected>Model 1</option>
+              <option value="assets/2.gltf">Model 2</option>
+              <option value="assets/3.gltf">Model 3</option>
+              <option value="assets/4.gltf">Model 4</option>
+          </select>
+      </div>
+
+      <div id="radial-menu">
+        <svg class="wheel-svg" viewBox="0 0 400 400">
+            <path id="slice-1" class="slice" d="M200,200 L200,20 A180,180 0 0,1 380,200 z" />
+            <text x="290" y="140" class="slice-text">🏴‍☠️</text>
+
+            <path id="slice-2" class="slice" d="M200,200 L380,200 A180,180 0 0,1 200,380 z" />
+            <text x="290" y="270" class="slice-text">👦</text>
+
+            <path id="slice-3" class="slice" d="M200,200 L200,380 A180,180 0 0,1 20,200 z" />
+            <text x="110" y="270" class="slice-text">🐼</text>
+
+            <path id="slice-0" class="slice" d="M200,200 L20,200 A180,180 0 0,1 200,20 z" />
+            <text x="110" y="140" class="slice-text">🤖</text>
+            
+            <circle cx="200" cy="200" r="40" fill="white" stroke="#fff" stroke-width="4" />
+        </svg>
+      </div>
+      <div id="instruction-overlay">DÖNDÜRMEK İÇİN ELİNİ HAREKET ETTİR &bull; SEÇMEK İÇİN ÇİMDİKLE</div>
+
+      <canvas id="threejs-canvas"></canvas>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { SimplexNoise } from 'three/addons/math/SimplexNoise.js';
+    import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+
+    // --- CONFIGURATION ---
+    const video = document.getElementById('video');
+    const outputCanvas = document.getElementById('output-canvas');
+    const outputCtx = outputCanvas.getContext('2d');
+    const infoDiv = document.getElementById('info');
+    const gestureMsg = document.getElementById('gesture-msg');
+    const fpsValueSpan = document.getElementById('fps-value');
+    const scoreValueSpan = document.getElementById('score-value');
+    const loadingDiv = document.getElementById('loading');
+    const camSelect = document.getElementById('cam-select');
+    const mirrorCheck = document.getElementById('mirror-check');
+    const sensSlider = document.getElementById('sens-slider');
+    const charSelect = document.getElementById('char-select');
+
+    // Menu UI Elements
+    const radialMenu = document.getElementById('radial-menu');
+    const slices = [
+        document.getElementById('slice-0'), // TL - Model 1
+        document.getElementById('slice-1'), // TR - Model 2
+        document.getElementById('slice-2'), // BR - Model 3
+        document.getElementById('slice-3')  // BL - Model 4
+    ];
+    const instructionOverlay = document.getElementById('instruction-overlay');
+    const fistProgressContainer = document.getElementById('fist-progress-container');
+    const fistProgressCircle = document.querySelector('.progress-ring__circle');
+    const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 26; // r=26
+
+    // Smooth movement variables
+    let smoothedX = 0;
+    let smoothedZ = 0;
+    const smoothFactor = 0.15; 
+    let targetHandOffset = { x: 0, z: 0, hasData: false }; 
+
+    // Logic States
+    let isFistDetected = false;
+    let isPinching = false;
+    let isJumping = false;
+    let isMoving = false;
+    let isMirrored = true; 
+    let sensitivity = 24; 
+
+    // Menu States
+    let isMenuOpen = false;
+    let fistHoldTime = 0;
+    let menuCooldown = 0; // Cooldown timer
+    let selectedModelIndex = 0; // 0=Model1, 1=Model2, 2=Model3, 3=Model4
+    const FIST_TRIGGER_DURATION = 1.1; // Seconds
+
+    // Map Index to File
+    const MODEL_FILES = ['assets/1.gltf', 'assets/2.gltf', 'assets/3.gltf', 'assets/4.gltf'];
+
+    // --- DEADZONES ---
+    const startMoveThreshold = 3.0; 
+    const stopMoveThreshold = 1.5;
+
+    // Physics
+    let verticalVelocity = 0;
+    const GRAVITY = -30.0;
+    const JUMP_FORCE = 18.0;
+
+    // Performance
+    let lastFrameTime = performance.now();
+    let frameCount = 0;
+    const clock = new THREE.Clock(); 
+
+    // Game State
+    let score = 0;
+    const collectedGems = new Set(); 
+    const activeGems = []; 
+    const explosions = []; 
+
+    // --- SCENE SETUP ---
+    const rightPanel = document.getElementById('right-panel');
+    const scene = new THREE.Scene();
+    
+    const SKY_COLOR = 0x0066FF;
+    scene.background = new THREE.Color(SKY_COLOR); 
+    scene.fog = new THREE.Fog(SKY_COLOR, 20, 120); 
+
+    // Camera
+    const camera = new THREE.PerspectiveCamera(60, rightPanel.clientWidth / rightPanel.clientHeight, 0.1, 200);
+    const cameraOffset = new THREE.Vector3(0, 14, 20); 
+    const smoothedCameraTarget = new THREE.Vector3();
+
+    const renderer = new THREE.WebGLRenderer({ 
+      canvas: document.getElementById('threejs-canvas'), 
+      antialias: true,
+      alpha: false 
+    });
+    renderer.setSize(rightPanel.clientWidth, rightPanel.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // --- LIGHTING ---
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xffaa00, 1.0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(20, 30, 10);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    const d = 40;
+    dirLight.shadow.camera.left = -d; dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d; dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    // --- PROCEDURAL TERRAIN ---
+    const simplex = new SimplexNoise(); 
+    const simplexColor = new SimplexNoise(); 
+    const VOXEL_SIZE = 1;
+    const CHUNK_RADIUS = 50; 
+    const dummy = new THREE.Object3D();
+    
+    const voxelGeo = new THREE.BoxGeometry(VOXEL_SIZE, VOXEL_SIZE, VOXEL_SIZE);
+    const voxelMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1.0 }); 
+    const voxelCount = (CHUNK_RADIUS * 2) * (CHUNK_RADIUS * 2);
+    const voxelMesh = new THREE.InstancedMesh(voxelGeo, voxelMat, voxelCount);
+    voxelMesh.receiveShadow = true;
+    voxelMesh.castShadow = true;
+    voxelMesh.frustumCulled = false; 
+    scene.add(voxelMesh);
+
+    // ÇOCUK DOSTU PASTEL VE ŞEKER RENKLERİ PALETİ EKLENDİ
+    const palette = {
+        water: new THREE.Color(0x89CFF0), // Bebek mavisi su
+        sand: new THREE.Color(0xFFD1DC), // Pastel pembe (şeker gibi) kum
+        sandDark: new THREE.Color(0xFFB7C5), // Koyu pastel pembe
+        grass: new THREE.Color(0x77DD77), // Pastel nane/fıstık yeşili çimen
+        grassDark: new THREE.Color(0x5DD05D) // Biraz daha koyu nane yeşili
+    };
+
+    // --- GEM SETUP ---
+    const gemCoreGeo = new THREE.OctahedronGeometry(1.5, 0); 
+    // ELMAS RENGİ PARLAK ŞEKER PEMBESİNE (HOT PINK) ÇEVRİLDİ
+    const gemCoreMat = new THREE.MeshPhysicalMaterial({ 
+        color: 0xFF69B4, metalness: 0.0, roughness: 0.0, transmission: 0.9, thickness: 1.0, ior: 2.5, transparent: true, opacity: 1.0,
+    });
+
+    function createTubeWireframe(geometry, thickness) {
+        const edges = new THREE.EdgesGeometry(geometry);
+        const positionAttribute = edges.attributes.position;
+        const cylinders = [];
+        for (let i = 0; i < positionAttribute.count; i += 2) {
+            const start = new THREE.Vector3().fromBufferAttribute(positionAttribute, i);
+            const end = new THREE.Vector3().fromBufferAttribute(positionAttribute, i + 1);
+            const dist = start.distanceTo(end);
+            const cylinder = new THREE.CylinderGeometry(thickness, thickness, dist, 5);
+            const obj = new THREE.Mesh(cylinder);
+            obj.position.copy(start).add(end).multiplyScalar(0.5);
+            obj.lookAt(end);
+            obj.rotateX(Math.PI / 2);
+            obj.updateMatrix();
+            cylinders.push(obj.geometry.applyMatrix4(obj.matrix));
+        }
+        return BufferGeometryUtils.mergeGeometries(cylinders);
+    }
+    const gemFrameGeo = createTubeWireframe(gemCoreGeo, 0.07); 
+    const gemFrameMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.8, roughness: 0.2 });
+
+    function createGemMesh() {
+        const group = new THREE.Group();
+        group.add(new THREE.Mesh(gemCoreGeo, gemCoreMat));
+        group.add(new THREE.Mesh(gemFrameGeo, gemFrameMat));
+        return group;
+    }
+
+    // --- EXPLOSION VFX ---
+    const ringGeo = new THREE.TorusGeometry(0.8, 0.1, 8, 32);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xffff22, transparent: true, opacity: 0.8 });
+    function spawnRingExplosion(x, y, z) {
+        const group = new THREE.Group();
+        group.position.set(x, y, z);
+        const mesh = new THREE.Mesh(ringGeo, ringMat.clone());
+        mesh.rotation.x = Math.PI / 2; 
+        mesh.scale.set(0.1, 0.1, 0.1);
+        mesh.userData = { speed: 10.0, time: 0 };
+        group.add(mesh);
+        scene.add(group);
+        explosions.push(group);
+    }
+
+    // --- TERRAIN GEN ---
+    function getTerrainHeight(x, z) {
+        const scale = 0.04;
+        const noise = simplex.noise(x * scale, z * scale); 
+        return Math.floor(noise * 5);
+    }
+    function getBiomeColor(x, z, height) {
+        const noise = simplexColor.noise(x * 0.02, z * 0.02);
+        if (height < -2) return palette.water;
+        if (noise < 0.2) return (Math.abs(x + z) % 2 === 0) ? palette.sand : palette.sandDark;
+        return (Math.abs(x * z) % 3 === 0) ? palette.grassDark : palette.grass;
+    }
+    function isGemLocation(x, z) {
+        const hash = Math.abs((x * 73856093) ^ (z * 19349663));
+        return (hash % 300) < 1; 
+    }
+    function updateTerrain(centerX, centerZ) {
+        let index = 0;
+        const snapX = Math.round(centerX);
+        const snapZ = Math.round(centerZ);
+        const activeGemKeys = new Set(activeGems.map(g => `${g.x},${g.z}`));
+
+        for (let x = snapX - CHUNK_RADIUS; x < snapX + CHUNK_RADIUS; x++) {
+            for (let z = snapZ - CHUNK_RADIUS; z < snapZ + CHUNK_RADIUS; z++) {
+                const h = getTerrainHeight(x, z);
+                dummy.position.set(x, h - 0.5, z);
+                dummy.updateMatrix();
+                voxelMesh.setMatrixAt(index, dummy.matrix);
+                voxelMesh.setColorAt(index, getBiomeColor(x, z, h));
+                index++;
+
+                if (h > -2 && isGemLocation(x, z)) {
+                    const key = `${x},${z}`;
+                    if (!collectedGems.has(key) && !activeGemKeys.has(key)) {
+                        const gemGroup = createGemMesh();
+                        const gemFloatHeight = 5;
+                        gemGroup.position.set(x, h + gemFloatHeight, z);
+                        scene.add(gemGroup);
+                        activeGems.push({ mesh: gemGroup, x: x, z: z, baseHeight: h + gemFloatHeight, offset: Math.random() * Math.PI * 2 });
+                        activeGemKeys.add(key);
+                    }
+                }
+            }
+        }
+        voxelMesh.instanceMatrix.needsUpdate = true;
+        voxelMesh.instanceColor.needsUpdate = true;
+        for (let i = activeGems.length - 1; i >= 0; i--) {
+            const gem = activeGems[i];
+            if (Math.sqrt((gem.x - snapX)**2 + (gem.z - snapZ)**2) > CHUNK_RADIUS + 2) {
+                scene.remove(gem.mesh);
+                activeGems.splice(i, 1);
+            }
+        }
+    }
+
+    // --- WAYPOINT ---
+    const waypointGroup = new THREE.Group();
+    const waypointRingGeo = new THREE.TorusGeometry(1.4, 0.1, 8, 32); 
+    const waypointRingMat = new THREE.MeshBasicMaterial({ color: 0x0000ff, transparent: true, opacity: 0.8 });
+    const waypointRing = new THREE.Mesh(waypointRingGeo, waypointRingMat);
+    waypointRing.rotation.x = Math.PI / 2;
+    waypointGroup.add(waypointRing);
+    scene.add(waypointGroup);
+
+    // --- CHARACTER LOADING ---
+    let character = null;
+    let mixer = null;
+    let actions = {};
+    let activeAction = null;
+    const moveSpeed = 12.0;
+
+    const loader = new GLTFLoader();
+
+    function loadCharacter(path) {
+        loadingDiv.textContent = "KAHRAMAN YÜKLENİYOR...";
+        loadingDiv.style.display = 'block';
+
+        const spawnPos = character ? character.position.clone() : new THREE.Vector3(0, 10, 0);
+        const spawnRot = character ? character.rotation.clone() : new THREE.Euler(0, 0, 0);
+
+        loader.load(path, (gltf) => {
+            if (character) {
+                scene.remove(character);
+                if(mixer) mixer.stopAllAction();
+            }
+
+            character = gltf.scene;
+
+            // --- SCALE LOGIC ---
+            // 1.gltf = 1.3, others = 1.6
+            if (path.includes("1.gltf")) {
+                character.scale.set(1.3, 1.3, 1.3);
+            } else if(path.includes("2.gltf")){
+                character.scale.set(3.3, 3.3, 3.3);
+            } else {
+                character.scale.set(2.0, 2.0, 2.0);
+            }
+
+            character.traverse((c) => { if (c.isMesh) c.castShadow = true; });
+            character.position.copy(spawnPos);
+            character.rotation.copy(spawnRot);
+            scene.add(character);
+            smoothedCameraTarget.copy(character.position);
+
+            mixer = new THREE.AnimationMixer(character);
+            const anims = gltf.animations;
+            actions = {};
+            const idle = anims.find(a => a.name.toLowerCase().includes('idle'));
+            const run = anims.find(a => a.name.toLowerCase().includes('run'));
+            const jump = anims.find(a => a.name.toLowerCase().includes('jump'));
+
+            if(idle) actions['idle'] = mixer.clipAction(idle);
+            if(run) actions['run'] = mixer.clipAction(run);
+            if(jump) {
+                const act = mixer.clipAction(jump);
+                act.setLoop(THREE.LoopOnce);
+                act.clampWhenFinished = true;
+                actions['jump'] = act;
+            }
+            if(actions['idle']) {
+                activeAction = actions['idle'];
+                activeAction.play();
+            }
+            
+            loadingDiv.style.display = 'none';
+            if(frameCount === 0) updateTerrain(0, 0);
+
+            // Sync Dropdown
+            charSelect.value = path;
+        });
+    }
+
+    // Initial Load
+    loadCharacter('assets/1.gltf');
+
+    charSelect.addEventListener('change', (e) => {
+        loadCharacter(e.target.value);
+    });
+
+    function fadeToAction(name, dur) {
+        if(!actions[name] || activeAction === actions[name]) return;
+        actions[name].reset().fadeIn(dur).play();
+        activeAction.fadeOut(dur);
+        activeAction = actions[name];
+    }
+
+    // --- MENU LOGIC ---
+    function openMenu() {
+        if(isMenuOpen) return;
+        isMenuOpen = true;
+        menuCooldown = 1.0; // 1 Second Cooldown initiated
+        radialMenu.style.display = 'block';
+        instructionOverlay.style.display = 'block';
+        infoDiv.style.display = 'none'; // Hide movement hints
+        // Reset highlights
+        slices.forEach(s => s.classList.remove('active'));
+    }
+
+    function closeMenu(confirmed) {
+        isMenuOpen = false;
+        radialMenu.style.display = 'none';
+        instructionOverlay.style.display = 'none';
+        infoDiv.style.display = 'block';
+        fistHoldTime = 0; 
+        updateFistProgress(0);
+
+        if(confirmed) {
+            const newModel = MODEL_FILES[selectedModelIndex];
+            loadCharacter(newModel);
+        }
+    }
+
+    function updateRadialSelection(nx, ny) {
+        // nx, ny are -0.5 to 0.5 roughly.
+        // Calculate angle. Math.atan2(y, x). 
+        // Note: Y increases downwards in screen space usually, but here we treat it mathematically.
+        const angle = Math.atan2(ny, nx); // Result is -PI to PI
+        
+        // Map angle to quadrant
+        // Top-Left (Model 1): -PI to -PI/2
+        // Top-Right (Model 2): -PI/2 to 0
+        // Bottom-Right (Model 3): 0 to PI/2
+        // Bottom-Left (Model 4): PI/2 to PI
+
+        let idx = 0;
+        if (nx < 0 && ny < 0) idx = 0;      // TL
+        else if (nx >= 0 && ny < 0) idx = 1; // TR
+        else if (nx >= 0 && ny >= 0) idx = 2; // BR
+        else idx = 3;                       // BL
+
+        if (idx !== selectedModelIndex) {
+            slices[selectedModelIndex].classList.remove('active');
+            selectedModelIndex = idx;
+            slices[selectedModelIndex].classList.add('active');
+        }
+    }
+
+    function updateFistProgress(val) {
+        // val is 0 to 1
+        const offset = CIRCLE_CIRCUMFERENCE - (val * CIRCLE_CIRCUMFERENCE);
+        fistProgressCircle.style.strokeDashoffset = offset;
+        
+        if (val > 0) fistProgressContainer.style.display = 'block';
+        else fistProgressContainer.style.display = 'none';
+    }
+
+
+    // --- HAND LOGIC ---
+    function detectFist(landmarks) {
+        const wrist = landmarks[0];
+        const dist = (p1, p2) => Math.sqrt((p1.x-p2.x)**2 + (p1.y-p2.y)**2);
+        const curled = (tip, pip) => dist(landmarks[tip], wrist) < dist(landmarks[pip], wrist);
+        return curled(8,6) && curled(12,10) && curled(16,14) && curled(20,18);
+    }
+
+    function detectPinch(landmarks) {
+        // Distance between Thumb Tip (4) and Index Tip (8)
+        const d = Math.sqrt(
+            (landmarks[4].x - landmarks[8].x)**2 + 
+            (landmarks[4].y - landmarks[8].y)**2
+        );
+        return d < 0.05; // Threshold
+    }
+
+    mirrorCheck.addEventListener('change', (e) => { isMirrored = e.target.checked; });
+    sensSlider.addEventListener('input', (e) => { sensitivity = parseFloat(e.target.value); });
+
+    const hands = new window.Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}` });
+    hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.6 });
+
+    hands.onResults((results) => {
+        outputCanvas.width = results.image.width;
+        outputCanvas.height = results.image.height;
+        outputCtx.clearRect(0,0,outputCanvas.width, outputCanvas.height);
+        outputCtx.save();
+
+        if (isMirrored) {
+            outputCtx.translate(outputCanvas.width, 0);
+            outputCtx.scale(-1, 1);
+        }
+        outputCtx.drawImage(results.image, 0, 0, outputCanvas.width, outputCanvas.height);
+
+        // Reset inputs
+        targetHandOffset.hasData = false;
+
+        if(results.multiHandLandmarks?.length > 0) {
+            const lm = results.multiHandLandmarks[0];
+            const wrist = lm[0];
+            isFistDetected = detectFist(lm);
+            isPinching = detectPinch(lm);
+
+            // Calculate control offsets
+            const sensX = isMirrored ? -sensitivity : sensitivity;
+            const sensZ = sensitivity;
+            const offX = (wrist.x - 0.5) * sensX;
+            const offZ = (wrist.y - 0.5) * sensZ;
+
+            // Normalized coordinates for menu navigation (-1 to 1)
+            // Flip X if mirrored for intuitive menu navigation
+            let menuX = (wrist.x - 0.5) * 2; 
+            if(isMirrored) menuX *= -1;
+            let menuY = (wrist.y - 0.5) * 2;
+
+            if (isMenuOpen) {
+                // MENU MODE
+                updateRadialSelection(menuX, menuY);
+                gestureMsg.textContent = (menuCooldown > 0) ? "YUMRUĞUNU AÇ..." : (isPinching ? "SEÇİLİYOR..." : "");
+            } else {
+                // GAMEPLAY MODE
+                targetHandOffset = { x: offX, z: offZ, hasData: true };
+                
+                // Fist Holding Logic
+                if (isFistDetected) {
+                     // Timer logic is handled in Animate loop
+                }
+                
+                // Visuals
+                const r = outputCanvas.getBoundingClientRect();
+                infoDiv.style.display = 'block';
+                let displayX = wrist.x;
+                if (isMirrored) displayX = 1 - wrist.x;
+                infoDiv.style.left = (displayX * r.width + r.left) + 'px';
+                infoDiv.style.top = (wrist.y*r.height + r.top + 40) + 'px';
+                gestureMsg.textContent = isFistDetected ? "ZIPLA!" : "";
+            }
+
+            window.drawConnectors(outputCtx, lm, window.HAND_CONNECTIONS, {color: '#fff', lineWidth: 2});
+            window.drawLandmarks(outputCtx, lm, {color: isFistDetected?'#f00': (isPinching ? '#00ff00' : '#0000ff'), radius: 5});
+        } else {
+            infoDiv.style.display = 'none';
+        }
+        outputCtx.restore();
+    });
+
+    window.addEventListener('resize', () => {
+        camera.aspect = rightPanel.clientWidth / rightPanel.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(rightPanel.clientWidth, rightPanel.clientHeight);
+    });
+
+    // --- LOOP ---
+    function animate() {
+        requestAnimationFrame(animate);
+        const dt = clock.getDelta();
+        const time = clock.getElapsedTime();
+
+        // FPS
+        frameCount++;
+        const now = performance.now();
+        if(now >= lastFrameTime + 1000) {
+            fpsValueSpan.textContent = Math.round((frameCount*1000)/(now-lastFrameTime));
+            frameCount=0; lastFrameTime=now;
+        }
+
+        // --- GLOBAL LOGIC ---
+        
+        // 1. Menu Trigger Logic
+        if (isFistDetected && !isMenuOpen) {
+            fistHoldTime += dt;
+            const progress = Math.min(fistHoldTime / FIST_TRIGGER_DURATION, 1.0);
+            updateFistProgress(progress);
+            
+            if (fistHoldTime >= FIST_TRIGGER_DURATION) {
+                openMenu();
+            }
+        } else if (!isMenuOpen) {
+            // Decay progress if fist released
+            fistHoldTime = Math.max(0, fistHoldTime - dt * 2);
+            updateFistProgress(fistHoldTime > 0 ? fistHoldTime / FIST_TRIGGER_DURATION : 0);
+        }
+
+        // 2. Menu Interaction Logic
+        if (isMenuOpen) {
+            if (menuCooldown > 0) {
+                menuCooldown -= dt;
+                // Wait for cooldown to finish before accepting input
+            } else {
+                if (isPinching) {
+                    closeMenu(true); // Select!
+                }
+            }
+            
+            // While menu is open, skip game physics updates regarding input
+            renderer.render(scene, camera);
+            return; 
+        }
+
+        if(character) {
+            
+            // Waypoint Logic
+            if(targetHandOffset.hasData) {
+                smoothedX += (targetHandOffset.x - smoothedX) * smoothFactor;
+                smoothedZ += (targetHandOffset.z - smoothedZ) * smoothFactor;
+                waypointGroup.position.set(character.position.x + smoothedX, 0, character.position.z + smoothedZ);
+            }
+
+            const wy = getTerrainHeight(waypointGroup.position.x, waypointGroup.position.z);
+            waypointGroup.position.y = wy + 0.1;
+            
+            const dist = character.position.distanceTo(new THREE.Vector3(waypointGroup.position.x, character.position.y, waypointGroup.position.z));
+            const inDeadzone = dist < stopMoveThreshold;
+            waypointRingMat.color.setHex(inDeadzone ? 0xaaaaaa : 0x0000ff); 
+            waypointRing.rotation.z += 2 * dt;
+
+            // Jumping
+            const terrainHeight = getTerrainHeight(character.position.x, character.position.z);
+            if(isFistDetected && !isJumping && actions['jump']) {
+                isJumping = true;
+                verticalVelocity = JUMP_FORCE; 
+                fadeToAction('jump', 0.1);
+            }
+
+            // Movement
+            if(isMoving && dist < stopMoveThreshold) isMoving = false;
+            else if(!isMoving && dist > startMoveThreshold) isMoving = true;
+
+            verticalVelocity += GRAVITY * dt;
+            character.position.y += verticalVelocity * dt;
+
+            if(character.position.y <= terrainHeight) {
+                character.position.y = terrainHeight;
+                verticalVelocity = 0;
+                if(isJumping && verticalVelocity <= 0) {
+                    isJumping = false;
+                    fadeToAction(isMoving ? 'run' : 'idle', 0.2);
+                }
+            }
+
+            if(isMoving) {
+                const targetV3 = new THREE.Vector3(waypointGroup.position.x, character.position.y, waypointGroup.position.z);
+                const dir = new THREE.Vector3().subVectors(targetV3, character.position).normalize();
+                character.position.add(dir.multiplyScalar(moveSpeed * dt));
+                character.lookAt(waypointGroup.position.x, character.position.y, waypointGroup.position.z);
+                if(!isJumping) fadeToAction('run', 0.2);
+            } else {
+                if(!isJumping) fadeToAction('idle', 0.2);
+            }
+
+            if(mixer) mixer.update(dt);
+
+            // Gems
+            for (let i = activeGems.length - 1; i >= 0; i--) {
+                const gem = activeGems[i];
+                gem.mesh.rotation.y += dt;
+                gem.mesh.rotation.z = Math.sin(time) * 0.2;
+                gem.mesh.position.y = gem.baseHeight + Math.sin(time * 2.0 + gem.offset) * 1.5;
+                if (character.position.distanceTo(new THREE.Vector3(gem.x, character.position.y, gem.z)) < 4.5) { 
+                    spawnRingExplosion(gem.x, gem.mesh.position.y, gem.z);
+                    scene.remove(gem.mesh);
+                    collectedGems.add(`${gem.x},${gem.z}`);
+                    activeGems.splice(i, 1);
+                    score++;
+                    scoreValueSpan.textContent = score;
+                }
+            }
+
+            // VFX
+            for (let i = explosions.length - 1; i >= 0; i--) {
+                const group = explosions[i];
+                let allFinished = true;
+                group.children.forEach(ring => {
+                    ring.userData.time += dt;
+                    const t = ring.userData.time;
+                    if(t < 1.0) {
+                        allFinished = false;
+                        const scale = 1.0 + t * ring.userData.speed;
+                        ring.scale.set(scale, scale, scale);
+                        ring.material.opacity = 1.0 - t;
+                    } else ring.visible = false;
+                });
+                if(allFinished) { scene.remove(group); explosions.splice(i, 1); }
+            }
+
+            // Camera
+            smoothedCameraTarget.x = THREE.MathUtils.lerp(smoothedCameraTarget.x, character.position.x, 0.05);
+            smoothedCameraTarget.z = THREE.MathUtils.lerp(smoothedCameraTarget.z, character.position.z, 0.05);
+            smoothedCameraTarget.y = THREE.MathUtils.lerp(smoothedCameraTarget.y, character.position.y, 0.02);
+            const targetCamPos = smoothedCameraTarget.clone().add(cameraOffset);
+            camera.position.lerp(targetCamPos, 0.05);
+            camera.lookAt(smoothedCameraTarget);
+            dirLight.position.set(character.position.x + 20, character.position.y + 30, character.position.z + 10);
+            dirLight.target = character;
+
+            if (frameCount % 20 === 0) updateTerrain(character.position.x, character.position.z);
+        }
+
+        renderer.render(scene, camera);
+    }
+
+    // --- CAMERA INIT ---
+    let currentStream = null;
+    let isPredicting = false;
+    async function initCameraSystem() {
+        try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop()); } catch(e) {}
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = devices.filter(d => d.kind === 'videoinput');
+        camSelect.innerHTML = '';
+        if(videoDevices.length === 0) {
+            const opt = document.createElement('option'); opt.text = "Kamera Yok"; camSelect.appendChild(opt); return;
+        }
+        videoDevices.forEach((device, index) => {
+            const opt = document.createElement('option'); opt.value = device.deviceId; opt.text = device.label || `Kamera ${index + 1}`; camSelect.appendChild(opt);
+        });
+        startCameraStream(videoDevices[0].deviceId);
+        camSelect.addEventListener('change', (e) => { startCameraStream(e.target.value); });
+    }
+    async function startCameraStream(deviceId) {
+        if(currentStream) currentStream.getTracks().forEach(track => track.stop());
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: deviceId }, width: { ideal: 720 }, height: { ideal: 720 } } });
+            currentStream = stream;
+            video.srcObject = stream;
+            video.onloadedmetadata = () => { video.play(); if(!isPredicting) predictLoop(); };
+        } catch(e) { console.error(e); }
+    }
+    async function predictLoop() {
+        isPredicting = true;
+        async function loop() {
+            if (video.readyState >= 2 && !video.paused && !video.ended) await hands.send({ image: video });
+            requestAnimationFrame(loop);
+        }
+        loop();
+    }
+
+    initCameraSystem();
+    animate();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Mali', cursive;
+  user-select: none;
+}
+
+body {
+  overflow: hidden;
+  background-color: #87CEEB;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Webcam Görünümü */
+.webcam-feed {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 220px;
+  height: auto;
+  border: 4px solid #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transform: scaleX(-1);
+  z-index: 50;
+  transition: opacity 0.3s;
+}
+
+.webcam-feed.hidden {
+  display: none;
+}
+
+/* Menü UI Yerleşimi */
+.ui-container {
+  position: absolute;
+  right: 10%;
+  top: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+.title-board {
+  background: url('assets/images/wooden-board.png') no-repeat center; 
+  background-size: cover;
+  color: #fff;
+  text-shadow: 2px 2px 4px #8B4513;
+  padding: 20px 40px;
+  border-radius: 15px;
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Buton Stilleri */
+.btn {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  border: 4px solid #fff;
+  border-radius: 30px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 rgba(0,0,0,0.2);
+}
+
+.blue-btn { background-color: #3498db; border-color: #2980b9; }
+.green-btn { background-color: #2ecc71; border-color: #27ae60; }
+
+/* İkon Butonları (Oyun Ekranı İçin) */
+.icon-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+  transition: transform 0.1s, box-shadow 0.1s;
+  padding: 0;
+}
+
+.icon-btn .material-icons {
+  font-size: 28px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+.icon-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 rgba(0,0,0,0.2);
+}
+
+/* Oyun Ekranı */
+.game-top-bar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px 25px;
+  border-radius: 20px;
+  z-index: 20;
+}
+
+#question-text {
+  font-size: 2.2rem;
+  color: #d35400;
+}
+
+.animal-grid {
+  display: flex;
+  gap: 50px;
+  margin-top: 100px;
+  z-index: 10;
+  transition: gap 0.3s ease;
+}
+
+.animal-card {
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s, border-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; 
+}
+
+.animal-card:hover, .animal-card.hovered {
+  transform: scale(1.15);
+  background: rgba(255,255,255,1);
+  border-color: #f1c40f;
+}
+
+.animal-card img {
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  border-radius: 50%; 
+}
+
+/* Modal ve Pop-up Stilleri */
+.modal {
+  position: absolute;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Kapatma Butonlu Yeni İçerik Konteyneri */
+.relative-content {
+  position: relative;
+  min-width: 400px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: #e74c3c;
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
+}
+#btn-how-to-play{
+  background-color: #e74c3c;
+  border : 2px solid #e74c3c
+}
+.how-to-play-text {
+  text-align: left;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* Success Pop-up Özel Stilleri */
+.success-content {
+  transform: scale(1.1);
+  min-width: 350px;
+}
+
+.emoji-container {
+  font-size: 5rem;
+  text-align: center;
+  margin-bottom: -10px;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 15px;
+  font-size: 1.2rem;
+}
+
+/* Özel İmleç */
+#custom-cursor {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(255, 0, 0, 0.7);
+  border: 3px solid white;
+  border-radius: 50%;
+  pointer-events: none; 
+  z-index: 999;
+  display: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+#custom-cursor.pinching {
+  background-color: rgba(0, 255, 0, 0.8);
+  width: 20px;
+  height: 20px;
+}
+
+/* ----- RESPONSIVE ----- */
+@media (max-width: 1024px) {
+  .ui-container { transform: scale(0.85); right: 5%; }
+  .animal-card { width: 150px; height: 150px; }
+  .animal-grid { gap: 30px; }
+  .webcam-feed { width: 180px; }
+}
+
+@media (max-width: 768px) {
+  .ui-container { right: 0; left: 0; top: 15%; transform: scale(0.8); }
+  .game-top-bar { flex-direction: column; gap: 15px; padding: 15px; text-align: center; }
+  #question-text { font-size: 1.8rem; }
+  .animal-card { width: 130px; height: 130px; }
+  .animal-grid { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .icon-btn { width: 45px; height: 45px; }
+  .icon-btn .material-icons { font-size: 22px; }
+  .webcam-feed { width: 150px; bottom: 10px; left: 10px; border-width: 3px; }
+  .popup-buttons { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .ui-container { transform: scale(0.65); }
+  #question-text { font-size: 1.5rem; }
+  .animal-card { width: 110px; height: 110px; }
+  .animal-grid { gap: 15px; }
+  .webcam-feed { width: 120px; }
+  .relative-content { min-width: 90%; padding: 25px 15px; }
+}

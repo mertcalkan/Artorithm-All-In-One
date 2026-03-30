@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Duygu Tanıma Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="main-screen" class="screen">
+            <div class="main-card-container">
+                <div class="main-card">
+                    <div class="card-text-area">
+                        <h1>Duygu Oyunu</h1>
+                        <p>Duyguları birlikte öğrenelim!</p>
+                    </div>
+                    <button class="start-btn" onclick="startGame()">Oyuna Başla</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <img src="./assets/background-image-desktop-1.jpg" alt="Game Background Desktop" class="game-bg-image desktop-bg">
+            <img src="./assets/background-image-1-mobile.jpg" alt="Game Background Mobile" class="game-bg-image mobile-bg">
+            
+            <div class="game-ui-container">
+                <div class="top-bar">
+                    <button class="icon-btn" onclick="goHome()">
+                        <i class="fa-solid fa-house"></i>
+                    </button>
+                    </div>
+
+                <div class="game-content-wrapper">
+                    <h2 class="question-text">Bu yüz nasıl hissediyor?</h2>
+                    
+                    <div class="game-content" id="game-content-area">
+                        <div class="image-container" id="emotion-image"></div>
+                        
+                        <div class="options-grid" id="options-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="success-modal">
+            <div class="modal">
+                <div class="star-container">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <h2>Aferin!</h2>
+                <button class="modal-btn btn-next" id="next-btn" onclick="nextQuestion()">Sıradaki Soru</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

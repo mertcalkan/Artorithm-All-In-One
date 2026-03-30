@@ -1,0 +1,84 @@
+html,
+body {
+	margin: 0;
+	padding: 0;
+	overflow: hidden; /* Tam ekranda kaydırma çubuklarının çıkmasını engeller */
+	font-family: 'Fredoka', sans-serif; /* Menü fontumuz */
+}
+
+/* ANA MENÜ TASARIMI */
+#main-menu {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	/* Arka plan görselin */
+	background-image: url('bg-desktop.png');
+	background-size: cover;
+	background-position: center bottom;
+	background-repeat: no-repeat;
+	z-index: 9999; /* Kameranın/Oyunun üstünde durmasını sağlar */
+	display: flex;
+	justify-content: center;
+	align-items: flex-start; /* İçeriği yukarıdan başlatıp margin ile aşağı iteceğiz */
+	text-align: center;
+}
+
+.menu-content {
+	margin-top: 15vh; /* İçeriği yukarıdan biraz boşluk bırakarak hizala */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+}
+
+h1 {
+	font-size: 5vw;
+	margin: 0;
+	letter-spacing: 2px;
+	/* Tasarımdaki harflerin dışındaki hafif beyaz kontur etkisi için */
+	text-shadow: 2px 2px 0px white, -2px -2px 0px white, 2px -2px 0px white, -2px 2px 0px white;
+}
+
+/* Başlıktaki renkli harfler için sınıflar */
+.c-red { color: #eb6e5e; }
+.c-blue { color: #6db3c8; }
+.c-yellow { color: #f4bd50; }
+.c-green { color: #8eba5a; }
+
+.menu-content p {
+	font-size: 1.8vw;
+	color: #333;
+	margin: 0 0 40px 0;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+#start-btn {
+	background-color: #f17d42;
+	color: white;
+	font-family: 'Fredoka', sans-serif;
+	font-size: 2vw;
+	font-weight: 600;
+	padding: 12px 45px;
+	border: 4px solid white;
+	border-radius: 30px;
+	/* Çift kenarlık görünümü için box-shadow kullanıyoruz (dıştaki mavi kenarlık) */
+	box-shadow: 0 0 0 4px #4a82b0, 0px 8px 15px rgba(0,0,0,0.15);
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+#start-btn:hover {
+	transform: scale(1.05);
+	box-shadow: 0 0 0 4px #4a82b0, 0px 12px 20px rgba(0,0,0,0.2);
+}
+
+/* MOBİL VE KÜÇÜK EKRANLAR İÇİN RESPONSIVE TASARIM */
+@media (max-width: 768px) {
+	.menu-content { margin-top: 20vh; gap: 10px; }
+	h1 { font-size: 8vw; }
+	.menu-content p { font-size: 4vw; margin-bottom: 25px; }
+	#start-btn { font-size: 5vw; padding: 10px 30px; }
+}

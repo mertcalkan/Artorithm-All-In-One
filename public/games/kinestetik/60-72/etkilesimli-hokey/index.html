@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hareketlerle Hokey Oyna</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-menu">
+        <div class="menu-title">HAREKETLERLE HOKEY</div>
+        <div class="difficulty-container">
+            <button class="menu-btn easy" data-level="easy">KOLAY</button>
+            <button class="menu-btn medium" data-level="medium">ORTA</button>
+            <button class="menu-btn hard" data-level="hard">ZOR</button>
+            <button class="menu-btn very-hard" data-level="very_hard">ÇOK ZOR</button>
+            <button id="btn-how-to" class="menu-btn info">NASIL OYNANIR?</button>
+        </div>
+    </div>
+
+    <div id="how-to-modal" class="modal">
+        <div class="modal-content">
+            <h2>NASIL OYNANIR?</h2>
+            <p>1. Oyuncunuzu (Mavi Sopa) sağa sola hareket ettirmek için seçili kontrol yöntemini kullanın (Ayarlar kısmından Sol El veya Vücut olarak değiştirebilirsiniz).</p>
+            <p>2. Şut çekmek için <strong>sağ elinizi</strong> aniden kameraya gösterin veya hızlıca sallayın.</p>
+            <p>3. Top kale çizgisini geçtiğinde gol olur, topun kontrolü rakibe (veya size) geçer.</p>
+            <button id="btn-close-how-to" class="menu-btn easy">ANLADIM</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="settings-btn" title="Ayarlar">⚙️</div>
+
+        <div id="score-board">Sen 0 - 0 Rakip</div>
+        <div id="status-text">VURUŞ!</div>
+        
+        <div id="webgl-output"></div>
+
+        <div id="camera-container">
+            <div id="resize-handle" title="Yeniden Boyutlandır"></div>
+            <video id="input_video" autoplay playsinline></video>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>AYARLAR</h2>
+            <div class="setting-group">
+                <label style="color:#ffeb3b; font-size: 1.2em;">Hareket Kontrolü (Sağ/Sol):</label>
+                <div style="margin-top: 15px; font-size: 1.1em; text-align: left; display: inline-block;">
+                    <div style="margin-bottom: 10px;">
+                        <input type="radio" id="ctrl-hand" name="control-mode" value="hand" checked>
+                        <label for="ctrl-hand">Sol El (Hand)</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="ctrl-body" name="control-mode" value="body">
+                        <label for="ctrl-body">Vücut Merkezi (Body Pose)</label>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-save-settings" class="menu-btn easy" style="margin-top: 20px;">KAYDET</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

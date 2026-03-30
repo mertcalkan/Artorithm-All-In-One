@@ -1,0 +1,367 @@
+:root {
+    --font-main: 'Grandstander', cursive;
+    /* Görselden alınan yeni Dinozor renk paleti (Düz renkler, gradient yok) */
+    --bg-teal: #26C4B9;        /* Arka plan turkuazı - Resim yoksa bu görünür */
+    --dino-dark-green: #1E9844; /* Dinozorun koyu yeşil gövdesi */
+    --dino-light-green: #59C75A;/* Dinozorun açık yeşil karnı */
+    --dino-yellow: #F7D038;     /* Dinozorun sarı dikenleri */
+    --title-brown: #9B5B29;  
+    --text-dark: #104A45;       /* Okunabilirlik için koyu turkuaz/yeşil metin rengi */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: 600; /* Grandstander'da biraz daha kalın font daha tatlı durur */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #333;
+    overflow: hidden;
+}
+
+h1, h2, h3, button, p, span, div {
+    font-weight: 600 !important;
+}
+
+/* --- RESPONSIVE BACKGROUND --- */
+.app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    /* YEREL BİLGİSAYAR PATH'İNİ KULLANAMIYORUZ. BU PATH GEÇERSİZDİR.
+       Resmi projenin `assets/bg-desktop.png` klasörüne yerleştirin.
+       Uygulama buradan okuyacak. Resim yoksa `var(--bg-teal)` rengi görünür. */
+    background-image: url('assets/bg-desktop.png'); /* Bu path projenin içinde olmalı */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Arka plan resmini ekran küçüldükçe ölçeklemek için medya sorgusu */
+@media (max-width: 768px) {
+    .app-container {
+        /* Ekran küçüldüğünde resim sığmazsa zemin rengi turkuaz kalsın. */
+        background-color: var(--bg-teal); 
+        /* Arka plan resmini yine cover modunda tutalım. */
+        background-size: cover;
+    }
+}
+
+/* --- SCREENS --- */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    background: transparent; /* Arka plan görüntüsünün görünmesi için transparent yaptık */
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- MENU SCREEN --- */
+.menu-mode {
+    background: transparent; /* Zemin görüntüsünü göster */
+    align-items: center;
+}
+
+.top-bar {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-icon { font-size: 1.5rem; color: var(--text-dark); cursor: pointer; }
+
+.age-badge {
+    background-color: var(--dino-yellow);
+    color: var(--text-dark);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+.menu-header {
+    text-align: center;
+    margin: 10px 0 20px 0;
+    padding: 0 20px;
+}
+
+.main-title { 
+    font-size: 2.8rem; 
+    margin-bottom: 10px; 
+    line-height: 1.2;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1); /* Başlığın daha belirgin olması için düz, hafif bir gölge */
+}
+
+.title-dark-green { color: var(--dino-dark-green); }
+.title-white { color: #ffffff; }
+
+.info-text { 
+    color: var(--text-dark); 
+    font-size: 1.1rem; 
+    line-height: 1.5; 
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px 20px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    justify-content: center;
+    align-content: center;
+    flex-grow: 1;
+}
+
+.menu-card {
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.15); 
+    color: white;
+    text-align: center;
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+.menu-card:active { 
+    transform: translateY(4px); 
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15); 
+}
+.menu-card h2 { 
+    font-size: 1.4rem; 
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+.card-icon { font-size: 3.5rem; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); }
+
+.card-dark-green { background-color: var(--dino-dark-green); }
+.card-light-green { background-color: var(--dino-light-green); }
+.card-brown { background-color: var(--title-brown); }
+.card-yellow { 
+    background-color: var(--dino-yellow); 
+    color: var(--text-dark); /* Sarı üzerinde beyaz okunmaz, bu yüzden koyu renk kullandık */
+}
+.card-yellow h2 {
+    text-shadow: none; /* Sarı karttaki gölgeyi kapattık ki yazı daha temiz dursun */
+}
+
+.menu-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+    width: 50%;
+    margin: 0 auto;
+}
+
+/* --- GAME SCREEN --- */
+.game-mode {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    background: transparent; /* Zemin görüntüsünü göster */
+}
+
+.pill-btn {
+    position: absolute; top: 20px; left: 20px;
+    background: white; border: 3px solid var(--text-dark); 
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer; font-family: var(--font-main);
+    font-size: 1rem; color: var(--text-dark);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    display: flex; align-items: center;
+    z-index: 50;
+}
+
+.sound-btn {
+    position: absolute; top: 20px; right: 20px;
+    background: white; border: 3px solid var(--text-dark); padding: 10px; border-radius: 50%;
+    font-size: 1.5rem; cursor: pointer; z-index: 50;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    width: 55px; height: 55px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.question-box {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+    border: 5px solid var(--text-dark);
+    margin-bottom: 50px;
+    max-width: 90%;
+    min-width: 300px;
+    position: relative;
+    z-index: 10;
+}
+
+.question-box h2 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+}
+
+/* --- EMOJI SCALING --- */
+.options-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    z-index: 10;
+    align-items: flex-end; /* Emojileri alt çizgide hizalar */
+}
+
+.option-btn {
+    background: white;
+    border: 5px solid var(--dino-dark-green);
+    border-radius: 35px;
+    /* BOYUTLARI CSS İLE DEĞİŞTİRİYORUZ, SABİT WİDTH/HEİGHT/FONT-SİZE KALDIRILDI */
+    padding: 20px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    /* responsive font-size */
+    font-size: calc(3rem + 2vw);
+    width: auto; height: auto;
+    position: relative; /* Transform için gerekli */
+    overflow: visible; /* Ölçeklenen emojinin sığması için */
+}
+
+/* Emojiyi sarmalayan span için default stil */
+.option-btn .emoji {
+    display: block;
+    margin: auto;
+    position: relative;
+    transition: transform 0.3s ease-out;
+}
+
+/* JS tarafından eklenen ölçeklendirme sınıfları */
+.option-large .emoji {
+    transform: scale(1.3); /* %30 daha büyük yap */
+}
+
+.option-small .emoji {
+    transform: scale(0.7); /* %30 daha küçük yap */
+}
+
+.option-btn:active { 
+    transform: translateY(4px); 
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+.option-btn:hover { background-color: #fdfdfd; border-color: var(--dino-light-green); }
+
+/* --- POPUPS --- */
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(16, 74, 69, 0.8); /* Arka planı koyu yeşil-turkuaz yaptık */
+    display: flex; justify-content: center; align-items: center;
+    z-index: 200;
+}
+.hidden { display: none !important; }
+
+.popup {
+    background: white;
+    padding: 30px;
+    border-radius: 35px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+    border: 5px solid var(--bg-teal);
+    box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+    animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stars { font-size: 2.5rem; margin-bottom: 10px; }
+.popup h2 { font-size: 2.2rem; color: var(--dino-dark-green); margin-bottom: 15px; }
+
+.popup-buttons { display: flex; flex-direction: column; gap: 15px; }
+
+.btn-action {
+    padding: 15px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: transform 0.1s;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.1);
+}
+.btn-action:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.1); }
+
+.btn-repeat { background: var(--dino-yellow); color: var(--text-dark); border: 3px solid #E5C032;}
+.btn-next { background: var(--dino-light-green); color: white; border: 3px solid var(--dino-dark-green);}
+
+/* Loader */
+.loader-content {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 4px solid var(--dino-dark-green);
+}
+.spinner {
+    width: 50px; height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--dino-yellow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes popUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (min-width: 769px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 900px;
+    }
+    .menu-card:last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Layout Tweaks */
+    .main-title { font-size: 2.2rem; }
+    .option-btn { /* Mobil font boyutu */ font-size: 3.5rem; border-width: 4px; padding: 10px;}
+    .question-box { padding: 15px 25px; border-width: 4px; }
+    .question-box h2 { font-size: 1.4rem; }
+    .grid-container { gap: 15px; padding: 15px; }
+    .menu-card { padding: 15px; }
+    .card-icon { font-size: 3rem; }
+}

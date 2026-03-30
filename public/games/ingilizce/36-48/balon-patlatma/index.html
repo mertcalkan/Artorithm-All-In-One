@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Balon Patlatma Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.sound.min.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/vision_bundle.mjs"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <h1>Balon Patlatma Oyunu</h1>
+         <p style="font-size: 1.1rem; color: #333; margin-top: -10px; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5;">
+    İşaret parmağını kamerada gezdirerek ekranda hareket ettir. Eğer soruda istenen balonun üstüne getirirsen, balon patlar.
+   </p>
+      <div id="game-container">
+        <div id="ui-container">
+          <div id="loading-message">
+            <p>Modeller yükleniyor, lütfen bekleyin...</p>
+          </div>
+          <button id="start-button" style="display: none">
+            Oyunu Başlat
+          </button>
+        </div>
+        <video id="webcam" autoplay playsinline muted style="display:none;"></video>
+        <audio id="pop-sound" src="baloonpop.mp3" preload="auto"></audio>
+      </div>
+    </main>
+    <script type="module" src="sketch.js"></script>
+  </body>
+</html>

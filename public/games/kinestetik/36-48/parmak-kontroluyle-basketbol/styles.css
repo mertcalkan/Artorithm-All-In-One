@@ -1,0 +1,203 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Urbanist', sans-serif;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#video-feed {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 240px;
+    height: 180px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    transform: scaleX(-1); /* Mirror view */
+    z-index: 2;
+}
+
+.ui-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+#power-bar-container {
+    width: 400px;
+    height: 25px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    margin-top: 10px;
+    position: relative;
+}
+
+#power-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #93c5fd, #4ade80, #facc15, #f87171);
+    border-radius: 12px;
+    transition: width 0.1s linear;
+}
+
+#message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    font-weight: bold;
+    color: #84cc16;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    display: none;
+    z-index: 4;
+    animation: fadeInOut 1.5s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* --- Ana Menü Tasarımı --- */
+#main-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('bg-desktop.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+}
+
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.menu-content h1 {
+    color: white;
+    font-size: 4rem;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.menu-content button {
+    background-color: #fbd34d;
+    color: #1e1e1e;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Urbanist', sans-serif;
+}
+
+.menu-content button:hover {
+    transform: scale(1.05);
+    background-color: #f59e0b;
+}
+
+/* --- Pop-up Modal Tasarımı --- */
+.modal {
+    position: fixed;
+    z-index: 20;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: #1a1650;
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: 2px solid #3d34a3;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 2.2rem;
+    color: #fbd34d;
+    text-align: center;
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: #aaa;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Responsive Kontroller */
+@media (max-width: 1024px) {
+    .menu-content h1 { font-size: 3.5rem; }
+}
+
+@media (max-width: 768px) {
+    #main-menu { padding-left: 5%; justify-content: flex-start; }
+    .menu-content h1 { font-size: 2.8rem; }
+    .menu-content button { width: 220px; font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+    .menu-content h1 { font-size: 2.2rem; }
+    .menu-content button { width: 180px; font-size: 1.1rem; padding: 12px 20px; }
+}

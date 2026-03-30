@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Çocuk Gelişim Oyunu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container" class="app-container">
+        
+        <div id="menu-screen" class="screen menu-mode active">
+
+            <div class="top-bar">
+                <span class="back-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 19L8 12L15 5" stroke="#104A45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="age-badge">3-4 Yaş İçin</span>
+            </div>
+
+            <div class="menu-header">
+                <h1 class="main-title">
+                    <span class="title-dark-green">Ne yapmak</span> <br>
+                    <span class="title-white">istersin?</span>
+                </h1>
+                <p class="info-text">
+                    Doğru kartı seçerek soruları cevapla! <br> 
+                    <span>📏</span> ve <span>⚖️</span> seni bekliyor.
+                </p>
+            </div>
+
+            <div class="grid-container">
+                <div class="menu-card card-dark-green" onclick="startGame('length')">
+                    <h2>Uzunluk</h2>
+                    <div class="card-icon">📏</div>
+                </div>
+                <div class="menu-card card-light-green" onclick="startGame('size')">
+                    <h2>Büyüklük</h2>
+                    <div class="card-icon">⚖️</div>
+                </div>
+                <div class="menu-card card-brown" onclick="startGame('mixed')">
+                    <h2>Karışık</h2>
+                    <div class="card-icon">🎲</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen game-mode">
+            <button class="pill-btn" onclick="goHome()">
+                <span style="margin-right: 5px;">🏠</span> Ana Menü
+            </button>
+            <button class="sound-btn game-sound" onclick="toggleMute()">🔊</button>
+            
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 600px;">
+                
+                <div class="question-box">
+                    <h2 id="question-text">Soru Yükleniyor...</h2>
+                </div>
+
+                <div class="options-container" id="options-container">
+                    </div>
+
+            </div>
+        </div>
+
+        <div id="popup-overlay" class="overlay hidden">
+            <div class="popup">
+                <div class="stars">⭐⭐⭐</div>
+                <h2>Aferin!</h2>
+                <div class="popup-buttons">
+                    <button onclick="repeatQuestion()" class="btn-action btn-repeat">Soruyu Tekrarla</button>
+                    <button onclick="handleNextClick()" class="btn-action btn-next">Sonraki ➜</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="popup-fail" class="overlay hidden">
+             <div class="popup">
+                <div class="stars">🤔</div>
+                <h2 style="color: #1E9844;">Tekrar Dene</h2>
+                <button onclick="closeFailPopup()" class="btn-action btn-repeat" style="width:100%">Tamam</button>
+            </div>
+        </div>
+
+        <div id="loader-screen" class="overlay hidden" style="background: rgba(255,255,255,0.9);">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <p>Yeni soru hazırlanıyor...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

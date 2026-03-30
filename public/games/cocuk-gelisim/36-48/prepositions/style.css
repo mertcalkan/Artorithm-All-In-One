@@ -1,0 +1,255 @@
+:root {
+    --bg-color: #e7d8f5;
+    --header-bg: #9a7ebd;
+    --header-text: #fff;
+    --card-border: #a18cd1;
+    --font-main: 'Sniglet', cursive;
+    --box-bg: #f6eff6;
+    --btn-bg: #7a426f;
+    --btn-shadow: #5c3254;
+    --btn-hover: #8c4e80;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    width: 100%;
+    background-color: var(--header-bg);
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+header h1 { color: var(--header-text); margin: 0; font-size: 2.2rem; letter-spacing: 2px; }
+
+/* Main Wrapper */
+.main-wrapper { 
+    width: 100%; 
+    max-width: 1200px;
+    padding: 20px; 
+    box-sizing: border-box; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.screen { display: none; width: 100%; animation: fadeIn 0.5s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Menü Ekranı */
+.menu-content { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+
+.info-card, .success-card {
+    background: var(--box-bg);
+    border: 4px dashed var(--header-bg);
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    margin: 30px auto; 
+    max-width: 550px;
+    width: 90%; 
+    box-sizing: border-box; 
+}
+.emoji-row { font-size: 3rem; margin-top: 20px; }
+
+/* Buttons */
+.primary-btn {
+    background: var(--btn-bg);
+    font-family: var(--font-main);
+    color: #fff;
+    border: none;
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--btn-shadow);
+    transition: transform 0.1s, background-color 0.2s;
+    margin-top: 10px;
+}
+.primary-btn:hover { background-color: var(--btn-hover); }
+.primary-btn:active { transform: translateY(5px); box-shadow: none; }
+
+.small-btn { 
+    background: var(--header-bg); 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 25px; 
+    cursor: pointer; 
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+/* Ses Butonu Stili */
+.icon-btn {
+    background: #f6d365;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    box-shadow: 0 3px 0 #e0c055;
+}
+.icon-btn:active { transform: translateY(3px); box-shadow: none; }
+
+/* Tekrarla Butonu Stili */
+.secondary-btn {
+    background: #a18cd1;
+    font-family: var(--font-main);
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #7b62b3;
+    transition: transform 0.1s;
+}
+.secondary-btn:hover { background-color: #8f79c2; }
+.secondary-btn:active { transform: translateY(5px); box-shadow: none; }
+
+/* OYUN ALANI */
+.game-header-controls { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 20px; }
+.left-controls { display: flex; gap: 10px; align-items: center; } 
+
+/* Soru kutucuğu tasarımı soft bir stile geçirildi */
+.level-badge { 
+    font-size: 1.5rem; 
+    color: #5a3c75; 
+    background: rgba(255, 255, 255, 0.4); 
+    padding: 8px 20px; 
+    border-radius: 20px; 
+}
+
+.game-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15vh;
+    padding: 10px;
+    user-select: none;
+    justify-content: center;
+}
+
+svg#lines-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    z-index: 20;
+    flex-wrap: wrap; 
+}
+
+/* KARTLAR */
+.card {
+    width: 160px;
+    height: 160px;
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    touch-action: none;
+}
+
+.img-card { border: 5px solid #4facfe; background: #eaf6ff; overflow: hidden; }
+.img-card img { width: 85%; height: 85%; object-fit: contain; pointer-events: none; }
+.text-card { border: 5px solid #f6d365; background: #fffdf0; font-size: 1.3rem; color: #555; font-weight: bold; }
+
+.card:hover { transform: scale(1.05); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+.card.matched { opacity: 0.6; cursor: default; border-color: #84fab0; background-color: #eaffe6; transform: none; }
+.card.dragging { transform: scale(1.1); box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 30; }
+
+/* Feedback Overlay */
+.feedback-overlay {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.85);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+}
+.feedback-box { 
+    background: white; 
+    padding: 50px; 
+    width: 80%; 
+    max-width: 500px;
+    border-radius: 40px; 
+    border: 6px solid #84fab0; 
+    text-align: center; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2); 
+}
+.feedback-box h3 { font-size: 2.5rem; color: #555; margin-bottom: 30px; }
+.feedback-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+/* --- MOBİL ÖZEL AYARLAR --- */
+@media (max-width: 768px) {
+    header h1 { font-size: 1.6rem; }
+    .main-wrapper { padding: 10px; }
+    
+    .info-card { padding: 20px; margin: 15px auto; width: 95%; }
+    .game-header-controls { margin-top: 20px; margin-bottom: 15px; }
+
+    .game-area { 
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: auto; 
+        padding: 5px; 
+    }
+
+    .row { 
+        flex-direction: column;
+        gap: 30px;
+        justify-content: flex-start;
+        width: 45%;
+    }
+
+    .card { 
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-width: 110px;
+        font-size: 0.9rem; 
+        border-width: 4px; 
+        border-radius: 15px;
+        margin: 0 auto;
+    }
+    
+    .primary-btn { font-size: 1.2rem; padding: 12px 30px; }
+    .secondary-btn { font-size: 1.1rem; padding: 10px 20px; }
+    .small-btn { font-size: 0.9rem; padding: 8px 12px; }
+    .icon-btn { width: 35px; height: 35px; font-size: 1.1rem; }
+}

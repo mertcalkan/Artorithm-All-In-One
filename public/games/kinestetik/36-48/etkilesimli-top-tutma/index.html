@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Sapanla Balon Patlatma Oyunu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #video-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 240px;
+            height: 180px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            background: #000;
+        }
+        
+        #video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        
+        #hand-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transform: scaleX(-1);
+        }
+        
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        /* UI オーバーレイ */
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        /* スコアボード */
+        #scoreboard {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 142, 83, 0.9));
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #scoreboard h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        #score {
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 弾数表示 */
+        #ammo-display {
+            position: absolute;
+            top: 160px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.9), rgba(85, 239, 196, 0.9));
+            padding: 12px 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(78, 205, 196, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #ammo-display h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        #ammo {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* ステータス表示 */
+        #status {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        #status.ready {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.8), rgba(38, 222, 129, 0.8));
+            border-color: rgba(46, 213, 115, 0.5);
+        }
+        
+        #status.pulling {
+            background: linear-gradient(135deg, rgba(255, 165, 2, 0.8), rgba(255, 195, 18, 0.8));
+            border-color: rgba(255, 165, 2, 0.5);
+        }
+        
+        /* 操作説明 */
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: left;
+            backdrop-filter: blur(5px);
+            max-width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #instructions h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #ffd32a;
+            opacity: 0.9;
+        }
+        
+        #instructions p {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        /* パワーゲージ */
+        #power-gauge {
+            position: absolute;
+            left: 50%;
+            bottom: 200px;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        #power-gauge.active {
+            opacity: 1;
+        }
+        
+        #power-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2ed573, #ffd32a, #ff4757);
+            border-radius: 8px;
+            transition: width 0.05s ease;
+        }
+        
+        /* コンボ表示 */
+        #combo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 72px;
+            font-weight: 900;
+            color: #ffd32a;
+            text-shadow: 0 0 20px rgba(255, 211, 42, 0.8),
+                         0 0 40px rgba(255, 211, 42, 0.6),
+                         4px 4px 0 #ff6b6b;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        #combo.show {
+            animation: comboPopup 0.5s ease-out forwards;
+        }
+        
+        @keyframes comboPopup {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) translateY(-50px);
+            }
+        }
+        
+        /* ローディング */
+        #loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+        
+        #loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #loading p {
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* 月（2D背景） */
+        #moon {
+            position: absolute;
+            top: 80px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: inset -25px -5px 0 0 #fff;
+            filter: 
+                drop-shadow(0 0 10px rgba(255, 255, 255, 0.9))
+                drop-shadow(0 0 20px rgba(255, 215, 0, 0.5))
+                drop-shadow(0 0 40px rgba(255, 215, 0, 0.3));
+            z-index: 1;
+            transform: rotate(0deg);
+        }
+        
+        /* ゲームオーバー / リザルト */
+        #result-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        #result-screen.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        #result-screen h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd32a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+        
+        #final-score {
+            font-size: 96px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .score-label, .highscore-label {
+            font-size: 18px;
+            color: #ffd32a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        #best-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+        
+        #restart-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border: none;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-family: inherit;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.5);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+        
+        #restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* パーティクルエフェクト用 */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: particleFade 1s ease-out forwards;
+        }
+        
+        @keyframes particleFade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+    </style>
+
+<script>
+  Object.defineProperty(window, '__YW_CONFIG__', {
+    value: '{"watermark":{"enabled":false},"environment":"production"}',
+    writable: false,
+    configurable: false,
+    enumerable: true
+  });
+</script>
+
+<script src="https://lib.youware.com/youware-lib-edgespark.1765263091.js" id="yourware-lib"></script>
+</head>
+<body>
+    <div id="game-container">
+        <div id="moon"></div>
+        <canvas id="three-canvas"></canvas>
+        
+        <div id="video-container">
+            <video id="video" playsinline></video>
+            <canvas id="hand-canvas"></canvas>
+        </div>
+        
+        <div id="ui-overlay">
+            <div id="scoreboard">
+                <h2>SKOR</h2>
+                <div id="score">0</div>
+            </div>
+            
+            <div id="ammo-display">
+                <h3>KALAN CEPHANE</h3>
+                <div id="ammo">15</div>
+            </div>
+            
+            <div id="power-gauge">
+                <div id="power-fill"></div>
+            </div>
+            
+            <div id="status">Kamera başlatılıyor...</div>
+            
+            <div id="instructions">
+                <h3>🎮 Nasıl Oynanır</h3>
+                <p>Baş parmağınız ve işaret parmağınızla sıkıştırıp çekin, ateşlemek için bırakın!<br>Top çektiğiniz yönün tersine fırlayacaktır. Tüm balonları patlatın!</p>
+            </div>
+            
+            <div id="combo"></div>
+        </div>
+        
+        <div id="loading">
+            <div class="loader"></div>
+            <p>Oyun yükleniyor...</p>
+        </div>
+        
+        <div id="result-screen">
+            <h1>🎉 OYUN TAMAMLANDI!</h1>
+            <div class="score-label">SKOR</div>
+            <div id="final-score">0</div>
+            <div class="highscore-label">EN İYİ SKOR</div>
+            <div id="best-score">0</div>
+            <button id="restart-btn">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script>
+        // ====================================
+        // パチンコ風船割りゲーム - メインスクリプト
+        // ====================================
+        
+        class SlingshotBalloonGame {
+            constructor() {
+                // DOM要素
+                this.video = document.getElementById('video');
+                this.handCanvas = document.getElementById('hand-canvas');
+                this.handCtx = this.handCanvas.getContext('2d');
+                this.threeCanvas = document.getElementById('three-canvas');
+                this.statusEl = document.getElementById('status');
+                this.scoreEl = document.getElementById('score');
+                this.ammoEl = document.getElementById('ammo');
+                this.powerGauge = document.getElementById('power-gauge');
+                this.powerFill = document.getElementById('power-fill');
+                this.comboEl = document.getElementById('combo');
+                this.loadingEl = document.getElementById('loading');
+                this.resultScreen = document.getElementById('result-screen');
+                this.finalScoreEl = document.getElementById('final-score');
+                
+                // ゲーム状態
+                this.score = 0;
+                this.ammo = 15;
+                this.maxAmmo = 15;
+                this.combo = 0;
+                this.balloons = [];
+                this.projectiles = [];
+                this.particles = [];
+                this.isGameEnded = false;
+                
+                // 効果音
+                this.popSound = new Audio('pop.mp3');
+                this.popSound.volume = 0.5;
+                
+                // パチンコ状態
+                this.isPinching = false;
+                this.wasPinching = false;
+                this.pinchStartPos = null;
+                this.currentPinchPos = null;
+                this.pullVector = { x: 0, y: 0 };
+                this.pullPower = 0;
+                this.maxPullDistance = 150;
+                
+                // Three.js
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.slingshot = null;
+                this.rubberBands = [];
+                this.projectileMesh = null;
+                this.aimLine = null;
+                
+                // アニメーション
+                this.clock = new THREE.Clock();
+                
+                this.init();
+            }
+            
+            async init() {
+                await this.setupThreeJS();
+                await this.setupMediaPipe();
+                this.setupEventListeners();
+                this.animate();
+                
+                // 初期表示更新
+                this.ammoEl.textContent = this.ammo;
+                
+                setTimeout(() => {
+                    this.loadingEl.classList.add('hidden');
+                }, 1000);
+            }
+            
+            // ====================================
+            // Three.js セットアップ
+            // ====================================
+            
+            async setupThreeJS() {
+                // シーン
+                this.scene = new THREE.Scene();
+                
+                // カメラ
+                this.camera = new THREE.PerspectiveCamera(
+                    60,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    1000
+                );
+                this.camera.position.set(0, 2, 12);
+                this.camera.lookAt(0, 2, 0);
+                
+                // レンダラー
+                this.renderer = new THREE.WebGLRenderer({
+                    canvas: this.threeCanvas,
+                    antialias: true,
+                    alpha: true
+                });
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.renderer.shadowMap.enabled = true;
+                this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                
+                // ライティング
+                this.setupLighting();
+                
+                // パチンコ作成
+                this.createSlingshot();
+                
+                // 風船作成
+                this.createBalloons();
+                
+                // 地面
+                this.createGround();
+                
+                // 装飾
+                this.createDecorations();
+            }
+            
+            setupLighting() {
+                // 環境光
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+                this.scene.add(ambientLight);
+                
+                // メインライト
+                const mainLight = new THREE.DirectionalLight(0xffffff, 1);
+                mainLight.position.set(5, 10, 7);
+                mainLight.castShadow = true;
+                mainLight.shadow.mapSize.width = 2048;
+                mainLight.shadow.mapSize.height = 2048;
+                mainLight.shadow.camera.near = 0.5;
+                mainLight.shadow.camera.far = 50;
+                mainLight.shadow.camera.left = -20;
+                mainLight.shadow.camera.right = 20;
+                mainLight.shadow.camera.top = 20;
+                mainLight.shadow.camera.bottom = -20;
+                this.scene.add(mainLight);
+                
+                // バックライト
+                const backLight = new THREE.DirectionalLight(0x4ecdc4, 0.3);
+                backLight.position.set(-5, 5, -5);
+                this.scene.add(backLight);
+                
+                // ポイントライト（暖色）
+                const warmLight = new THREE.PointLight(0xff6b6b, 0.5, 20);
+                warmLight.position.set(-5, 5, 5);
+                this.scene.add(warmLight);
+            }
+            
+            createSlingshot() {
+                this.slingshot = new THREE.Group();
+                
+                // 木の質感マテリアル
+                const woodMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x8B4513,
+                    roughness: 0.8,
+                    metalness: 0.1
+                });
+                
+                // Y字の本体
+                const forkGeometry = new THREE.CylinderGeometry(0.15, 0.2, 2, 8);
+                
+                // 左の枝
+                const leftFork = new THREE.Mesh(forkGeometry, woodMaterial);
+                leftFork.position.set(-0.6, 1.5, 0);
+                leftFork.rotation.z = 0.3;
+                leftFork.castShadow = true;
+                this.slingshot.add(leftFork);
+                
+                // 右の枝
+                const rightFork = new THREE.Mesh(forkGeometry, woodMaterial);
+                rightFork.position.set(0.6, 1.5, 0);
+                rightFork.rotation.z = -0.3;
+                rightFork.castShadow = true;
+                this.slingshot.add(rightFork);
+                
+                // 持ち手
+                const handleGeometry = new THREE.CylinderGeometry(0.18, 0.15, 1.5, 8);
+                const handle = new THREE.Mesh(handleGeometry, woodMaterial);
+                handle.position.set(0, -0.2, 0);
+                handle.castShadow = true;
+                this.slingshot.add(handle);
+                
+                // ゴムバンド（動的に更新）
+                const rubberMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xffffff,
+                    roughness: 0.3,
+                    metalness: 0.1
+                });
+                
+                // 左ゴム
+                const leftRubber = this.createRubberBand();
+                leftRubber.name = 'leftRubber';
+                this.slingshot.add(leftRubber);
+                this.rubberBands.push(leftRubber);
+                
+                // 右ゴム
+                const rightRubber = this.createRubberBand();
+                rightRubber.name = 'rightRubber';
+                this.slingshot.add(rightRubber);
+                this.rubberBands.push(rightRubber);
+                
+                // 発射前の球
+                const ballGeometry = new THREE.SphereGeometry(0.2, 32, 32);
+                const ballMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xffd32a,
+                    roughness: 0.2,
+                    metalness: 0.8,
+                    emissive: 0xffd32a,
+                    emissiveIntensity: 0.2
+                });
+                this.projectileMesh = new THREE.Mesh(ballGeometry, ballMaterial);
+                this.projectileMesh.castShadow = true;
+                this.projectileMesh.position.set(0, 1.8, 0.3);
+                this.slingshot.add(this.projectileMesh);
+                
+                // エイムライン
+                const aimGeometry = new THREE.BufferGeometry();
+                const aimMaterial = new THREE.LineDashedMaterial({
+                    color: 0xffd32a,
+                    dashSize: 0.3,
+                    gapSize: 0.15,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                this.aimLine = new THREE.Line(aimGeometry, aimMaterial);
+                this.aimLine.visible = false;
+                this.scene.add(this.aimLine);
+                
+                this.slingshot.position.set(0, 0, 8);
+                this.slingshot.scale.set(0.6, 0.6, 0.6); // パチンコを小さくする
+                this.scene.add(this.slingshot);
+                
+                this.updateRubberBands({ x: 0, y: 0 });
+            }
+            
+            createRubberBand() {
+                const geometry = new THREE.TubeGeometry(
+                    new THREE.CatmullRomCurve3([
+                        new THREE.Vector3(0, 0, 0),
+                        new THREE.Vector3(0, 0, 0.5)
+                    ]),
+                    8,
+                    0.03,
+                    8,
+                    false
+                );
+                const material = new THREE.MeshStandardMaterial({
+                    color: 0xffffff,
+                    roughness: 0.3,
+                    metalness: 0.1
+                });
+                return new THREE.Mesh(geometry, material);
+            }
+            
+            updateRubberBands(pull) {
+                const leftStart = new THREE.Vector3(-0.85, 2.4, 0);
+                const rightStart = new THREE.Vector3(0.85, 2.4, 0);
+                
+                const pullX = pull.x * 2;
+                const pullY = -pull.y * 2;
+                const pullZ = Math.sqrt(pull.x * pull.x + pull.y * pull.y) * 1.5;
+                
+                const center = new THREE.Vector3(pullX, 1.8 + pullY, 0.3 + pullZ);
+                
+                // 球の位置更新
+                if (this.projectileMesh) {
+                    this.projectileMesh.position.copy(center);
+                    this.projectileMesh.visible = this.ammo > 0;
+                }
+                
+                // 左ゴム更新
+                const leftCurve = new THREE.CatmullRomCurve3([
+                    leftStart,
+                    new THREE.Vector3(
+                        leftStart.x + pullX * 0.5,
+                        leftStart.y + pullY * 0.5,
+                        leftStart.z + pullZ * 0.5
+                    ),
+                    center
+                ]);
+                
+                const leftGeometry = new THREE.TubeGeometry(leftCurve, 16, 0.04, 8, false);
+                this.rubberBands[0].geometry.dispose();
+                this.rubberBands[0].geometry = leftGeometry;
+                
+                // 右ゴム更新
+                const rightCurve = new THREE.CatmullRomCurve3([
+                    rightStart,
+                    new THREE.Vector3(
+                        rightStart.x + pullX * 0.5,
+                        rightStart.y + pullY * 0.5,
+                        rightStart.z + pullZ * 0.5
+                    ),
+                    center
+                ]);
+                
+                const rightGeometry = new THREE.TubeGeometry(rightCurve, 16, 0.04, 8, false);
+                this.rubberBands[1].geometry.dispose();
+                this.rubberBands[1].geometry = rightGeometry;
+                
+                // エイムライン更新
+                /* 軌道を表示しない
+                if (this.pullPower > 0.1) {
+                    this.updateAimLine(pull);
+                    this.aimLine.visible = true;
+                } else {
+                    this.aimLine.visible = false;
+                }
+                */
+                this.aimLine.visible = false;
+            }
+            
+            updateAimLine(pull) {
+                const startPos = this.projectileMesh.position.clone();
+                startPos.add(this.slingshot.position);
+                
+                // 発射方向（引っ張った逆方向）
+                const direction = new THREE.Vector3(-pull.x, pull.y, -1).normalize();
+                const power = this.pullPower * 30;
+                
+                // 軌道点を計算（放物線）
+                const points = [];
+                const gravity = -9.8;
+                const dt = 0.1;
+                
+                let pos = startPos.clone();
+                let vel = direction.multiplyScalar(power);
+                
+                for (let i = 0; i < 30; i++) {
+                    points.push(pos.clone());
+                    pos.add(vel.clone().multiplyScalar(dt));
+                    vel.y += gravity * dt;
+                    
+                    if (pos.y < 0) break;
+                }
+                
+                const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                this.aimLine.geometry.dispose();
+                this.aimLine.geometry = geometry;
+                this.aimLine.computeLineDistances();
+            }
+            
+            createBalloons() {
+                const colors = [
+                    0xff6b6b, // 赤
+                    0x4ecdc4, // ティール
+                    0xffd32a, // 黄
+                    0xff9ff3, // ピンク
+                    0x54a0ff, // 青
+                    0x5f27cd, // 紫
+                    0x00d2d3, // シアン
+                    0xff9f43  // オレンジ
+                ];
+                
+                // 風船の配置パターン
+                const patterns = [
+                    // 上段
+                    { x: -5, y: 6, z: -2 },
+                    { x: -2, y: 6.5, z: -3 },
+                    { x: 2, y: 6, z: -2 },
+                    { x: 5, y: 6.5, z: -3 },
+                    // 中段
+                    { x: -6, y: 4, z: -1 },
+                    { x: -3, y: 4.5, z: -2 },
+                    { x: 0, y: 4, z: -1 },
+                    { x: 3, y: 4.5, z: -2 },
+                    { x: 6, y: 4, z: -1 },
+                    // 下段
+                    { x: -4.5, y: 2, z: 0 },
+                    { x: -1.5, y: 2.5, z: -1 },
+                    { x: 1.5, y: 2, z: 0 },
+                    { x: 4.5, y: 2.5, z: -1 }
+                ];
+                
+                patterns.forEach((pos, i) => {
+                    const balloon = this.createBalloon(
+                        colors[i % colors.length],
+                        pos.x,
+                        pos.y,
+                        pos.z
+                    );
+                    this.balloons.push(balloon);
+                    this.scene.add(balloon);
+                });
+            }
+            
+            createBalloon(color, x, y, z) {
+                const group = new THREE.Group();
+                
+                // 風船本体（楕円形）
+                const balloonGeometry = new THREE.SphereGeometry(0.6, 32, 32);
+                balloonGeometry.scale(1, 1.3, 1);
+                
+                const balloonMaterial = new THREE.MeshStandardMaterial({
+                    color: color,
+                    roughness: 0.2,
+                    metalness: 0.1,
+                    transparent: true,
+                    opacity: 0.9
+                });
+                
+                const balloon = new THREE.Mesh(balloonGeometry, balloonMaterial);
+                balloon.castShadow = true;
+                balloon.receiveShadow = true;
+                group.add(balloon);
+                
+                // ハイライト
+                const highlightGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+                const highlightMaterial = new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.4
+                });
+                const highlight = new THREE.Mesh(highlightGeometry, highlightMaterial);
+                highlight.position.set(-0.2, 0.3, 0.4);
+                group.add(highlight);
+                
+                // 結び目
+                const knotGeometry = new THREE.ConeGeometry(0.1, 0.2, 8);
+                const knotMaterial = new THREE.MeshStandardMaterial({
+                    color: color,
+                    roughness: 0.3
+                });
+                const knot = new THREE.Mesh(knotGeometry, knotMaterial);
+                knot.position.y = -0.85;
+                knot.rotation.x = Math.PI;
+                group.add(knot);
+                
+                // 紐
+                const stringCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(0, -0.9, 0),
+                    new THREE.Vector3(0.1, -1.3, 0.05),
+                    new THREE.Vector3(-0.1, -1.7, -0.05),
+                    new THREE.Vector3(0, -2, 0)
+                ]);
+                const stringGeometry = new THREE.TubeGeometry(stringCurve, 16, 0.02, 8, false);
+                const stringMaterial = new THREE.MeshBasicMaterial({ color: 0xcccccc });
+                const string = new THREE.Mesh(stringGeometry, stringMaterial);
+                group.add(string);
+                
+                group.position.set(x, y, z);
+                group.userData = {
+                    originalY: y,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.5 + Math.random() * 0.5,
+                    amplitude: 0.1 + Math.random() * 0.1,
+                    color: color,
+                    popped: false
+                };
+                
+                return group;
+            }
+            
+            createGround() {
+                // 床を削除
+                /*
+                const groundGeometry = new THREE.PlaneGeometry(50, 50);
+                const groundMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x1a1a2e,
+                    roughness: 0.9,
+                    metalness: 0.1
+                });
+                const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+                ground.rotation.x = -Math.PI / 2;
+                ground.position.y = -8.0;
+                ground.receiveShadow = true;
+                this.scene.add(ground);
+                
+                // グリッドライン
+                const gridHelper = new THREE.GridHelper(50, 50, 0x444444, 0x333333);
+                gridHelper.position.y = -7.99;
+                this.scene.add(gridHelper);
+                */
+            }
+            
+            createDecorations() {
+                // 星空パーティクル
+                const starsGeometry = new THREE.BufferGeometry();
+                const starPositions = [];
+                const starColors = [];
+                
+                for (let i = 0; i < 500; i++) {
+                    starPositions.push(
+                        (Math.random() - 0.5) * 100,
+                        (Math.random() - 0.5) * 100,
+                        -20 - Math.random() * 30
+                    );
+                    
+                    const color = new THREE.Color();
+                    color.setHSL(Math.random(), 0.5, 0.8);
+                    starColors.push(color.r, color.g, color.b);
+                }
+                
+                starsGeometry.setAttribute(
+                    'position',
+                    new THREE.Float32BufferAttribute(starPositions, 3)
+                );
+                starsGeometry.setAttribute(
+                    'color',
+                    new THREE.Float32BufferAttribute(starColors, 3)
+                );
+                
+                const starsMaterial = new THREE.PointsMaterial({
+                    size: 0.15,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const stars = new THREE.Points(starsGeometry, starsMaterial);
+                this.scene.add(stars);
+            }
+            
+            // ====================================
+            // MediaPipe セットアップ
+            // ====================================
+            
+            async setupMediaPipe() {
+                this.hands = new Hands({
+                    locateFile: (file) => {
+                        return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
+                    }
+                });
+                
+                this.hands.setOptions({
+                    maxNumHands: 1,
+                    modelComplexity: 1,
+                    minDetectionConfidence: 0.7,
+                    minTrackingConfidence: 0.7
+                });
+                
+                this.hands.onResults((results) => this.onHandResults(results));
+                
+                // カメラセットアップ
+                this.mpCamera = new Camera(this.video, {
+                    onFrame: async () => {
+                        await this.hands.send({ image: this.video });
+                    },
+                    width: 640,
+                    height: 480
+                });
+                
+                await this.mpCamera.start();
+                
+                // キャンバスサイズ設定
+                this.handCanvas.width = 640;
+                this.handCanvas.height = 480;
+            }
+            
+            onHandResults(results) {
+                // キャンバスクリア
+                this.handCtx.clearRect(0, 0, this.handCanvas.width, this.handCanvas.height);
+                
+                if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                    const landmarks = results.multiHandLandmarks[0];
+                    
+                    // 手のランドマーク描画
+                    this.drawHandLandmarks(landmarks);
+                    
+                    // ピンチ検出
+                    this.detectPinch(landmarks);
+                } else {
+                    // 手が検出されない場合
+                    if (this.isPinching) {
+                        this.releasePinch();
+                    }
+                    this.updateStatus('Lütfen elinizi kameraya gösterin', '');
+                }
+            }
+            
+            drawHandLandmarks(landmarks) {
+                // 接続線を描画
+                const connections = [
+                    [0, 1], [1, 2], [2, 3], [3, 4], // 親指
+                    [0, 5], [5, 6], [6, 7], [7, 8], // 人差し指
+                    [0, 9], [9, 10], [10, 11], [11, 12], // 中指
+                    [0, 13], [13, 14], [14, 15], [15, 16], // 薬指
+                    [0, 17], [17, 18], [18, 19], [19, 20], // 小指
+                    [5, 9], [9, 13], [13, 17] // 手のひら
+                ];
+                
+                this.handCtx.strokeStyle = 'rgba(78, 205, 196, 0.8)';
+                this.handCtx.lineWidth = 3;
+                
+                connections.forEach(([i, j]) => {
+                    const start = landmarks[i];
+                    const end = landmarks[j];
+                    
+                    this.handCtx.beginPath();
+                    this.handCtx.moveTo(
+                        start.x * this.handCanvas.width,
+                        start.y * this.handCanvas.height
+                    );
+                    this.handCtx.lineTo(
+                        end.x * this.handCanvas.width,
+                        end.y * this.handCanvas.height
+                    );
+                    this.handCtx.stroke();
+                });
+                
+                // ランドマーク点を描画
+                landmarks.forEach((landmark, i) => {
+                    const x = landmark.x * this.handCanvas.width;
+                    const y = landmark.y * this.handCanvas.height;
+                    
+                    // 親指先端(4)と人差し指先端(8)は特別な色
+                    if (i === 4 || i === 8) {
+                        this.handCtx.fillStyle = this.isPinching ? '#ff4757' : '#ffd32a';
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 12, 0, Math.PI * 2);
+                        this.handCtx.fill();
+                        
+                        // 光輪効果
+                        this.handCtx.strokeStyle = this.isPinching ? 
+                            'rgba(255, 71, 87, 0.5)' : 'rgba(255, 211, 42, 0.5)';
+                        this.handCtx.lineWidth = 4;
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 18, 0, Math.PI * 2);
+                        this.handCtx.stroke();
+                    } else {
+                        this.handCtx.fillStyle = '#ffffff';
+                        this.handCtx.beginPath();
+                        this.handCtx.arc(x, y, 5, 0, Math.PI * 2);
+                        this.handCtx.fill();
+                    }
+                });
+                
+                // ピンチ中の線を描画
+                if (this.isPinching) {
+                    const thumb = landmarks[4];
+                    const index = landmarks[8];
+                    const midX = (thumb.x + index.x) / 2 * this.handCanvas.width;
+                    const midY = (thumb.y + index.y) / 2 * this.handCanvas.height;
+                    
+                    // 引っ張り線
+                    if (this.pinchStartPos) {
+                        this.handCtx.strokeStyle = 'rgba(255, 71, 87, 0.8)';
+                        this.handCtx.lineWidth = 4;
+                        this.handCtx.setLineDash([10, 5]);
+                        this.handCtx.beginPath();
+                        this.handCtx.moveTo(
+                            this.pinchStartPos.x * this.handCanvas.width,
+                            this.pinchStartPos.y * this.handCanvas.height
+                        );
+                        this.handCtx.lineTo(midX, midY);
+                        this.handCtx.stroke();
+                        this.handCtx.setLineDash([]);
+                    }
+                }
+            }
+            
+            detectPinch(landmarks) {
+                const thumb = landmarks[4]; // 親指先端
+                const index = landmarks[8]; // 人差し指先端
+                
+                // 2点間の距離を計算
+                const dx = thumb.x - index.x;
+                const dy = thumb.y - index.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                const pinchThreshold = 0.06; // ピンチ判定閾値
+                const releaseThreshold = 0.1; // 離す判定閾値
+                
+                const midX = (thumb.x + index.x) / 2;
+                const midY = (thumb.y + index.y) / 2;
+                
+                if (!this.isPinching && distance < pinchThreshold) {
+                    // ピンチ開始
+                    this.isPinching = true;
+                    this.pinchStartPos = { x: midX, y: midY };
+                    this.updateStatus('Çekiliyor...', 'pulling');
+                    this.powerGauge.classList.add('active');
+                } else if (this.isPinching && distance > releaseThreshold) {
+                    // ピンチ解除（発射）
+                    this.releasePinch();
+                } else if (this.isPinching) {
+                    // ピンチ中の更新
+                    this.currentPinchPos = { x: midX, y: midY };
+                    
+                    // 引っ張りベクトル計算
+                    const pullX = midX - this.pinchStartPos.x;
+                    const pullY = midY - this.pinchStartPos.y;
+                    const pullDist = Math.sqrt(pullX * pullX + pullY * pullY);
+                    
+                    this.pullPower = Math.min(pullDist / 0.3, 1); // 最大1に正規化
+                    this.pullVector = {
+                        x: -pullX / 0.3,
+                        y: pullY / 0.3
+                    };
+                    
+                    // パワーゲージ更新
+                    this.powerFill.style.width = `${this.pullPower * 100}%`;
+                    
+                    // ゴムバンド更新
+                    this.updateRubberBands(this.pullVector);
+                }
+                
+                if (!this.isPinching && this.ammo > 0) {
+                    this.updateStatus('Baş ve işaret parmağınızla sıkıştırıp çekin!', 'ready');
+                }
+                
+                this.wasPinching = this.isPinching;
+            }
+            
+            releasePinch() {
+                if (this.isPinching && this.pullPower > 0.1 && this.ammo > 0) {
+                    // 発射！
+                    this.fireProjectile();
+                }
+                
+                this.isPinching = false;
+                this.pinchStartPos = null;
+                this.currentPinchPos = null;
+                this.pullPower = 0;
+                this.pullVector = { x: 0, y: 0 };
+                this.powerGauge.classList.remove('active');
+                this.powerFill.style.width = '0%';
+                
+                // ゴムバンドをリセット
+                this.updateRubberBands({ x: 0, y: 0 });
+            }
+            
+            fireProjectile() {
+                // 弾数減少
+                this.ammo--;
+                this.ammoEl.textContent = this.ammo;
+                
+                // 発射音効果（視覚的フィードバック）
+                this.statusEl.textContent = '🎯 Ateş!';
+                setTimeout(() => {
+                    if (this.ammo > 0) {
+                        this.updateStatus('Sonraki atışa hazırlanıyor...', 'ready');
+                    } else {
+                        this.updateStatus('Cephane bitti!', '');
+                    }
+                }, 500);
+                
+                // 弾を作成
+                const ballGeometry = new THREE.SphereGeometry(0.2, 32, 32);
+                const ballMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xffd32a,
+                    roughness: 0.2,
+                    metalness: 0.8,
+                    emissive: 0xffd32a,
+                    emissiveIntensity: 0.3
+                });
+                const ball = new THREE.Mesh(ballGeometry, ballMaterial);
+                ball.castShadow = true;
+                
+                // 初期位置
+                const startPos = this.projectileMesh.position.clone();
+                startPos.add(this.slingshot.position);
+                ball.position.copy(startPos);
+                
+                // 速度（引っ張った逆方向）
+                const power = this.pullPower * 35;
+                const velocity = new THREE.Vector3(
+                    -this.pullVector.x * power,
+                    this.pullVector.y * power * 0.5 + power * 0.3,
+                    -power
+                );
+                
+                ball.userData = {
+                    velocity: velocity,
+                    gravity: -15
+                };
+                
+                this.projectiles.push(ball);
+                this.scene.add(ball);
+                
+                // トレイル効果
+                this.createTrailEffect(ball);
+            }
+            
+            createTrailEffect(ball) {
+                const trailPositions = [];
+                const maxTrailLength = 20;
+                
+                ball.userData.trail = {
+                    positions: trailPositions,
+                    maxLength: maxTrailLength,
+                    mesh: null
+                };
+            }
+            
+            // ====================================
+            // イベントリスナー
+            // ====================================
+            
+            setupEventListeners() {
+                window.addEventListener('resize', () => this.onWindowResize());
+                
+                document.getElementById('restart-btn').addEventListener('click', () => {
+                    this.restartGame();
+                });
+            }
+            
+            onWindowResize() {
+                this.camera.aspect = window.innerWidth / window.innerHeight;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+            
+            // ====================================
+            // ゲームロジック
+            // ====================================
+            
+            updateStatus(text, className) {
+                this.statusEl.textContent = text;
+                this.statusEl.className = className;
+            }
+            
+            showCombo(count) {
+                this.comboEl.textContent = `${count} HIT!`;
+                this.comboEl.classList.remove('show');
+                void this.comboEl.offsetWidth; // リフロー
+                this.comboEl.classList.add('show');
+            }
+            
+            addScore(points) {
+                this.score += points;
+                this.scoreEl.textContent = this.score;
+                
+                // スコアアニメーション
+                this.scoreEl.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    this.scoreEl.style.transform = 'scale(1)';
+                }, 150);
+            }
+            
+            checkCollision(projectile, balloon) {
+                if (balloon.userData.popped) return false;
+                
+                const distance = projectile.position.distanceTo(balloon.position);
+                return distance < 0.8; // 衝突判定半径
+            }
+            
+            popBalloon(balloon, index) {
+                balloon.userData.popped = true;
+                
+                // 効果音再生
+                const sound = this.popSound.cloneNode();
+                sound.volume = 0.5;
+                sound.play().catch(e => console.log('Audio play failed:', e));
+                
+                // パーティクルエフェクト
+                this.createPopEffect(balloon.position, balloon.userData.color);
+                
+                // スコア加算
+                this.combo++;
+                const comboBonus = Math.floor(this.combo * 0.5);
+                const points = 100 + comboBonus * 50;
+                this.addScore(points);
+                
+                if (this.combo >= 2) {
+                    this.showCombo(this.combo);
+                }
+                
+                // 風船をフェードアウト
+                const fadeOut = () => {
+                    balloon.traverse((child) => {
+                        if (child.material) {
+                            child.material.transparent = true;
+                            child.material.opacity -= 0.1;
+                        }
+                    });
+                    
+                    if (balloon.children[0]?.material?.opacity > 0) {
+                        requestAnimationFrame(fadeOut);
+                    } else {
+                        this.scene.remove(balloon);
+                    }
+                };
+                fadeOut();
+                
+                // ゲームクリアチェック
+                this.checkGameEnd();
+            }
+            
+            createPopEffect(position, color) {
+                const particleCount = 30;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const geometry = new THREE.SphereGeometry(0.08, 8, 8);
+                    const material = new THREE.MeshBasicMaterial({
+                        color: color,
+                        transparent: true,
+                        opacity: 1
+                    });
+                    const particle = new THREE.Mesh(geometry, material);
+                    
+                    particle.position.copy(position);
+                    
+                    // ランダムな方向に飛ばす
+                    const angle = Math.random() * Math.PI * 2;
+                    const elevation = Math.random() * Math.PI - Math.PI / 2;
+                    const speed = 3 + Math.random() * 5;
+                    
+                    particle.userData = {
+                        velocity: new THREE.Vector3(
+                            Math.cos(angle) * Math.cos(elevation) * speed,
+                            Math.sin(elevation) * speed + 2,
+                            Math.sin(angle) * Math.cos(elevation) * speed
+                        ),
+                        gravity: -15,
+                        life: 1
+                    };
+                    
+                    this.particles.push(particle);
+                    this.scene.add(particle);
+                }
+            }
+            
+            checkGameEnd() {
+                if (this.isGameEnded) return;
+
+                const remainingBalloons = this.balloons.filter(b => !b.userData.popped).length;
+                
+                if (remainingBalloons === 0) {
+                    this.isGameEnded = true;
+                    // ゲームクリア
+                    setTimeout(() => {
+                        this.showResult('🎉 OYUN TAMAMLANDI!');
+                    }, 500);
+                } else if (this.ammo <= 0 && this.projectiles.length === 0) {
+                    this.isGameEnded = true;
+                    // ゲームオーバー
+                    setTimeout(() => {
+                        this.showResult('💥 OYUN BİTTİ');
+                    }, 1000);
+                }
+            }
+            
+            showResult(message) {
+                document.querySelector('#result-screen h1').textContent = message;
+                this.finalScoreEl.textContent = this.score;
+
+                // ハイスコア処理
+                let bestScore = localStorage.getItem('slingshot_best_score') || 0;
+                if (this.score > parseInt(bestScore)) {
+                    bestScore = this.score;
+                    localStorage.setItem('slingshot_best_score', bestScore);
+                }
+                document.getElementById('best-score').textContent = bestScore;
+
+                this.resultScreen.classList.add('show');
+            }
+            
+            restartGame() {
+                // リセット
+                this.isGameEnded = false;
+                this.score = 0;
+                this.ammo = this.maxAmmo;
+                this.combo = 0;
+                this.scoreEl.textContent = '0';
+                this.ammoEl.textContent = this.ammo;
+                
+                // 風船を再生成
+                this.balloons.forEach(b => this.scene.remove(b));
+                this.balloons = [];
+                this.createBalloons();
+                
+                // 弾をクリア
+                this.projectiles.forEach(p => this.scene.remove(p));
+                this.projectiles = [];
+                
+                // パーティクルをクリア
+                this.particles.forEach(p => this.scene.remove(p));
+                this.particles = [];
+                
+                // 結果画面を閉じる
+                this.resultScreen.classList.remove('show');
+                
+                this.updateStatus('Baş ve işaret parmağınızla sıkıştırıp çekin!', 'ready');
+            }
+            
+            // ====================================
+            // アニメーションループ
+            // ====================================
+            
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                
+                const delta = this.clock.getDelta();
+                const time = this.clock.getElapsedTime();
+                
+                // 風船のアニメーション
+                this.balloons.forEach((balloon) => {
+                    if (!balloon.userData.popped) {
+                        const { originalY, phase, speed, amplitude } = balloon.userData;
+                        balloon.position.y = originalY + Math.sin(time * speed + phase) * amplitude;
+                        balloon.rotation.z = Math.sin(time * speed * 0.5 + phase) * 0.1;
+                    }
+                });
+                
+                // 弾の更新
+                this.projectiles = this.projectiles.filter((projectile) => {
+                    // 物理更新
+                    projectile.userData.velocity.y += projectile.userData.gravity * delta;
+                    projectile.position.add(
+                        projectile.userData.velocity.clone().multiplyScalar(delta)
+                    );
+                    
+                    // 回転
+                    projectile.rotation.x += delta * 5;
+                    projectile.rotation.z += delta * 3;
+                    
+                    // 風船との衝突判定
+                    for (let i = 0; i < this.balloons.length; i++) {
+                        if (this.checkCollision(projectile, this.balloons[i])) {
+                            this.popBalloon(this.balloons[i], i);
+                        }
+                    }
+                    
+                    // 画面外チェック
+                    if (projectile.position.y < -5 || 
+                        Math.abs(projectile.position.x) > 20 ||
+                        projectile.position.z < -30) {
+                        this.scene.remove(projectile);
+                        this.combo = 0; // コンボリセット
+                        return false;
+                    }
+                    
+                    return true;
+                });
+
+                // 弾が全て消え、かつ弾切れの場合にゲーム終了判定
+                if (this.ammo <= 0 && this.projectiles.length === 0) {
+                    this.checkGameEnd();
+                }
+                
+                // パーティクル更新
+                this.particles = this.particles.filter((particle) => {
+                    particle.userData.velocity.y += particle.userData.gravity * delta;
+                    particle.position.add(
+                        particle.userData.velocity.clone().multiplyScalar(delta)
+                    );
+                    
+                    particle.userData.life -= delta * 2;
+                    particle.material.opacity = particle.userData.life;
+                    
+                    if (particle.userData.life <= 0) {
+                        this.scene.remove(particle);
+                        return false;
+                    }
+                    
+                    return true;
+                });
+                
+                // レンダリング
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+        
+        // ゲーム開始
+        window.addEventListener('DOMContentLoaded', () => {
+            new SlingshotBalloonGame();
+        });
+    </script>
+</body>
+</html>

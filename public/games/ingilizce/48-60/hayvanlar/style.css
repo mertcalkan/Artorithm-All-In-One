@@ -1,0 +1,171 @@
+/* Reset margin and padding and set font */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Urbanist', sans-serif;
+  overflow: hidden; 
+  width: 100vw;
+  height: 100vh;
+  background-color: #111;
+  color: #fff;
+}
+
+/* Make canvas fill the screen (or be centered) */
+main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+canvas {
+  display: block;
+  /* object-fit: cover; */ /* Removed to allow 640x480 */
+  border-radius: 12px;
+}
+
+/* Utility to hide elements */
+.hidden {
+  display: none !important;
+}
+
+/* Style for the in-game instruction text */
+#instruction {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 700;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  padding: 0 10px;
+  width: 90%;
+  box-sizing: border-box;
+}
+
+/* Styles for the mode selector */
+#mode-selector {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.mode-btn {
+  font-family: 'Urbanist', sans-serif;
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  font-weight: 700;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+.mode-btn:hover {
+  background-color: #fff;
+}
+.mode-btn.active {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  border-color: #fff;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+/* --- NEW: Overlay Styles --- */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 30, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.overlay-content {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 30px 40px;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+.overlay-content h1 {
+  margin-top: 0;
+  color: #4CAF50;
+}
+.overlay-content ul {
+  text-align: left;
+  list-style-position: inside;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+.overlay-content li strong {
+  color: #f1c40f;
+}
+
+.start-modes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+.start-modes .mode-btn {
+  font-size: 1.1rem;
+}
+
+#start-game-btn {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+#start-game-btn:hover {
+  background-color: #5cdd61;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+}
+
+/* --- NEW: Loading Spinner --- */
+#loading-text {
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #4CAF50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

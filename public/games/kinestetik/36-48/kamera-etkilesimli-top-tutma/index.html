@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topları Yakala</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+    <div id="main-container">
+        
+        <div id="ui-layer">
+            
+            <div id="menu-screen">
+                <div class="decor-circle blue"></div>
+                <div class="decor-circle yellow"></div>
+                <div class="decor-circle green"></div>
+                <div class="decor-circle red"></div>
+
+                <h1>TOPLARI YAKALA</h1>
+                <div class="instructions">
+                    <p>👋 Elini kameraya göster.</p>
+                    <p>🤏 Başparmağın ve işaret parmağınla bir köprü kur.</p>
+                    <p>🎯 Sesini aç ve söylenen renkteki topu yakala!</p>
+                </div>
+                <div id="loading-text">Kamera ve Model Yükleniyor...</div>
+                <button id="start-btn" onclick="window.startGame()">OYUNA BAŞLA</button>
+            </div>
+
+            <div id="game-ui">
+                <div class="frame-overlay"></div>
+                
+                <div class="top-bar">
+                    <button id="back-btn" onclick="window.goBackToMenu()">
+                        🏠
+                    </button>
+
+                    <div class="sound-control">
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                        <button id="sound-btn" onclick="window.toggleSound()">
+                            🔊
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="task-text" class="task-banner">Hazırlan...</div>
+                <div id="popup-text" class="message-popup">Harika!</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="bridge.js"></script>
+    <script src="circle.js"></script>
+    <script src="sketch.js"></script>
+
+</body>
+</html>

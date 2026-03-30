@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksik Parçayı Bul - Yapboz Oyunu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <!-- Arka Plan Şekilleri -->
+        <div class="bg-decoration plus-shape" style="top: 10%; left: 5%;">+</div>
+        <div class="bg-decoration cross-shape" style="top: 5%; right: 20%;">x</div>
+        <div class="bg-decoration minus-shape" style="bottom: 25%; left: 10%;">-</div>
+        <div class="bg-decoration plus-shape" style="bottom: 30%; right: 5%;">+</div>
+
+        <!-- Ana Menü -->
+        <section id="main-menu" class="screen active">
+            <div class="menu-content">
+                <div class="title-banner decoration-fish-bg">
+                    <h1>Eksik<br>Parçayı<br>Bul!</h1>
+                </div>
+                
+                <div class="start-btn-container">
+                     <button id="start-game-btn" class="primary-btn pulsate">Oyuna Başla ▶</button>
+                </div>
+            </div>
+
+            <div class="bottom-decoration">
+                <div class="wave-circle circle-1">
+                    <i class="fa-solid fa-fish icon-in-wave" style="top: 25%; left: 20%; transform: rotate(-10deg);"></i>
+                    <i class="fa-solid fa-circle icon-in-wave bubble" style="top: 45%; left: 40%; font-size: 1rem;"></i>
+                </div>
+                <div class="wave-circle circle-2">
+                    <i class="fa-solid fa-star icon-in-wave" style="top: 35%; right: 25%; animation-delay: 1s;"></i>
+                    <i class="fa-solid fa-fish icon-in-wave fa-flip-horizontal" style="top: 55%; right: 10%; font-size: 2.5rem;"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Oyun Ekranı -->
+        <section id="game-screen" class="screen hidden">
+            <header class="game-header">
+                <div class="header-btn-container blue-box">
+                    <button id="back-to-menu-btn" class="icon-btn" aria-label="Ana Menüye Dön">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <div class="header-decoration plus-shape">+</div>
+
+                <div class="sound-controls-wrapper pink-box">
+                     <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" class="hidden">
+                    <button id="sound-toggle-btn" class="icon-btn" aria-label="Sesi Aç/Kapat">
+                        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <div class="puzzle-frame wavy-blue-border">
+                    <div class="puzzle-main-image-container">
+                        <div id="current-main-image" class="main-image"></div>
+                        <div id="missing-piece-hole" class="hole glowing-hole"></div>
+                    </div>
+                </div>
+                
+                <h2 class="question-text">Eksik parça hangisidir?</h2>
+                
+                <!-- YENİ: Yanlış cevap metni (JS ile kontrol edilir) -->
+                <div id="feedback-text" class="feedback-text hidden">Bir daha dene</div>
+
+                <div id="options-container" class="options-grid">
+                    <!-- Seçenekler JS ile doldurulacak -->
+                </div>
+            </div>
+
+            <div class="bottom-decoration">
+                <div class="wave-circle circle-1">
+                    <i class="fa-solid fa-star icon-in-wave" style="top: 30%; left: 15%; font-size: 1.5rem;"></i>
+                    <i class="fa-solid fa-circle icon-in-wave bubble" style="top: 50%; left: 35%; font-size: 0.8rem; animation-delay: 0.5s;"></i>
+                </div>
+                <div class="wave-circle circle-2">
+                    <i class="fa-solid fa-fish icon-in-wave" style="top: 40%; right: 30%; transform: rotate(5deg);"></i>
+                     <i class="fa-solid fa-circle icon-in-wave bubble" style="top: 20%; right: 15%; font-size: 1.2rem;"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Başarı Popup -->
+        <div id="success-popup" class="popup-overlay hidden">
+            <div class="popup-content bounce-in">
+                <i class="fa-solid fa-star fa-bounce text-yellow"></i>
+                <h2>Harika! Doğru Bildin! 🎉</h2>
+                <div class="popup-buttons">
+                    <button id="repeat-btn" class="secondary-btn">Tekrar Et 🔄</button>
+                    <button id="next-question-btn" class="primary-btn">Sonraki Soru ➡</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ses Dosyaları -->
+    <audio id="audio-soru" src="./assets/soru.mp3" preload="auto"></audio>
+    <audio id="audio-aferin" src="./assets/aferin.mp3" preload="auto"></audio>
+    <audio id="audio-tebrikler" src="./assets/tebrikler.mp3" preload="auto"></audio>
+    
+    <!-- YENİ: Yanlış cevap sesi -->
+    <audio id="audio-try-again" src="./assets/tryAgain.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
