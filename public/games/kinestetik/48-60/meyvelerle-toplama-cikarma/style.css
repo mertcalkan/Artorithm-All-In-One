@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Lexend", sans-serif;
+    user-select: none;
+}
+body, html {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #87ceeb;
+}
+
+/* YENİ: Native Mouse İmleçleri İçin Sınıflar */
+body.mouse-mode canvas {
+    cursor: grab;
+}
+body.mouse-mode.grabbing canvas {
+    cursor: grabbing;
+}
+
+/* YENİ: El İkonu İmleç Tasarımı (Standart SVG) */
+#handCursor {
+    position: absolute;
+    top: 0; left: 0;
+    width: 44px; 
+    height: 44px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="44" height="44"><path d="M20 12c0-1.1-.9-2-2-2-.1 0-.2 0-.3.1V9c0-1.1-.9-2-2-2-.1 0-.2 0-.3.1V6c0-1.1-.9-2-2-2s-2 .9-2 2v.1c-.1 0-.2-.1-.3-.1-1.1 0-2 .9-2 2v6.6l-3.2-1.2c-.8-.3-1.7 0-2 .8-.3.8 0 1.7.8 2l7.1 2.7c1.4.5 2.4 1.8 2.4 3.2V22h9v-2.1c0-2.4-.9-4.7-2.6-6.4l-1.4-1.5z" fill="%23ffffff" stroke="%23000000" stroke-width="1.5"/></svg>');
+    background-size: cover;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: none; /* Oyun başlayana kadar gizli */
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.4));
+    transition: transform 0.1s;
+}
+
+#handCursor.pinching {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="44" height="44"><path d="M18 10c0-1.1-.9-2-2-2s-2 .9-2 2V9c0-1.1-.9-2-2-2s-2 .9-2 2V8c0-1.1-.9-2-2-2s-2 .9-2 2v8l-2.6-1.3c-.8-.4-1.8-.1-2.2.7-.4.8-.1 1.8.7 2.2l6.8 3.4c1.1.6 2.4.9 3.6.9h3.7c2.2 0 4-1.8 4-4v-5.9c0-1.1-.9-2-2-2z" fill="%23ffffff" stroke="%23000000" stroke-width="1.5"/></svg>');
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+.screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+}
+.screen.active {
+    display: flex;
+}
+
+#main-menu { background-image: url("images/bg-desktop.png"); background-size: cover; background-position: center; }
+#game-screen { background-image: url("images/bg-desktop.png"); background-size: cover; background-position: center; }
+
+/* Sürüklenebilir Kamera Alanı */
+#camera-container {
+    position: absolute; top: 20px; left: 20px; width: 240px; height: 180px;
+    background: #000; border: 4px solid #fff; border-radius: 12px;
+    z-index: 100; cursor: grab; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    display: none; /* Başlangıçta Ana Menüde Gizli */
+}
+#camera-container:active { cursor: grabbing; }
+#webcam {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Görüntüyü ayna (mirror) moduna sokar */
+    display: block;
+}
+#loading-cam {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: white; text-align: center; font-size: 1.2rem;
+}
+
+canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; }
+
+.top-ui { position: absolute; top: 20px; right: 20px; z-index: 20; display: flex; gap: 15px; }
+.icon-btn { font-size: 2rem; background: rgba(255, 255, 255, 0.8); border: none; border-radius: 50%; width: 60px; height: 60px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); transition: 0.2s; }
+.icon-btn:active { transform: scale(0.9); }
+
+.game-title { font-size: 6rem; color: #fff; text-shadow: 4px 4px 0 #ff4500, -2px -2px 0 #ff4500; margin-bottom: 40px; }
+.buttons { display: flex; flex-direction: column; gap: 20px; }
+.btn { font-size: 1.8rem; padding: 15px 40px; border-radius: 30px; cursor: pointer; color: white; border: none; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2); transition: 0.1s; }
+.btn:active { transform: translateY(6px); box-shadow: none; }
+.btn-green { background: #32cd32; border: 3px solid #228b22; }
+.btn-orange { background: #ff7f50; border: 3px solid #cd5c5c; }
+
+.popup-bg { background-color: rgba(0, 0, 0, 0.7); z-index: 50; }
+.popup-box { background: #fff; padding: 40px; border-radius: 30px; text-align: center; max-width: 500px; position: relative; border: 5px solid #ffd700; }
+.close-btn { position: absolute; top: 15px; right: 20px; background: #ff4500; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; }
+.howto-list { text-align: left; font-size: 1.2rem; padding-left: 20px; margin-top: 20px; }

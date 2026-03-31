@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İşlemleri Bul</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+
+    <div id="handCursor"></div>
+
+    <div id="camera-container">
+        <video id="webcam" autoplay playsinline></video>
+        <div id="loading-cam">Kamera<br>Hazırlanıyor...</div>
+    </div>
+
+    <div id="main-menu" class="screen active">
+        <h1 class="game-title">İşlemleri Bul</h1>
+        <div class="buttons">
+            <button id="btn-start" class="btn btn-green">Oyuna Başla</button>
+            <button id="btn-how-to" class="btn btn-orange">Nasıl Oynanır?</button>
+        </div>
+    </div>
+
+    <div id="howto-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <button class="close-btn" id="btn-close-howto">✖</button>
+            <h2 style="color: #FF7F50;">Nasıl Oynanır?</h2>
+            <ul class="howto-list">
+                <li>Sepetin üzerindeki matematik işlemini çöz.</li>
+                <li>Sonucu veren sayıyı ağaçtaki meyvelerden bul.</li>
+                <li>Meyveyi sepetin içine sürükleyip bırak!</li>
+                <li>Ayarlar menüsünden fare veya el takibi (kamera) kontrolünü seçebilirsin.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="settings-screen" class="screen popup-bg">
+        <div class="popup-box">
+            <button class="close-btn" id="btn-close-settings">✖</button>
+            <h2 style="color: #4682B4;">Oyun Modu</h2>
+            <div class="buttons">
+                <button id="btn-mode-mouse" class="btn btn-green">Mouse ile Oyna</button>
+                <button id="btn-mode-hand" class="btn btn-orange">Hand Tracking (Kamera)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="top-ui">
+            <button id="btn-music" class="icon-btn">🔊</button>
+            <button id="btn-settings" class="icon-btn">⚙️</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
